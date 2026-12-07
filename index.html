@@ -39,7 +39,7 @@
     .container {
       max-width: 600px;
       margin: 0 auto;
-      padding: 12px 14px 80px;
+      padding: 12px 14px 96px;
     }
 
     .header-card {
@@ -117,8 +117,8 @@
       background: transparent;
       color: var(--button-color);
       border: 1px solid var(--button-color);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -135,6 +135,10 @@
       font-weight: 600;
       cursor: pointer;
       width: 100%;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-danger {
@@ -184,7 +188,6 @@
       margin: 14px 4px 8px;
     }
 
-    /* Оформление блока "Остаток ресурса до замены" как в v6 */
     .resource-card {
       background: var(--secondary-bg);
       border-radius: var(--radius);
@@ -251,7 +254,6 @@
       color: var(--hint-color);
     }
 
-    /* История ТО */
     .record-card {
       background: var(--secondary-bg);
       border-radius: var(--radius);
@@ -317,7 +319,60 @@
       cursor: pointer;
     }
 
-    /* Модальные окна */
+    .backup-card {
+      background: var(--secondary-bg);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .backup-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .backup-desc {
+      font-size: 13px;
+      color: var(--hint-color);
+      margin-bottom: 12px;
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 12px;
+      font-family: monospace;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .footer-donate {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .donate-btn {
+      background: var(--secondary-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+    }
+
+    .mt-8 { margin-top: 8px; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -394,7 +449,6 @@
       outline: none;
     }
 
-    /* Чекбоксы выполненных работ с подсказкой "?" справа */
     .work-checkbox-list {
       display: flex;
       flex-direction: column;
@@ -554,122 +608,303 @@
       color: var(--text-color);
       margin-bottom: 14px;
     }
-  </style>
+.car-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.car-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+.car-meta-pill span {
+  color: var(--hint-color);
+  font-weight: 500;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toast-msg {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(28, 28, 30, 0.9);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 1300;
+  white-space: nowrap;
+}
+
+.toast-msg.show {
+  opacity: 1;
+}
+.interval-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.interval-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--hint-color);
+}
+.interval-input-wrap input {
+  width: 76px;
+  padding: 6px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  font-size: 13px;
+  text-align: right;
+}
+.interval-input-wrap input.time-inp {
+  width: 54px;
+}
+.interval-track-cb {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--button-color);
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.intervals-helper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--hint-color);
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.toggle-all-btn {
+  background: none;
+  border: none;
+  color: var(--button-color);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}  </style>
 </head>
 <body>
   <div class="container">
-    <div class="header-card" id="carHeaderCard">
+    <div class="header-card">
       <div class="car-selector-row">
         <select id="carSelect" class="car-select"></select>
-        <button class="icon-btn" id="editCarBtn" title="Настройки авто">⚙️</button>
-        <button class="icon-btn" id="addCarBtn" title="Добавить авто">＋</button>
+        <button id="editCarBtn" class="icon-btn" title="Настройки авто">⚙️</button>
+        <button id="addCarBtn" class="icon-btn" title="Добавить авто">＋</button>
       </div>
+      <div class="car-meta-row" id="carMetaRow" style="display:none;"></div>
       <div class="mileage-bar">
         <div class="mileage-info">
           <span>Текущий пробег</span>
           <strong id="currentMileageText">0 км</strong>
         </div>
-        <button class="btn-small" id="updateMileageBtn">Обновить пробег</button>
+        <button id="updateMileageBtn" class="btn-small">Обновить пробег</button>
       </div>
     </div>
 
     <div class="tabs">
       <div class="tab active" data-tab="resources">Ресурс узлов</div>
       <div class="tab" data-tab="history">История ТО</div>
+      <div class="tab" data-tab="backup">Бэкап</div>
     </div>
 
     <div id="resourcesTab">
       <div class="section-title">Остаток ресурса до замены</div>
       <div id="resourceList"></div>
+      <div class="footer-donate">
+        <button id="openDonateBtn" class="donate-btn">💎 Поддержать автора (TON)</button>
+      </div>
     </div>
 
     <div id="historyTab" style="display:none;">
       <div class="section-title">Выполненные обслуживания</div>
       <div id="historyList"></div>
     </div>
+
+    <div id="backupTab" style="display:none;">
+      <div class="section-title">💾 Резервная копия</div>
+
+      <div class="backup-card">
+        <div class="backup-title">Экспорт данных</div>
+        <div class="backup-desc">
+          Скопируйте JSON-код вашей базы, чтобы сохранить его в заметках или перенести на другое устройство, либо скачайте файл.
+        </div>
+        <textarea id="backupExportText" class="backup-textarea" readonly rows="5"></textarea>
+        <button id="copyBackupBtn" class="btn-primary">📋 Скопировать данные</button>
+        <button id="downloadBackupBtn" class="btn-outline mt-8">⬇️ Скачать файл .json</button>
+      </div>
+
+      <div class="backup-card">
+        <div class="backup-title">Импорт данных</div>
+        <div class="backup-desc">
+          Вставьте ранее сохраненный JSON-код ниже для восстановления гаража и истории ТО. Текущие данные будут заменены.
+        </div>
+        <textarea id="backupImportText" class="backup-textarea" rows="5" placeholder='{"version":"v12","cars":[...]}'></textarea>
+        <button id="restoreBackupBtn" class="btn-primary">📥 Восстановить из текста</button>
+      </div>
+    </div>
   </div>
 
-  <button class="fab-btn" id="openAddRecordBtn">+ Добавить запись ТО</button>
+  <button id="openAddRecordBtn" class="fab-btn">+ Добавить запись ТО</button>
 
-  <!-- Модалка добавления/редактирования записи ТО -->
-  <div class="modal-backdrop" id="recordModal">
+  <!-- Модальное окно: Запись ТО -->
+  <div id="recordModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title" id="recordModalTitle">Новая запись ТО</div>
+        <div id="recordModalTitle" class="modal-title">Новая запись ТО</div>
         <button class="close-btn" onclick="closeModal('recordModal')">✕</button>
       </div>
       <input type="hidden" id="editRecordId" />
       <div class="form-group">
-        <label class="form-label">Дата обслуживания</label>
+        <label class="form-label" for="recordDate">Дата обслуживания</label>
         <input type="date" id="recordDate" class="form-input" />
       </div>
       <div class="form-group">
-        <label class="form-label">Пробег на момент ТО (км)</label>
-        <input type="number" id="recordMileage" class="form-input" placeholder="Например: 85000" inputmode="numeric" />
+        <label class="form-label" for="recordMileage">Пробег на момент ТО (км)</label>
+        <input type="number" id="recordMileage" class="form-input" inputmode="numeric" />
       </div>
       <div class="form-group">
         <label class="form-label">Выполненные работы</label>
-        <div class="work-checkbox-list" id="workCheckboxesContainer"></div>
+        <div id="workCheckboxesContainer" class="work-checkbox-list"></div>
       </div>
       <div class="form-group">
-        <label class="form-label">Комментарий / артикулы запчастей</label>
-        <input type="text" id="recordNote" class="form-input" placeholder="Масло 5W-40, фильтр Mann..." />
+        <label class="form-label" for="recordNote">Комментарий / артикулы запчастей</label>
+        <input type="text" id="recordNote" class="form-input" placeholder="Например: масло 5W-30, фильтр Mann" />
       </div>
-      <button class="btn-primary" id="saveRecordBtn">Сохранить запись ТО</button>
+      <button id="saveRecordBtn" class="btn-primary">Сохранить запись ТО</button>
     </div>
   </div>
 
-  <!-- Модалка обновления пробега -->
-  <div class="modal-backdrop" id="mileageModal">
+  <!-- Модальное окно: Обновление пробега -->
+  <div id="mileageModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
         <div class="modal-title">Обновить пробег</div>
         <button class="close-btn" onclick="closeModal('mileageModal')">✕</button>
       </div>
       <div class="form-group">
-        <label class="form-label">Новый текущий пробег (км)</label>
+        <label class="form-label" for="newMileageInput">Новый текущий пробег (км)</label>
         <input type="number" id="newMileageInput" class="form-input" inputmode="numeric" />
       </div>
-      <button class="btn-primary" id="saveMileageBtn">Сохранить пробег</button>
+      <button id="saveMileageBtn" class="btn-primary">Сохранить пробег</button>
     </div>
   </div>
 
-  <!-- Модалка добавления / редактирования автомобиля -->
-  <div class="modal-backdrop" id="carModal">
+  <!-- Модальное окно: Автомобиль и интервалы -->
+  <div id="carModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title" id="carModalTitle">Автомобиль</div>
+        <div id="carModalTitle" class="modal-title">Автомобиль</div>
         <button class="close-btn" onclick="closeModal('carModal')">✕</button>
       </div>
       <input type="hidden" id="editCarId" />
       <div class="form-group">
-        <label class="form-label">Марка и модель</label>
+        <label class="form-label" for="carNameInput">Марка и модель</label>
         <input type="text" id="carNameInput" class="form-input" placeholder="Например: Kia Rio 1.6" />
       </div>
-      <div class="form-group">
-        <label class="form-label">Текущий пробег (км)</label>
-        <input type="number" id="carMileageInput" class="form-input" placeholder="0" inputmode="numeric" />
+<div class="form-row-2">
+  <div>
+    <label class="form-label">Госномер</label>
+    <input type="text" id="carPlateInput" class="form-input" placeholder="А123ВС77" style="text-transform: uppercase;" />
+  </div>
+  <div>
+    <label class="form-label">VIN-номер</label>
+    <input type="text" id="carVinInput" class="form-input" placeholder="17 символов" maxlength="17" style="text-transform: uppercase;" />
+  </div>
+</div>
+            <div class="form-group">
+        <label class="form-label" for="carMileageInput">Текущий пробег (км)</label>
+        <input type="number" id="carMileageInput" class="form-input" inputmode="numeric" />
+      </div>
+      <div id="purchaseFieldsBlock" class="form-row-2" style="display:none;">
+        <div>
+          <label class="form-label" for="carPurchaseDateInput">Дата покупки</label>
+          <input type="date" id="carPurchaseDateInput" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label" for="carPurchaseMileageInput">Пробег при покупке</label>
+          <input type="number" id="carPurchaseMileageInput" class="form-input" inputmode="numeric" placeholder="0" />
+        </div>
       </div>
       <div class="form-group">
         <label class="switch-row">
-          <span>Задние тормоза барабанные</span>
+          <span>Задние барабанные тормоза</span>
           <input type="checkbox" id="carRearDrumInput" />
         </label>
       </div>
       <div class="form-group">
-        <label class="form-label">Межсервисные интервалы (км)</label>
+        <label class="form-label">Межсервисные интервалы (км / мес.)</label>
+        <div id="intervalsHelperBar" class="intervals-helper-bar" style="display:none;">
+          <span>Отметьте узлы для отсчёта с покупки:</span>
+          <button type="button" id="toggleAllIntervalsBtn" class="toggle-all-btn">Снять все</button>
+        </div>
         <div id="intervalsContainer"></div>
       </div>
-      <button class="btn-primary" id="saveCarBtn" style="margin-bottom:10px;">Сохранить</button>
-      <button class="btn-danger" id="deleteCarBtn" style="display:none;">Удалить автомобиль</button>
+      <button id="saveCarBtn" class="btn-primary">Сохранить</button>
+      <button id="deleteCarBtn" class="btn-danger mt-8" style="display:none;">Удалить автомобиль</button>
     </div>
   </div>
 
-  <!-- Всплывающая подсказка -->
-  <div class="hint-popover" id="hintPopover" onclick="closeHint()">
+  <!-- Модальное окно: Поддержать автора (TON) -->
+  <div id="donateModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">💎 Поддержать автора</div>
+        <button class="close-btn" onclick="closeModal('donateModal')">✕</button>
+      </div>
+      <p style="font-size:14px; margin-top:0; margin-bottom:14px;">
+        Если приложение помогает вам вести учет обслуживания автомобиля, вы можете поддержать развитие проекта переводом в сети <b>TON</b>:
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="tonWalletInput">Кошелек TON</label>
+        <input type="text" id="tonWalletInput" class="form-input" readonly value="UQBloDhkffaHMTFyBqNMmUaSFKxWCtwt4-nEmIbX4X3D1SZ0" style="font-size:12px; font-family:monospace;" />
+      </div>
+      <button id="copyWalletBtn" class="btn-outline">📋 Скопировать адрес кошелька</button>
+      <a class="btn-primary mt-8" href="ton://transfer/UQBloDhkffaHMTFyBqNMmUaSFKxWCtwt4-nEmIbX4X3D1SZ0" target="_blank" rel="noopener">🚀 Открыть в кошельке Telegram</a>
+    </div>
+  </div>
+
+  <!-- Всплывающая подсказка "?" -->
+  <div id="hintPopover" class="hint-popover" onclick="closeHint()">
     <div class="hint-box" onclick="event.stopPropagation()">
-      <div class="hint-box-title" id="hintTitle"></div>
-      <div class="hint-box-text" id="hintText"></div>
+      <div id="hintTitle" class="hint-box-title"></div>
+      <div id="hintText" class="hint-box-text"></div>
       <button class="btn-primary" onclick="closeHint()">Понятно</button>
     </div>
   </div>
@@ -681,7 +916,7 @@
       tg.expand();
     }
 
-    // КРИТИЧЕСКИЕ КОНСТАНТЫ ХРАНЕНИЯ (НЕ ИЗМЕНЯТЬ)
+    // КРИТИЧЕСКИЕ КОНСТАНТЫ ХРАНЕНИЯ (НЕ ИЗМЕНЯТЬ — ПОЛНАЯ СОВМЕСТИМОСТЬ С v8/v10)
     const STORAGE_KEY = "car_to_app_data_v1";
     const BACKUP_LS_KEY = "car_to_app_backup_mirror";
 
@@ -690,17 +925,37 @@
       oil_filter: 8000,
       air_filter: 15000,
       cabin_filter: 15000,
+      fuel_filter: 30000,
+      spark_plugs: 30000,
       front_pads: 30000,
+      brake_fluid: 40000,
       rear_pads: 45000,
+      coolant: 60000,
+      transmission_oil: 60000,
+      battery: 60000,
       front_discs: 60000,
       rear_discs: 90000,
       rear_drums: 120000,
-      transmission_oil: 60000,
-      brake_fluid: 40000,
-      coolant: 60000,
-      timing_belt: 90000,
-      spark_plugs: 30000
+      timing_belt: 90000
     };
+const DEFAULT_TIME_INTERVALS = {
+  engine_oil: 12,
+  oil_filter: 12,
+  air_filter: 12,
+  cabin_filter: 12,
+  fuel_filter: 24,
+  front_pads: 0,
+  rear_pads: 0,
+  front_discs: 0,
+  rear_discs: 0,
+  rear_drums: 0,
+  transmission_oil: 48,
+  brake_fluid: 24,
+  coolant: 36,
+  timing_belt: 60,
+  spark_plugs: 24,
+  battery: 48
+};
 
     const WORK_DEFINITIONS = [
       {
@@ -722,6 +977,11 @@
         key: "cabin_filter",
         label: "Замена салонного фильтра",
         hint: "Отвечает за чистоту воздуха в салоне и эффективную работу печки и кондиционера."
+      },
+      {
+        key: "fuel_filter",
+        label: "Замена топливного фильтра",
+        hint: "Очищает топливо от примесей и влаги перед подачей в двигатель. Рекомендуемый интервал замены — каждые 30 000 – 60 000 км в зависимости от конструкции."
       },
       {
         key: "front_pads",
@@ -772,20 +1032,75 @@
         key: "spark_plugs",
         label: "Замена свечей зажигания",
         hint: "Обеспечивают стабильный запуск двигателя, ровную работу на холостом ходу и оптимальный расход топлива. Обычные свечи меняют каждые 30 000 км, иридиевые — 60 000 – 90 000 км."
+      },
+      {
+        key: "battery",
+        label: "Замена аккумулятора",
+        hint: "Средний срок службы автомобильного аккумулятора составляет 3–5 лет или около 60 000 – 80 000 км пробега. Рекомендуется проверять напряжение и пусковой ток перед зимой."
       }
     ];
+const KNOWN_WORK_KEYS = new Set(WORK_DEFINITIONS.map((w) => w.key));
 
     let appData = { cars: [] };
     let activeCarId = null;
     let activeTab = "resources";
 
-    function createDefaultCar(name = "Мой автомобиль", mileage = 0, rearDrum = false) {
+function addMonthsToIso(isoDate, months) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(y, (m - 1) + months, d);
+  if (dt.getDate() !== d) dt.setDate(0);
+  return dt;
+}
+
+function diffDaysFromToday(targetDate) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+  return Math.round((target - today) / 86400000);
+}
+
+function formatDaysRu(days) {
+  const abs = Math.abs(days);
+  if (abs >= 60) {
+    const months = Math.round(abs / 30.4);
+    return `${months} мес.`;
+  }
+  return `${abs} дн.`;
+}
+function showToast(text) {
+  const el = document.getElementById("toastMsg");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 1800);
+}
+
+function copyText(text, label) {
+  if (!text) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(label));
+  } else {
+    const tmp = document.createElement("textarea");
+    tmp.value = text;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast(label);
+  }
+}
+    function createDefaultCar(name = "Мой автомобиль", mileage = 0, rearDrum = false, plate = "", vin = "") {
       return {
         id: "car_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         name: name,
+        plate: plate,
+        vin: vin,
         mileage: Number(mileage) || 0,
         rearDrum: Boolean(rearDrum),
         intervals: { ...DEFAULT_INTERVALS },
+        timeIntervals: { ...DEFAULT_TIME_INTERVALS },
         records: []
       };
     }
@@ -799,135 +1114,255 @@
       }
       const normalizedCars = raw.cars.map((c, idx) => {
         const intervals = { ...DEFAULT_INTERVALS, ...(c.intervals || {}) };
+        const timeIntervals = { ...DEFAULT_TIME_INTERVALS, ...(c.timeIntervals || {}) };
         const records = Array.isArray(c.records)
-          ? c.records.map((r) => ({
-              id: r.id || "rec_" + idx + "_" + Math.random().toString(36).slice(2, 7),
-              date: r.date || new Date().toISOString().slice(0, 10),
-              mileage: Number(r.mileage) || 0,
-              items: Array.isArray(r.items) ? r.items : [],
-              labels: Array.isArray(r.labels) ? r.labels : [],
-              note: typeof r.note === "string" ? r.note : ""
-            }))
+          ? c.records.map((r) => {
+              const items = Array.isArray(r.items) ? r.items : [];
+              const rec = {
+                id: r.id || "rec_" + idx + "_" + Math.random().toString(36).slice(2, 7),
+                date: r.date || new Date().toISOString().slice(0, 10),
+                mileage: Number(r.mileage) || 0,
+                items
+              };
+              if (Array.isArray(r.labels) && r.labels.length > 0 && items.some((k) => !KNOWN_WORK_KEYS.has(k))) {
+                rec.labels = r.labels;
+              }
+              if (typeof r.note === "string" && r.note.trim() !== "") {
+                rec.note = r.note;
+              }
+              return rec;
+            })
           : [];
         return {
           id: c.id || "car_" + idx + "_" + Math.random().toString(36).slice(2, 7),
           name: c.name || "Автомобиль " + (idx + 1),
+          plate: typeof c.plate === "string" ? c.plate : "",
+          vin: typeof c.vin === "string" ? c.vin : "",
           mileage: Number(c.mileage) || 0,
           rearDrum: Boolean(c.rearDrum),
           intervals,
+          timeIntervals,
           records
         };
       });
       return { cars: normalizedCars };
     }
 
-    function saveData(cb) {
-      if (!appData || !Array.isArray(appData.cars) || appData.cars.length === 0) {
+    function serializeForStorage(data) {
+      const compactCars = data.cars.map((c) => {
+        const customIntervals = {};
+        if (c.intervals && typeof c.intervals === "object") {
+          for (const [key, val] of Object.entries(c.intervals)) {
+            const numVal = Number(val);
+            if (numVal > 0 && numVal !== DEFAULT_INTERVALS[key]) {
+              customIntervals[key] = numVal;
+            }
+          }
+        }
+const customTimeIntervals = {};
+if (c.timeIntervals && typeof c.timeIntervals === "object") {
+  for (const [key, val] of Object.entries(c.timeIntervals)) {
+    const numVal = Number(val);
+    if (!isNaN(numVal) && numVal >= 0 && numVal !== DEFAULT_TIME_INTERVALS[key]) {
+      customTimeIntervals[key] = numVal;
+    }
+  }
+}
+        const compactRecords = (c.records || []).map((r) => {
+          const items = Array.isArray(r.items) ? r.items : [];
+          const out = {
+            id: r.id,
+            date: r.date,
+            mileage: Number(r.mileage) || 0,
+            items
+          };
+          if (Array.isArray(r.labels) && r.labels.length > 0 && items.some((k) => !KNOWN_WORK_KEYS.has(k))) {
+            out.labels = r.labels;
+          }
+          if (typeof r.note === "string" && r.note !== "") {
+            out.note = r.note;
+          }
+          return out;
+        });
+
+        const carOut = {
+          id: c.id,
+          name: c.name,
+          mileage: Number(c.mileage) || 0,
+          rearDrum: Boolean(c.rearDrum),
+          records: compactRecords
+        };
+        if (Object.keys(customIntervals).length > 0) {
+          carOut.intervals = customIntervals;
+        }
+        if (Object.keys(customTimeIntervals).length > 0) {
+          carOut.timeIntervals = customTimeIntervals;
+        }
+        if (c.plate) carOut.plate = c.plate;
+        if (c.vin) carOut.vin = c.vin;
+        return carOut;
+      });
+
+      return JSON.stringify({ cars: compactCars });
+    }
+
+function saveData(cb) {
+  if (!appData || !Array.isArray(appData.cars) || appData.cars.length === 0) {
+    if (typeof cb === "function") cb();
+    return;
+  }
+
+  const jsonStr = serializeForStorage(appData);
+  const ts = Date.now();
+
+  try {
+    localStorage.setItem(BACKUP_LS_KEY, jsonStr);
+    localStorage.setItem(STORAGE_KEY, jsonStr);
+    localStorage.setItem(STORAGE_KEY + "_ts", String(ts));
+  } catch (e) {}
+
+  if (!tg || !tg.CloudStorage) {
+    if (typeof cb === "function") cb();
+    return;
+  }
+
+  const CHUNK_SIZE = 1800;
+  const chunks = [];
+  for (let i = 0; i < jsonStr.length; i += CHUNK_SIZE) {
+    chunks.push(jsonStr.slice(i, i + CHUNK_SIZE));
+  }
+
+  // Сначала читаем старый meta, чтобы знать, сколько старых чанков нужно удалить
+  tg.CloudStorage.getItem(STORAGE_KEY + "_meta", (errMeta, oldMetaStr) => {
+    let oldCount = 0;
+    try {
+      if (!errMeta && oldMetaStr) oldCount = JSON.parse(oldMetaStr).count || 0;
+    } catch (e) {}
+
+    let pending = chunks.length;
+    let hasError = false;
+
+    const commitMeta = () => {
+      if (hasError) {
         if (typeof cb === "function") cb();
         return;
       }
-      const jsonStr = JSON.stringify(appData);
-      try {
-        localStorage.setItem(BACKUP_LS_KEY, jsonStr);
-        localStorage.setItem(STORAGE_KEY, jsonStr);
-      } catch (e) {}
-
-      if (tg && tg.CloudStorage) {
-        const CHUNK_SIZE = 3800;
-        const chunks = [];
-        for (let i = 0; i < jsonStr.length; i += CHUNK_SIZE) {
-          chunks.push(jsonStr.slice(i, i + CHUNK_SIZE));
-        }
-        const meta = JSON.stringify({ count: chunks.length, ts: Date.now() });
-        tg.CloudStorage.setItem(STORAGE_KEY + "_meta", meta, () => {
-          let pending = chunks.length;
-          if (pending === 0) {
+      const meta = JSON.stringify({ count: chunks.length, ts });
+      tg.CloudStorage.setItem(STORAGE_KEY + "_meta", meta, () => {
+        // Удаляем лишние старые чанки, если база уменьшилась
+        if (oldCount > chunks.length) {
+          const keysToRemove = [];
+          for (let i = chunks.length; i < oldCount; i++) {
+            keysToRemove.push(`${STORAGE_KEY}_${i}`);
+          }
+          tg.CloudStorage.removeItems(keysToRemove, () => {
             if (typeof cb === "function") cb();
-            return;
-          }
-          chunks.forEach((chunk, index) => {
-            tg.CloudStorage.setItem(`${STORAGE_KEY}_${index}`, chunk, () => {
-              pending--;
-              if (pending === 0 && typeof cb === "function") cb();
-            });
           });
-        });
-      } else {
-        if (typeof cb === "function") cb();
-      }
-    }
-
-    function loadData(cb) {
-      const fallbackFromLocal = () => {
-        let parsed = null;
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_LS_KEY);
-          if (raw) parsed = JSON.parse(raw);
-        } catch (e) {}
-        appData = normalizeData(parsed);
-        if (!activeCarId || !appData.cars.some((c) => c.id === activeCarId)) {
-          activeCarId = appData.cars[0].id;
+        } else {
+          if (typeof cb === "function") cb();
         }
-        if (typeof cb === "function") cb();
-      };
+      });
+    };
 
-      if (tg && tg.CloudStorage) {
-        tg.CloudStorage.getItem(STORAGE_KEY + "_meta", (err, metaStr) => {
-          if (!err && metaStr) {
-            try {
-              const meta = JSON.parse(metaStr);
-              if (meta && meta.count > 0) {
-                const keys = [];
-                for (let i = 0; i < meta.count; i++) {
-                  keys.push(`${STORAGE_KEY}_${i}`);
-                }
-                tg.CloudStorage.getItems(keys, (err2, items) => {
-                  if (!err2 && items) {
-                    let fullStr = "";
-                    for (let i = 0; i < meta.count; i++) {
-                      fullStr += items[`${STORAGE_KEY}_${i}`] || "";
-                    }
-                    if (fullStr) {
-                      try {
-                        const parsed = JSON.parse(fullStr);
-                        appData = normalizeData(parsed);
-                        try {
-                          localStorage.setItem(BACKUP_LS_KEY, JSON.stringify(appData));
-                        } catch (e) {}
-                        if (!activeCarId || !appData.cars.some((c) => c.id === activeCarId)) {
-                          activeCarId = appData.cars[0].id;
-                        }
-                        if (typeof cb === "function") cb();
-                        return;
-                      } catch (e) {}
-                    }
-                  }
-                  fallbackFromLocal();
-                });
-                return;
-              }
-            } catch (e) {}
-          }
-          tg.CloudStorage.getItem(STORAGE_KEY, (errSingle, singleVal) => {
-            if (!errSingle && singleVal) {
-              try {
-                const parsed = JSON.parse(singleVal);
-                appData = normalizeData(parsed);
-                if (!activeCarId || !appData.cars.some((c) => c.id === activeCarId)) {
-                  activeCarId = appData.cars[0].id;
-                }
-                if (typeof cb === "function") cb();
-                return;
-              } catch (e) {}
-            }
-            fallbackFromLocal();
-          });
-        });
-      } else {
-        fallbackFromLocal();
-      }
+    if (pending === 0) {
+      commitMeta();
+      return;
     }
 
+    // 1. Сначала записываем все чанки
+    chunks.forEach((chunk, index) => {
+      tg.CloudStorage.setItem(`${STORAGE_KEY}_${index}`, chunk, (err) => {
+        if (err) hasError = true;
+        pending--;
+        // 2. Только после записи всех чанков обновляем _meta
+        if (pending === 0) commitMeta();
+      });
+    });
+  });
+}
+
+function loadData(cb) {
+  let localParsed = null;
+  let localTs = 0;
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_LS_KEY);
+    if (raw) localParsed = JSON.parse(raw);
+    localTs = Number(localStorage.getItem(STORAGE_KEY + "_ts")) || 0;
+  } catch (e) {}
+
+  const applyData = (parsed, syncToCloud = false) => {
+    appData = normalizeData(parsed);
+    if (!activeCarId || !appData.cars.some((c) => c.id === activeCarId)) {
+      activeCarId = appData.cars[0].id;
+    }
+    if (syncToCloud) saveData();
+    if (typeof cb === "function") cb();
+  };
+
+  if (!tg || !tg.CloudStorage) {
+    applyData(localParsed);
+    return;
+  }
+
+  tg.CloudStorage.getItem(STORAGE_KEY + "_meta", (err, metaStr) => {
+    if (!err && metaStr) {
+      try {
+        const meta = JSON.parse(metaStr);
+        // Если локальные данные новее облачных (были изменения оффлайн), берем их и пушим в облако
+        if (localParsed && localTs > (meta.ts || 0)) {
+          applyData(localParsed, true);
+          return;
+        }
+
+        if (meta && meta.count > 0) {
+          const keys = [];
+          for (let i = 0; i < meta.count; i++) {
+            keys.push(`${STORAGE_KEY}_${i}`);
+          }
+          tg.CloudStorage.getItems(keys, (err2, items) => {
+            if (!err2 && items) {
+              let fullStr = "";
+              for (let i = 0; i < meta.count; i++) {
+                if (typeof items[`${STORAGE_KEY}_${i}`] !== "string") {
+                  fullStr = "";
+                  break;
+                }
+                fullStr += items[`${STORAGE_KEY}_${i}`];
+              }
+              if (fullStr) {
+                try {
+                  const cloudParsed = JSON.parse(fullStr);
+                  try {
+                    const serialized = serializeForStorage(normalizeData(cloudParsed));
+                    localStorage.setItem(BACKUP_LS_KEY, serialized);
+                    localStorage.setItem(STORAGE_KEY, serialized);
+                    localStorage.setItem(STORAGE_KEY + "_ts", String(meta.ts || Date.now()));
+                  } catch (e) {}
+                  applyData(cloudParsed);
+                  return;
+                } catch (e) {}
+              }
+            }
+            applyData(localParsed);
+          });
+          return;
+        }
+      } catch (e) {}
+    }
+
+    // Обратная совместимость со старым одноключевым форматом (v8)
+    tg.CloudStorage.getItem(STORAGE_KEY, (errSingle, singleVal) => {
+      if (!errSingle && singleVal) {
+        try {
+          applyData(JSON.parse(singleVal));
+          return;
+        } catch (e) {}
+      }
+      applyData(localParsed);
+    });
+  });
+}
     function getActiveCar() {
       return appData.cars.find((c) => c.id === activeCarId) || appData.cars[0];
     }
@@ -951,75 +1386,176 @@
       return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
 
-    function renderCarHeader() {
-      const car = getActiveCar();
-      const select = document.getElementById("carSelect");
-      select.innerHTML = "";
-      appData.cars.forEach((c) => {
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = c.name;
-        if (c.id === car.id) opt.selected = true;
-        select.appendChild(opt);
-      });
-      document.getElementById("currentMileageText").textContent = `${formatNumber(car.mileage)} км`;
+function renderCarHeader() {
+  const car = getActiveCar();
+  const select = document.getElementById("carSelect");
+  select.innerHTML = "";
+  appData.cars.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.plate ? `${c.name} (${c.plate})` : c.name;
+    if (c.id === car.id) opt.selected = true;
+    select.appendChild(opt);
+  });
+
+  const metaRow = document.getElementById("carMetaRow");
+  metaRow.innerHTML = "";
+  if (car.plate || car.vin) {
+    metaRow.style.display = "flex";
+    if (car.plate) {
+      const platePill = document.createElement("div");
+      platePill.className = "car-meta-pill";
+      platePill.title = "Нажмите, чтобы скопировать госномер";
+      platePill.innerHTML = `<span>ГРЗ:</span> ${car.plate}`;
+      platePill.onclick = () => copyText(car.plate, "Госномер скопирован!");
+      metaRow.appendChild(platePill);
+    }
+    if (car.vin) {
+      const vinPill = document.createElement("div");
+      vinPill.className = "car-meta-pill";
+      vinPill.title = "Нажмите, чтобы скопировать VIN";
+      vinPill.innerHTML = `<span>VIN:</span> ${car.vin}`;
+      vinPill.onclick = () => copyText(car.vin, "VIN скопирован!");
+      metaRow.appendChild(vinPill);
+    }
+  } else {
+    metaRow.style.display = "none";
+  }
+
+  document.getElementById("currentMileageText").textContent = `${formatNumber(car.mileage)} км`;
+}
+function renderResources() {
+  const car = getActiveCar();
+  const container = document.getElementById("resourceList");
+  container.innerHTML = "";
+
+  const works = getFilteredWorkDefinitions(car);
+  const sortedRecords = [...car.records].sort((a, b) => {
+    if (b.mileage !== a.mileage) return b.mileage - a.mileage;
+    return (b.date || "").localeCompare(a.date || "");
+  });
+
+  const activeWorks = works.filter((work) =>
+    sortedRecords.some((r) => Array.isArray(r.items) && r.items.includes(work.key))
+  );
+
+  if (activeWorks.length === 0) {
+    container.innerHTML = `<div class="empty-state">Нет данных для расчёта ресурса.<br>Добавьте первую запись ТО, чтобы начать отслеживать износ узлов.</div>`;
+    return;
+  }
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // 1. Сначала рассчитываем метрики для каждого узла
+  const calculatedItems = activeWorks.map((work) => {
+    const intervalKm = Number(car.intervals[work.key]) || DEFAULT_INTERVALS[work.key] || 10000;
+    const intervalMonths = car.timeIntervals && car.timeIntervals[work.key] !== undefined
+      ? Number(car.timeIntervals[work.key])
+      : (DEFAULT_TIME_INTERVALS[work.key] || 0);
+
+    const lastRec = sortedRecords.find((r) => Array.isArray(r.items) && r.items.includes(work.key));
+    const lastMileage = Number(lastRec.mileage);
+    const passedKm = Math.max(0, car.mileage - lastMileage);
+    const remainingKm = intervalKm - passedKm;
+    const ratioKm = remainingKm / intervalKm;
+    const percentKm = Math.min(100, Math.max(0, Math.round(ratioKm * 100)));
+
+    const hasTime = intervalMonths > 0 && Boolean(lastRec.date);
+    let remainingDays = 0;
+    let ratioTime = 1;
+    let percentTime = 100;
+    let dueDateStr = "";
+
+    if (hasTime) {
+      const dueDate = addMonthsToIso(lastRec.date, intervalMonths);
+      const totalDays = Math.max(1, Math.round(intervalMonths * 30.4375));
+      remainingDays = diffDaysFromToday(dueDate);
+      ratioTime = remainingDays / totalDays;
+      percentTime = Math.min(100, Math.max(0, Math.round(ratioTime * 100)));
+      dueDateStr = `${pad(dueDate.getDate())}.${pad(dueDate.getMonth() + 1)}.${dueDate.getFullYear()}`;
     }
 
-    function renderResources() {
-      const car = getActiveCar();
-      const container = document.getElementById("resourceList");
-      container.innerHTML = "";
+    // Точный коэффициент остатка для сортировки (может быть < 0 при просрочке)
+    const sortRatio = hasTime ? Math.min(ratioKm, ratioTime) : ratioKm;
+    const effectivePercent = hasTime ? Math.min(percentKm, percentTime) : percentKm;
 
-      const works = getFilteredWorkDefinitions(car);
-      const sortedRecords = [...car.records].sort((a, b) => b.mileage - a.mileage);
+    return {
+      work,
+      lastRec,
+      lastMileage,
+      intervalKm,
+      intervalMonths,
+      remainingKm,
+      remainingDays,
+      hasTime,
+      dueDateStr,
+      sortRatio,
+      effectivePercent
+    };
+  });
 
-      works.forEach((work) => {
-        const interval = Number(car.intervals[work.key]) || DEFAULT_INTERVALS[work.key] || 10000;
-        const lastRec = sortedRecords.find((r) => Array.isArray(r.items) && r.items.includes(work.key));
+  // 2. Сортируем: сначала максимальный перепробег, затем ближайшие к замене
+  calculatedItems.sort((a, b) => a.sortRatio - b.sortRatio);
 
-        let lastMileage = lastRec ? Number(lastRec.mileage) : 0;
-        let passed = Math.max(0, car.mileage - lastMileage);
-        let remaining = interval - passed;
-        let percent = Math.min(100, Math.max(0, Math.round((remaining / interval) * 100)));
+  // 3. Отрисовываем отсортированные карточки
+  calculatedItems.forEach((item) => {
+    const {
+      work, lastRec, lastMileage, intervalKm, intervalMonths,
+      remainingKm, remainingDays, hasTime, dueDateStr, effectivePercent
+    } = item;
 
-        let badgeClass = "badge-ok";
-        let badgeText = `Осталось ${formatNumber(remaining)} км`;
-        let barColor = "var(--success-color)";
+    const isOverdueKm = remainingKm <= 0;
+    const isOverdueTime = hasTime && remainingDays <= 0;
 
-        if (!lastRec && car.mileage === 0) {
-          badgeClass = "badge-ok";
-          badgeText = `Ресурс ${formatNumber(interval)} км`;
-          percent = 100;
-        } else if (remaining <= 0) {
-          badgeClass = "badge-danger";
-          badgeText = `Перепробег ${formatNumber(Math.abs(remaining))} км`;
-          barColor = "var(--danger-color)";
-          percent = 100;
-        } else if (remaining <= interval * 0.2) {
-          badgeClass = "badge-warn";
-          badgeText = `Скоро замена: ${formatNumber(remaining)} км`;
-          barColor = "var(--warning-color)";
-        }
+    let badgeClass = "badge-ok";
+    let barColor = "var(--success-color)";
+    let badgeText = "";
 
-        const card = document.createElement("div");
-        card.className = "resource-card";
-        card.innerHTML = `
-          <div class="resource-top">
-            <div class="resource-name">${work.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${remaining <= 0 ? 100 : percent}%; background:${barColor};"></div>
-          </div>
-          <div class="resource-meta">
-            <span>${lastRec ? `Замена на ${formatNumber(lastMileage)} км` : "Замен ещё не было"}</span>
-            <span>Интервал: ${formatNumber(interval)} км</span>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+    if (isOverdueKm || isOverdueTime) {
+      badgeClass = "badge-danger";
+      barColor = "var(--danger-color)";
+      const parts = [];
+      if (isOverdueKm) parts.push(`${formatNumber(Math.abs(remainingKm))} км`);
+      if (isOverdueTime) parts.push(formatDaysRu(remainingDays));
+      badgeText = `Перепробег: ${parts.join(" / ")}`;
+    } else if (effectivePercent <= 20) {
+      badgeClass = "badge-warn";
+      barColor = "var(--warning-color)";
+      const parts = [`${formatNumber(remainingKm)} км`];
+      if (hasTime) parts.push(formatDaysRu(remainingDays));
+      badgeText = `Скоро: ${parts.join(" / ")}`;
+    } else {
+      const parts = [`${formatNumber(remainingKm)} км`];
+      if (hasTime) parts.push(formatDaysRu(remainingDays));
+      badgeText = `Осталось ${parts.join(" / ")}`;
     }
 
+    const metaLeft = hasTime
+      ? `ТО: ${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} км) • до ${dueDateStr}`
+      : `ТО: ${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} км)`;
+
+    const metaRight = hasTime
+      ? `Интервал: ${formatNumber(intervalKm)} км / ${intervalMonths} мес.`
+      : `Интервал: ${formatNumber(intervalKm)} км`;
+
+    const card = document.createElement("div");
+    card.className = "resource-card";
+    card.innerHTML = `
+      <div class="resource-top">
+        <div class="resource-name">${work.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</div>
+        <span class="badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${(isOverdueKm || isOverdueTime) ? 100 : effectivePercent}%; background:${barColor};"></div>
+      </div>
+      <div class="resource-meta">
+        <span>${metaLeft}</span>
+        <span>${metaRight}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
     function renderHistory() {
       const car = getActiveCar();
       const container = document.getElementById("historyList");
@@ -1063,10 +1599,132 @@
       });
     }
 
+    // ФУНКЦИИ БЭКАПА И ВОССТАНОВЛЕНИЯ (ИЗ v7 НА ОСНОВЕ ХРАНИЛИЩА v10)
+    function buildBackupJson() {
+      return JSON.stringify(
+        {
+          version: "v12",
+          exportedAt: new Date().toISOString(),
+          cars: appData.cars
+        },
+        null,
+        2
+      );
+    }
+
+    function refreshBackupExportText() {
+      const exportArea = document.getElementById("backupExportText");
+      if (exportArea) {
+        exportArea.value = buildBackupJson();
+      }
+    }
+
     function renderApp() {
       renderCarHeader();
       renderResources();
       renderHistory();
+      refreshBackupExportText();
+    }
+
+    async function copyTextWithFallback(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        alert(successMessage);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert(successMessage);
+      }
+    }
+
+    function copyBackupData() {
+      refreshBackupExportText();
+      const text = document.getElementById("backupExportText").value || buildBackupJson();
+      copyText(text, "Данные резервной копии скопированы в буфер обмена!");
+    }
+
+    async function downloadBackupJson() {
+      refreshBackupExportText();
+      const text = document.getElementById("backupExportText").value || buildBackupJson();
+      const fileName = `car_to_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      const file = new File([blob], fileName, { type: "application/json" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "Резервная копия ТО",
+            text: "Резервная копия истории обслуживания автомобиля (.json)"
+          });
+          return;
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreFromText() {
+      const raw = document.getElementById("backupImportText").value.trim();
+      if (!raw) {
+        alert("Вставьте ранее сохраненный JSON-код.");
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        let candidateData = null;
+
+        if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+          candidateData = normalizeData(parsed);
+        } else if (parsed && parsed.car && Array.isArray(parsed.records)) {
+          const migratedCar = createDefaultCar(
+            parsed.car.model || "Мой автомобиль",
+            Number(parsed.car.mileage) || 0,
+            false
+          );
+          migratedCar.records = parsed.records.map((r, i) => ({
+            id: r.id || "rec_mig_" + i + "_" + Date.now(),
+            date: r.date || new Date().toISOString().slice(0, 10),
+            mileage: Number(r.mileage) || 0,
+            items: r.regId ? [r.regId] : [],
+            labels: r.customName ? [r.customName] : [],
+            note: r.note || ""
+          }));
+          candidateData = normalizeData({ cars: [migratedCar] });
+        } else {
+          alert("Неверный формат резервной копии. Ожидается JSON со списком автомобилей.");
+          return;
+        }
+
+        if (!confirm("Заменить текущие данные в приложении данными из резервной копии?")) {
+          return;
+        }
+
+        appData = candidateData;
+        activeCarId = appData.cars[0].id;
+
+        saveData(() => {
+          document.getElementById("backupImportText").value = "";
+          renderApp();
+          alert("Данные успешно восстановлены и сохранены!");
+        });
+      } catch (e) {
+        alert("Ошибка разбора JSON: " + e.message);
+      }
     }
 
     function openModal(id) {
@@ -1093,7 +1751,22 @@
       container.innerHTML = "";
       const works = getFilteredWorkDefinitions(car);
 
-      works.forEach((w) => {
+      const sortedWorks = [...works].sort((a, b) => {
+        const kmA = Number(car.intervals[a.key]) || DEFAULT_INTERVALS[a.key] || 999999;
+        const kmB = Number(car.intervals[b.key]) || DEFAULT_INTERVALS[b.key] || 999999;
+        if (kmA !== kmB) return kmA - kmB;
+
+        const timeA = car.timeIntervals && car.timeIntervals[a.key] !== undefined
+          ? Number(car.timeIntervals[a.key])
+          : (DEFAULT_TIME_INTERVALS[a.key] || 0);
+        const timeB = car.timeIntervals && car.timeIntervals[b.key] !== undefined
+          ? Number(car.timeIntervals[b.key])
+          : (DEFAULT_TIME_INTERVALS[b.key] || 0);
+
+        return (timeA > 0 ? timeA : 9999) - (timeB > 0 ? timeB : 9999);
+      });
+
+      sortedWorks.forEach((w) => {
         const row = document.createElement("div");
         row.className = "work-check-row";
 
@@ -1172,29 +1845,28 @@
       }
 
       const items = checked.map((cb) => cb.value);
-      const labels = checked.map((cb) => cb.dataset.label);
 
       if (editId) {
         const idx = car.records.findIndex((r) => r.id === editId);
         if (idx !== -1) {
-          car.records[idx] = {
-            ...car.records[idx],
+          const updated = {
+            id: car.records[idx].id,
             date,
             mileage,
-            items,
-            labels,
-            note
+            items
           };
+          if (note) updated.note = note;
+          car.records[idx] = updated;
         }
       } else {
-        car.records.push({
+        const newRec = {
           id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           date,
           mileage,
-          items,
-          labels,
-          note
-        });
+          items
+        };
+        if (note) newRec.note = note;
+        car.records.push(newRec);
       }
 
       if (mileage > car.mileage) {
@@ -1216,75 +1888,214 @@
       });
     }
 
-    function openCarModal(isEdit) {
-      const container = document.getElementById("intervalsContainer");
-      container.innerHTML = "";
+function updateToggleAllBtnText() {
+  const btn = document.getElementById("toggleAllIntervalsBtn");
+  if (!btn) return;
+  const checkboxes = Array.from(document.querySelectorAll("#intervalsContainer input[data-track-key]"));
+  const anyChecked = checkboxes.some((cb) => cb.checked);
+  btn.textContent = anyChecked ? "Снять все" : "Выбрать все";
+}
 
-      let car = null;
-      if (isEdit) {
-        car = getActiveCar();
-        document.getElementById("carModalTitle").textContent = "Настройки автомобиля";
-        document.getElementById("editCarId").value = car.id;
-        document.getElementById("carNameInput").value = car.name;
-        document.getElementById("carMileageInput").value = car.mileage;
-        document.getElementById("carRearDrumInput").checked = Boolean(car.rearDrum);
-        document.getElementById("deleteCarBtn").style.display = appData.cars.length > 1 ? "block" : "none";
-      } else {
-        document.getElementById("carModalTitle").textContent = "Новый автомобиль";
-        document.getElementById("editCarId").value = "";
-        document.getElementById("carNameInput").value = "";
-        document.getElementById("carMileageInput").value = "";
-        document.getElementById("carRearDrumInput").checked = false;
-        document.getElementById("deleteCarBtn").style.display = "none";
-      }
+function renderCarIntervals(intervalsSource, timeIntervalsSource, showTrackCheckboxes = false, trackedState = null) {
+  const container = document.getElementById("intervalsContainer");
+  const isRearDrum = document.getElementById("carRearDrumInput").checked;
 
-      const intervalsSource = car ? car.intervals : DEFAULT_INTERVALS;
-      WORK_DEFINITIONS.forEach((w) => {
-        const row = document.createElement("div");
-        row.className = "interval-row";
-        row.innerHTML = `
-          <span>${w.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</span>
-          <input type="number" data-interval-key="${w.key}" value="${intervalsSource[w.key] || DEFAULT_INTERVALS[w.key]}" inputmode="numeric" />
-        `;
-        container.appendChild(row);
-      });
+  const currentKm = { ...intervalsSource };
+  const currentTime = { ...timeIntervalsSource };
+  const currentTracked = trackedState || {};
 
-      openModal("carModal");
+  container.querySelectorAll("input[data-interval-key]").forEach((inp) => {
+    const val = Number(inp.value);
+    if (val > 0) currentKm[inp.dataset.intervalKey] = val;
+  });
+  container.querySelectorAll("input[data-time-key]").forEach((inp) => {
+    const val = Number(inp.value);
+    if (!isNaN(val) && val >= 0) currentTime[inp.dataset.timeKey] = val;
+  });
+  if (showTrackCheckboxes) {
+    container.querySelectorAll("input[data-track-key]").forEach((cb) => {
+      currentTracked[cb.dataset.trackKey] = cb.checked;
+    });
+  }
+
+  container.innerHTML = "";
+
+  const filteredWorks = WORK_DEFINITIONS.filter((w) => {
+    if (isRearDrum && w.key === "rear_discs") return false;
+    if (!isRearDrum && w.key === "rear_drums") return false;
+    return true;
+  });
+
+  const sortedWorks = filteredWorks.sort((a, b) => {
+    const kmA = Number(currentKm[a.key]) || DEFAULT_INTERVALS[a.key] || 999999;
+    const kmB = Number(currentKm[b.key]) || DEFAULT_INTERVALS[b.key] || 999999;
+    if (kmA !== kmB) return kmA - kmB;
+
+    const timeA = currentTime[a.key] !== undefined ? Number(currentTime[a.key]) : (DEFAULT_TIME_INTERVALS[a.key] || 0);
+    const timeB = currentTime[b.key] !== undefined ? Number(currentTime[b.key]) : (DEFAULT_TIME_INTERVALS[b.key] || 0);
+    return (timeA > 0 ? timeA : 9999) - (timeB > 0 ? timeB : 9999);
+  });
+
+  sortedWorks.forEach((w) => {
+    const row = document.createElement("div");
+    row.className = "interval-row";
+    const timeVal = currentTime[w.key] !== undefined ? currentTime[w.key] : DEFAULT_TIME_INTERVALS[w.key];
+    const isChecked = currentTracked[w.key] !== undefined ? currentTracked[w.key] : true;
+
+    const checkboxHtml = showTrackCheckboxes
+      ? `<input type="checkbox" class="interval-track-cb" data-track-key="${w.key}" title="Отслеживать с момента покупки" ${isChecked ? "checked" : ""} />`
+      : "";
+
+    row.innerHTML = `
+      ${checkboxHtml}
+      <span>${w.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</span>
+      <div class="interval-inputs">
+        <label class="interval-input-wrap">
+          <input type="number" data-interval-key="${w.key}" value="${currentKm[w.key] || DEFAULT_INTERVALS[w.key]}" inputmode="numeric" />
+          <span>км</span>
+        </label>
+        <label class="interval-input-wrap">
+          <input type="number" class="time-inp" data-time-key="${w.key}" value="${timeVal}" min="0" inputmode="numeric" />
+          <span>мес</span>
+        </label>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+
+  if (showTrackCheckboxes) {
+    container.querySelectorAll("input[data-track-key]").forEach((cb) => {
+      cb.addEventListener("change", updateToggleAllBtnText);
+    });
+    updateToggleAllBtnText();
+  }
+}
+
+function openCarModal(isEdit) {
+  const container = document.getElementById("intervalsContainer");
+  container.innerHTML = "";
+  const purchaseBlock = document.getElementById("purchaseFieldsBlock");
+  const helperBar = document.getElementById("intervalsHelperBar");
+  const toggleAllBtn = document.getElementById("toggleAllIntervalsBtn");
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  let car = null;
+  if (isEdit) {
+    car = getActiveCar();
+    document.getElementById("carModalTitle").textContent = "Настройки автомобиля";
+    document.getElementById("editCarId").value = car.id;
+    document.getElementById("carNameInput").value = car.name;
+    document.getElementById("carPlateInput").value = car.plate || "";
+    document.getElementById("carVinInput").value = car.vin || "";
+    document.getElementById("carMileageInput").value = car.mileage;
+    document.getElementById("carRearDrumInput").checked = Boolean(car.rearDrum);
+    document.getElementById("deleteCarBtn").style.display = appData.cars.length > 1 ? "block" : "none";
+    purchaseBlock.style.display = "none";
+    helperBar.style.display = "none";
+  } else {
+    document.getElementById("carModalTitle").textContent = "Новый автомобиль";
+    document.getElementById("editCarId").value = "";
+    document.getElementById("carNameInput").value = "";
+    document.getElementById("carPlateInput").value = "";
+    document.getElementById("carVinInput").value = "";
+    document.getElementById("carMileageInput").value = "";
+    document.getElementById("carRearDrumInput").checked = false;
+    document.getElementById("deleteCarBtn").style.display = "none";
+
+    purchaseBlock.style.display = "grid";
+    helperBar.style.display = "flex";
+    document.getElementById("carPurchaseDateInput").value = todayIso;
+    document.getElementById("carPurchaseMileageInput").value = "0";
+  }
+
+  const intervalsSource = car ? car.intervals : DEFAULT_INTERVALS;
+  const timeIntervalsSource = car && car.timeIntervals ? car.timeIntervals : DEFAULT_TIME_INTERVALS;
+  const showCheckboxes = !isEdit;
+  const trackedState = {};
+
+  toggleAllBtn.onclick = () => {
+    const checkboxes = Array.from(document.querySelectorAll("#intervalsContainer input[data-track-key]"));
+    const shouldCheck = !checkboxes.some((cb) => cb.checked);
+    checkboxes.forEach((cb) => {
+      cb.checked = shouldCheck;
+      trackedState[cb.dataset.trackKey] = shouldCheck;
+    });
+    updateToggleAllBtnText();
+  };
+
+  const rearDrumCheckbox = document.getElementById("carRearDrumInput");
+  rearDrumCheckbox.onchange = () => renderCarIntervals(intervalsSource, timeIntervalsSource, showCheckboxes, trackedState);
+
+  renderCarIntervals(intervalsSource, timeIntervalsSource, showCheckboxes, trackedState);
+  openModal("carModal");
+}
+
+function saveCar() {
+  const editId = document.getElementById("editCarId").value;
+  const name = document.getElementById("carNameInput").value.trim() || "Мой автомобиль";
+  const plate = document.getElementById("carPlateInput").value.trim().toUpperCase();
+  const vin = document.getElementById("carVinInput").value.trim().toUpperCase();
+  let mileage = Math.max(0, Number(document.getElementById("carMileageInput").value) || 0);
+  const rearDrum = document.getElementById("carRearDrumInput").checked;
+
+  const existingCar = editId ? appData.cars.find((c) => c.id === editId) : null;
+  const intervals = existingCar ? { ...existingCar.intervals } : { ...DEFAULT_INTERVALS };
+  document.querySelectorAll("#intervalsContainer input[data-interval-key]").forEach((inp) => {
+    const key = inp.dataset.intervalKey;
+    const val = Number(inp.value);
+    if (val > 0) intervals[key] = val;
+  });
+
+  const timeIntervals = existingCar ? { ...existingCar.timeIntervals } : { ...DEFAULT_TIME_INTERVALS };
+  document.querySelectorAll("#intervalsContainer input[data-time-key]").forEach((inp) => {
+    const key = inp.dataset.timeKey;
+    const val = Number(inp.value);
+    if (!isNaN(val) && val >= 0) timeIntervals[key] = val;
+  });
+
+  if (existingCar) {
+    existingCar.name = name;
+    existingCar.plate = plate;
+    existingCar.vin = vin;
+    existingCar.mileage = mileage;
+    existingCar.rearDrum = rearDrum;
+    existingCar.intervals = intervals;
+    existingCar.timeIntervals = timeIntervals;
+  } else {
+    const purchaseDate = document.getElementById("carPurchaseDateInput").value || new Date().toISOString().slice(0, 10);
+    const purchaseMileage = Math.max(0, Number(document.getElementById("carPurchaseMileageInput").value) || 0);
+
+    if (purchaseMileage > mileage) {
+      mileage = purchaseMileage;
     }
 
-    function saveCar() {
-      const editId = document.getElementById("editCarId").value;
-      const name = document.getElementById("carNameInput").value.trim() || "Мой автомобиль";
-      const mileage = Math.max(0, Number(document.getElementById("carMileageInput").value) || 0);
-      const rearDrum = document.getElementById("carRearDrumInput").checked;
+    const newCar = createDefaultCar(name, mileage, rearDrum, plate, vin);
+    newCar.intervals = intervals;
+    newCar.timeIntervals = timeIntervals;
 
-      const intervals = { ...DEFAULT_INTERVALS };
-      document.querySelectorAll("#intervalsContainer input[data-interval-key]").forEach((inp) => {
-        const key = inp.dataset.intervalKey;
-        const val = Number(inp.value);
-        if (val > 0) intervals[key] = val;
-      });
+    const trackedItems = Array.from(
+      document.querySelectorAll("#intervalsContainer input[data-track-key]:checked")
+    ).map((cb) => cb.dataset.trackKey);
 
-      if (editId) {
-        const car = appData.cars.find((c) => c.id === editId);
-        if (car) {
-          car.name = name;
-          car.mileage = mileage;
-          car.rearDrum = rearDrum;
-          car.intervals = intervals;
-        }
-      } else {
-        const newCar = createDefaultCar(name, mileage, rearDrum);
-        newCar.intervals = intervals;
-        appData.cars.push(newCar);
-        activeCarId = newCar.id;
-      }
-
-      saveData(() => {
-        closeModal("carModal");
-        renderApp();
+    if (trackedItems.length > 0) {
+      newCar.records.push({
+        id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: purchaseDate,
+        mileage: purchaseMileage,
+        items: trackedItems,
+        note: "Покупка автомобиля (начальный отсчёт)"
       });
     }
+
+    appData.cars.push(newCar);
+    activeCarId = newCar.id;
+  }
+
+  saveData(() => {
+    closeModal("carModal");
+    renderApp();
+  });
+}
 
     function deleteCar() {
       if (appData.cars.length <= 1) return;
@@ -1298,7 +2109,6 @@
       });
     }
 
-    // Привязка событий
     document.getElementById("carSelect").addEventListener("change", (e) => {
       activeCarId = e.target.value;
       renderApp();
@@ -1311,6 +2121,11 @@
         activeTab = tabEl.dataset.tab;
         document.getElementById("resourcesTab").style.display = activeTab === "resources" ? "block" : "none";
         document.getElementById("historyTab").style.display = activeTab === "history" ? "block" : "none";
+        document.getElementById("backupTab").style.display = activeTab === "backup" ? "block" : "none";
+        document.getElementById("openAddRecordBtn").style.display = activeTab === "backup" ? "none" : "block";
+        if (activeTab === "backup") {
+          refreshBackupExportText();
+        }
       });
     });
 
@@ -1342,10 +2157,20 @@
     document.getElementById("saveCarBtn").addEventListener("click", saveCar);
     document.getElementById("deleteCarBtn").addEventListener("click", deleteCar);
 
-    // Инициализация строго внутри loadData(() => { ... })
+    document.getElementById("copyBackupBtn").addEventListener("click", copyBackupData);
+    document.getElementById("downloadBackupBtn").addEventListener("click", downloadBackupJson);
+    document.getElementById("restoreBackupBtn").addEventListener("click", restoreFromText);
+
+    document.getElementById("openDonateBtn").addEventListener("click", () => openModal("donateModal"));
+    document.getElementById("copyWalletBtn").addEventListener("click", () => {
+      const addr = document.getElementById("tonWalletInput").value;
+      copyText(addr, "Адрес TON-кошелька скопирован!");
+    });
+
     loadData(() => {
       renderApp();
     });
   </script>
+<div class="toast-msg" id="toastMsg"></div>
 </body>
 </html>
