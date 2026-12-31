@@ -3100,6 +3100,26 @@ function renderResources() {
 
   const pad = (n) => String(n).padStart(2, "0");
 
+  // 1. Оцениваем средний суточный пробег авто (или берем базовый: 40 км/день или 25 миль/день)
+  const fallbackDailyDist = isCarMiles(car) ? 25 : 40;
+  let avgDailyDist = fallbackDailyDist;
+  if (sortedRecords.length >= 2) {
+    const newest = sortedRecords[0];
+    const oldest = sortedRecords[sortedRecords.length - 1];
+    if (newest.date && oldest.date && newest.mileage > oldest.mileage) {
+      const spanDays = Math.max(1, Math.round((new Date(newest.date) - new Date(oldest.date)) / 86400000));
+      const calcDaily = (newest.mileage - oldest.mileage) / spanDays;
+      if (calcDaily >= 5 && calcDaily <= 500) {
+        avgDailyDist = calcDaily;
+      }
+    }
+  }
+
+  // 2. Единый порог "Скоро" (желтый статус): 25% от интервала масла и 45 дней
+  const oilInt = Number(car.intervals?.engine_oil) || DEFAULT_INTERVALS.engine_oil || 8000;
+  const warnKmThreshold = Math.max(isCarMiles(car) ? 1000 : 1500, Math.round(oilInt * 0.25));
+  const warnDaysThreshold = 45;
+
   const calculatedItems = activeWorks.map((work) => {
     const intervalKm = car.intervals[work.key] !== undefined
       ? Number(car.intervals[work.key])
@@ -3109,14 +3129,15 @@ function renderResources() {
       : (DEFAULT_TIME_INTERVALS[work.key] || 0);
 
     const lastRec = sortedRecords.find((r) => Array.isArray(r.items) && r.items.includes(work.key));
-    const lastMileage = Number(lastRec.mileage);
+    const lastMileage = Number(lastRec.mileage) || 0;
     const hasKm = intervalKm > 0;
-    const passedKm = Math.max(0, car.mileage - lastMileage);
+    const passedKm = Math.max(0, (Number(car.mileage) || 0) - lastMileage);
     const remainingKm = hasKm ? intervalKm - passedKm : 0;
     const ratioKm = hasKm ? remainingKm / intervalKm : 1;
     const percentKm = hasKm ? Math.min(100, Math.max(0, Math.round(ratioKm * 100))) : 100;
 
-    const hasTime = intervalMonths > 0 && Boolean(lastRec.date);
+    const hasTimeRule = intervalMonths > 0;
+    const hasTime = hasTimeRule && Boolean(lastRec.date);
     let remainingDays = 0;
     let ratioTime = 1;
     let percentTime = 100;
@@ -3131,38 +3152,57 @@ function renderResources() {
       dueDateStr = `${pad(dueDate.getDate())}.${pad(dueDate.getMonth() + 1)}.${dueDate.getFullYear()}`;
     }
 
-    const sortRatio = hasTime ? Math.min(ratioKm, ratioTime) : ratioKm;
-    const effectivePercent = hasTime ? Math.min(percentKm, percentTime) : percentKm;
+    const effectivePercent = (hasKm && hasTime)
+      ? Math.min(percentKm, percentTime)
+      : (hasTime ? percentTime : percentKm);
+
+    const isOverdueKm = hasKm && remainingKm <= 0;
+    const isOverdueTime = hasTime && remainingDays <= 0;
+    const isOverdue = isOverdueKm || isOverdueTime;
+
+    const isSoonKm = hasKm && remainingKm > 0 && remainingKm <= warnKmThreshold;
+    const isSoonTime = hasTime && remainingDays > 0 && remainingDays <= warnDaysThreshold;
+    const isSoon = !isOverdue && (isSoonKm || isSoonTime);
+
+    // Прогнозный остаток в днях (для просрочки по пробегу берем фиксированный темп, чтобы не искажать)
+    const kmRate = remainingKm < 0 ? fallbackDailyDist : avgDailyDist;
+    const estDaysByKm = hasKm ? (remainingKm / kmRate) : Infinity;
+    const estDaysByTime = hasTime ? remainingDays : Infinity;
+    const estDaysLeft = (!hasKm && !hasTime) ? Infinity : Math.min(estDaysByKm, estDaysByTime);
 
     return {
       work, lastRec, lastMileage, intervalKm, intervalMonths,
-      hasKm, remainingKm, remainingDays, hasTime, dueDateStr, sortRatio, effectivePercent
+      hasKm, remainingKm, remainingDays, hasTimeRule, hasTime, dueDateStr,
+      effectivePercent, isOverdueKm, isOverdueTime, isOverdue, isSoon, estDaysLeft
     };
   });
 
-  calculatedItems.sort((a, b) => a.sortRatio - b.sortRatio);
+  // 3. Сортировка: просроченные сверху, далее строго по ближайшему прогнозному сроку замены
+  calculatedItems.sort((a, b) => {
+    if (a.isOverdue !== b.isOverdue) return a.isOverdue ? -1 : 1;
+    if (a.estDaysLeft !== b.estDaysLeft) return a.estDaysLeft - b.estDaysLeft;
+    return a.effectivePercent - b.effectivePercent;
+  });
 
   calculatedItems.forEach((item) => {
     const {
       work, lastRec, lastMileage, intervalKm, intervalMonths,
-      hasKm, remainingKm, remainingDays, hasTime, dueDateStr, effectivePercent
+      hasKm, remainingKm, remainingDays, hasTimeRule, hasTime, dueDateStr,
+      effectivePercent, isOverdueKm, isOverdueTime, isOverdue, isSoon
     } = item;
-
-    const isOverdueKm = hasKm && remainingKm <= 0;
-    const isOverdueTime = hasTime && remainingDays <= 0;
 
     let badgeClass = "badge-ok";
     let barColor = "var(--success-color)";
     let badgeText = "";
 
-    if (isOverdueKm || isOverdueTime) {
+    if (isOverdue) {
       badgeClass = "badge-danger";
       barColor = "var(--danger-color)";
       const parts = [];
       if (isOverdueKm) parts.push(`${formatNumber(Math.abs(remainingKm))} ${distUnit(car)}`);
       if (isOverdueTime) parts.push(formatDaysRu(remainingDays));
       badgeText = `${t("overdue")}: ${parts.join(" / ")}`;
-    } else if (effectivePercent <= 20) {
+    } else if (isSoon) {
       badgeClass = "badge-warn";
       barColor = "var(--warning-color)";
       const parts = [];
@@ -3173,16 +3213,23 @@ function renderResources() {
       const parts = [];
       if (hasKm) parts.push(`${formatNumber(remainingKm)} ${distUnit(car)}`);
       if (hasTime) parts.push(formatDaysRu(remainingDays));
-      badgeText = parts.length ? `${t("left")} ${parts.join(" / ")}` : t("noLimit");
+      if (parts.length) {
+        badgeText = `${t("left")} ${parts.join(" / ")}`;
+      } else if (hasTimeRule && !hasTime) {
+        badgeText = currentLang === "en" ? "No date" : "Нет даты";
+      } else {
+        badgeText = t("noLimit");
+      }
     }
 
+    const datePart = lastRec.date ? formatDateRu(lastRec.date) : (currentLang === "en" ? "No date" : "Без даты");
     const metaLeft = hasTime
-      ? `${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} ${distUnit(car)}) • ${t("dueUntil")} ${dueDateStr}`
-      : `${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} ${distUnit(car)})`;
+      ? `${datePart} (${formatNumber(lastMileage)} ${distUnit(car)}) • ${t("dueUntil")} ${dueDateStr}`
+      : `${datePart} (${formatNumber(lastMileage)} ${distUnit(car)})`;
 
     const intervalParts = [];
     if (hasKm) intervalParts.push(`${formatNumber(intervalKm)} ${distUnit(car)}`);
-    if (hasTime) intervalParts.push(`${intervalMonths} ${t("mo")}`);
+    if (hasTimeRule) intervalParts.push(`${intervalMonths} ${t("mo")}`);
     const intervalLabel = intervalParts.length ? intervalParts.join(" / ") : t("notSet");
 
     const card = document.createElement("div");
@@ -3193,7 +3240,7 @@ function renderResources() {
         <span class="badge ${badgeClass}">${badgeText}</span>
       </div>
       <div class="progress-track">
-        <div class="progress-fill" style="width:${(isOverdueKm || isOverdueTime) ? 100 : effectivePercent}%; background:${barColor};"></div>
+        <div class="progress-fill" style="width:${isOverdue ? 100 : effectivePercent}%; background:${barColor};"></div>
       </div>
       <div class="resource-meta">
         <span>${metaLeft}</span>
