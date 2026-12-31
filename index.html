@@ -419,11 +419,15 @@
       background: var(--bg-color);
       border: none;
       color: var(--hint-color);
-      width: 30px;
-      height: 30px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .form-group {
@@ -517,33 +521,23 @@
       accent-color: var(--button-color);
     }
 
-    .interval-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      background: var(--bg-color);
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-    }
-
-    .interval-row span {
-      font-size: 14px;
-      flex: 1;
-    }
-
-    .interval-row input {
-      width: 105px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--secondary-bg);
-      color: var(--text-color);
-      font-size: 14px;
-      text-align: right;
-    }
+.interval-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  background: var(--bg-color);
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+}
+.interval-row .interval-label {
+  font-size: 13px;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
 
     .fab-btn {
       position: fixed;
@@ -666,19 +660,20 @@
 .interval-inputs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 .interval-input-wrap {
   display: flex;
   align-items: center;
-  gap: 3px;
-  font-size: 12px;
+  gap: 2px;
+  font-size: 11px;
   color: var(--hint-color);
 }
 .interval-input-wrap input {
-  width: 76px;
-  padding: 6px 7px;
-  border-radius: 8px;
+  width: 64px;
+  padding: 5px 5px;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   background: var(--secondary-bg);
   color: var(--text-color);
@@ -686,14 +681,15 @@
   text-align: right;
 }
 .interval-input-wrap input.time-inp {
-  width: 54px;
+  width: 42px;
 }
 .interval-track-cb {
-  width: 18px;
-  height: 18px;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px;
   accent-color: var(--button-color);
   margin: 0;
-  flex-shrink: 0;
+  padding: 0;
   cursor: pointer;
 }
 
@@ -718,13 +714,587 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-}  </style>
+}
+/* Визуальный госномер РФ в шапке */
+.plate-box {
+  display: inline-flex;
+  align-items: stretch;
+  background: #ffffff;
+  color: #111111;
+  border: 1.5px solid #222222;
+  border-radius: 6px;
+  font-family: "Roboto Mono", monospace, sans-serif;
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  cursor: pointer;
+}
+.plate-main {
+  padding: 2px 7px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+}
+.plate-reg {
+  border-left: 1.5px solid #222222;
+  padding: 2px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  min-width: 30px;
+}
+.plate-reg-num {
+  font-size: 11px;
+  font-weight: 800;
+}
+.plate-rus {
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-top: 1px;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rus-flag {
+  display: inline-block;
+  width: 8px;
+  height: 5px;
+  background: linear-gradient(to bottom, #fff 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%);
+  border: 0.5px solid #999;
+}
+
+/* Конструктор госномера в форме авто */
+.plate-builder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1.5px solid #222222;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+.plate-input-cell {
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #111111;
+  background: #f8f9fa;
+  text-transform: uppercase;
+  outline: none;
+  padding: 5px 2px;
+}
+.plate-input-cell:focus {
+  border-color: var(--button-color);
+  background: #eef6ff;
+}
+.p-l1 { width: 34px; }
+.p-d3 { width: 58px; letter-spacing: 1.5px; }
+.p-l2 { width: 46px; letter-spacing: 1.5px; }
+.plate-divider {
+  width: 1.5px;
+  height: 28px;
+  background: #222222;
+  margin: 0 2px;
+}
+.p-reg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.p-reg {
+  width: 50px;
+  font-size: 15px;
+  padding: 3px 2px;
+}
+.p-rus-label {
+  font-size: 8px;
+  font-weight: 800;
+  color: #222222;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Выпадающая подсказка "?" прямо в карточке работы */
+.work-check-card {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.work-check-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.work-tip-text {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 12.5px;
+  color: var(--hint-color);
+  line-height: 1.4;
+}
+.work-tip-text.open {
+  display: block;
+}
+
+/* Выбор суммы TON в донатах */
+.ton-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ton-chip {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 8px 4px;
+  font-size: 13px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ton-chip.active {
+  border-color: var(--button-color);
+  background: rgba(36, 129, 204, 0.14);
+  color: var(--button-color);
+}
+.file-input-box {
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-color);
+}
+.car-model-wrap {
+  position: relative;
+}
+
+.car-suggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 210px;
+  overflow-y: auto;
+  background: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  z-index: 1100;
+  display: none;
+}
+
+.car-suggest-list.open {
+  display: block;
+}
+
+.car-suggest-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.car-suggest-item:last-child {
+  border-bottom: none;
+}
+
+.car-suggest-item:active {
+  background: var(--bg-color);
+}
+.interval-quick-btn {
+  background: none;
+  border: none;
+  color: var(--button-color);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-align: right;
+}
+
+.interval-quick-btn:active {
+  opacity: 0.7;
+}
+/* Сводка расходов и поиск в Истории ТО */
+.stats-card {
+  background: var(--secondary-bg);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--card-shadow);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 11px;
+  color: var(--hint-color);
+  margin-bottom: 2px;
+}
+
+.stat-box strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.history-search-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.history-search-input {
+  width: 100%;
+  padding: 10px 34px 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  font-size: 14px;
+  outline: none;
+  box-shadow: var(--card-shadow);
+}
+
+.history-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-color);
+  border: none;
+  color: var(--hint-color);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-cost-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--button-color);
+  background: rgba(36, 129, 204, 0.12);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.stats-card {
+  cursor: pointer;
+  position: relative;
+}
+
+.stats-yearly-panel {
+  background: var(--secondary-bg);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-top: -4px;
+  margin-bottom: 10px;
+  box-shadow: var(--card-shadow);
+  border-top: 1px dashed var(--border-color);
+  display: none;
+}
+
+.stats-yearly-panel.open {
+  display: block;
+}
+
+.year-row {
+  padding: 7px 8px;
+  border-radius: 9px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.year-row:last-child {
+  margin-bottom: 0;
+}
+
+.year-row.active {
+  background: rgba(36, 129, 204, 0.12);
+}
+
+.year-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.year-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: var(--bg-color);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.year-bar-fill {
+  height: 100%;
+  background: var(--button-color);
+  border-radius: 99px;
+}
+/* Уплотнение шапки вкладок для 4 пунктов */
+.tab {
+  font-size: 13px;
+  padding: 9px 4px;
+}
+
+/* Модуль аналитики интервалов ТО */
+.period-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--bg-color);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.period-tab {
+  background: transparent;
+  color: var(--hint-color);
+  border: none;
+  border-radius: 7px;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.period-tab.active {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.node-chips-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.node-chip {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.node-chip.active {
+  background: var(--button-color);
+  color: var(--button-text);
+  border-color: var(--button-color);
+}
+
+.chart-wrap {
+  position: relative;
+  padding-top: 18px;
+  margin-top: 4px;
+}
+
+.chart-target-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--warning-color);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chart-target-badge {
+  position: absolute;
+  right: 0;
+  top: -16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--warning-color);
+  background: var(--secondary-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.chart-scroll {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+  padding-right: 10px;
+  scrollbar-width: none;
+}
+
+.chart-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 52px;
+  max-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-val {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+.chart-bar-area {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.chart-bar {
+  width: 26px;
+  border-radius: 6px 6px 2px 2px;
+  transition: height 0.25s ease;
+}
+
+.chart-bar.current {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--button-color),
+    var(--button-color) 5px,
+    rgba(36, 129, 204, 0.55) 5px,
+    rgba(36, 129, 204, 0.55) 10px
+  );
+}
+
+.chart-date {
+  font-size: 10px;
+  color: var(--hint-color);
+  margin-top: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.analytics-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.stat-mini-box {
+  background: var(--bg-color);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-mini-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.stat-mini-lbl {
+  font-size: 10.5px;
+  color: var(--hint-color);
+  margin-top: 2px;
+}
+.chart-col {
+  flex: 1;
+  min-width: 64px;
+  max-width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-subval {
+  font-size: 9.5px;
+  color: var(--hint-color);
+  margin-top: 2px;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+/* Переключатель языка RU / EN в шапке */
+.lang-btn {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  border-radius: 10px;
+  height: 40px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+/* Международный госномер в шапке (EN) */
+.plate-box-intl {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  color: #111111;
+  border: 1.5px solid #222222;
+  border-radius: 6px;
+  font-family: "Roboto Mono", monospace, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  padding: 3px 9px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  cursor: pointer;
+}
+  </style>
 </head>
 <body>
   <div class="container">
     <div class="header-card">
       <div class="car-selector-row">
         <select id="carSelect" class="car-select"></select>
+        <button id="langToggleBtn" class="lang-btn" title="Language / Язык">RU</button>
         <button id="editCarBtn" class="icon-btn" title="Настройки авто">⚙️</button>
         <button id="addCarBtn" class="icon-btn" title="Добавить авто">＋</button>
       </div>
@@ -741,6 +1311,7 @@
     <div class="tabs">
       <div class="tab active" data-tab="resources">Ресурс узлов</div>
       <div class="tab" data-tab="history">История ТО</div>
+      <div class="tab" data-tab="analytics">Аналитика</div>
       <div class="tab" data-tab="backup">Бэкап</div>
     </div>
 
@@ -753,8 +1324,41 @@
     </div>
 
     <div id="historyTab" style="display:none;">
+      <div id="historyStatsBlock" class="stats-card" style="display:none;" title="Нажмите, чтобы сравнить расходы по годам"></div>
+      <div id="historyYearlyPanel" class="stats-yearly-panel"></div>
+      <div id="historySearchWrap" class="history-search-wrap" style="display:none;">
+        <input type="text" id="historySearchInput" class="history-search-input" placeholder="🔍 Поиск по работам, артикулу или дате..." autocomplete="off" />
+        <button type="button" id="historySearchClear" class="history-search-clear" title="Очистить поиск">✕</button>
+      </div>
       <div class="section-title">Выполненные обслуживания</div>
       <div id="historyList"></div>
+    </div>
+
+    <div id="analyticsTab" style="display:none;">
+      <div class="section-title">📈 Анализ интервалов ТО</div>
+      <div class="backup-card" id="interval-analytics-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-weight:700; font-size:15px;">Фактические пробеги</div>
+          <span style="font-size:12px; color:var(--hint-color);" id="analytics-node-norm"></span>
+        </div>
+
+        <div class="period-tabs" id="analytics-periods">
+          <button type="button" class="period-tab" data-period="6m" onclick="setAnalyticsPeriod('6m')">6 мес</button>
+          <button type="button" class="period-tab" data-period="1y" onclick="setAnalyticsPeriod('1y')">1 год</button>
+          <button type="button" class="period-tab" data-period="2y" onclick="setAnalyticsPeriod('2y')">2 года</button>
+          <button type="button" class="period-tab active" data-period="all" onclick="setAnalyticsPeriod('all')">Всё время</button>
+        </div>
+
+        <div class="node-chips-scroll" id="analytics-node-chips"></div>
+        <div id="analytics-chart-body"></div>
+      </div>
+      <div class="backup-card" id="analytics-cost-card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div id="analytics-cost-title" style="font-weight:700; font-size:15px;">💰 Расходы: запчасти и работы</div>
+          <span id="analytics-cost-period-badge" style="font-size:12px; color:var(--hint-color);"></span>
+        </div>
+        <div id="analytics-cost-body"></div>
+      </div>
     </div>
 
     <div id="backupTab" style="display:none;">
@@ -773,11 +1377,13 @@
       <div class="backup-card">
         <div class="backup-title">Импорт данных</div>
         <div class="backup-desc">
-          Вставьте ранее сохраненный JSON-код ниже для восстановления гаража и истории ТО. Текущие данные будут заменены.
+          Выберите ранее сохраненный файл .json с устройства или вставьте JSON-код ниже. Текущие данные будут заменены.
         </div>
-        <textarea id="backupImportText" class="backup-textarea" rows="5" placeholder='{"version":"v12","cars":[...]}'></textarea>
+        <input type="file" id="backupImportFile" class="file-input-box" accept=".json,application/json,text/plain" />
+        <textarea id="backupImportText" class="backup-textarea" rows="5" placeholder='{"version":"v15","cars":[...]}'></textarea>
         <button id="restoreBackupBtn" class="btn-primary">📥 Восстановить из текста</button>
       </div>
+
     </div>
   </div>
 
@@ -800,14 +1406,36 @@
         <input type="number" id="recordMileage" class="form-input" inputmode="numeric" />
       </div>
       <div class="form-group">
-        <label class="form-label">Выполненные работы</label>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label class="form-label" style="margin-bottom:0;">Выполненные работы</label>
+          <button type="button" id="toggleAllWorksBtn" class="toggle-all-btn">Выбрать все</button>
+        </div>
         <div id="workCheckboxesContainer" class="work-checkbox-list"></div>
       </div>
       <div class="form-group">
         <label class="form-label" for="recordNote">Комментарий / артикулы запчастей</label>
         <input type="text" id="recordNote" class="form-input" placeholder="Например: масло 5W-30, фильтр Mann" />
       </div>
-      <button id="saveRecordBtn" class="btn-primary">Сохранить запись ТО</button>
+      <div class="form-group">
+        <label class="switch-row">
+          <span id="recIsInitialLbl">Первая запись (отсчёт с покупки)</span>
+          <input type="checkbox" id="recordIsInitial" />
+        </label>
+      </div>
+      <div class="form-row-2" style="grid-template-columns: 1fr 1fr;">
+        <div>
+          <label class="form-label" for="recordCost">Запчасти / материалы, ₽</label>
+          <input type="number" id="recordCost" class="form-input" min="0" inputmode="numeric" placeholder="0" />
+        </div>
+        <div>
+          <label class="form-label" for="recordWorkCost">Стоимость работ, ₽</label>
+          <input type="number" id="recordWorkCost" class="form-input" min="0" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap: 8px;">
+        <button type="button" id="cancelRecordBtn" class="btn-outline" onclick="closeModal('recordModal')">Отмена</button>
+        <button type="button" id="saveRecordBtn" class="btn-primary">Сохранить запись ТО</button>
+      </div>
     </div>
   </div>
 
@@ -831,23 +1459,51 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <div id="carModalTitle" class="modal-title">Автомобиль</div>
-        <button class="close-btn" onclick="closeModal('carModal')">✕</button>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" id="deleteCarBtn" class="close-btn" style="color:var(--danger-color); background:rgba(255,59,48,0.12); display:none;" title="Удалить автомобиль">🗑️</button>
+          <button type="button" class="close-btn" onclick="closeModal('carModal')">✕</button>
+        </div>
       </div>
       <input type="hidden" id="editCarId" />
-      <div class="form-group">
-        <label class="form-label" for="carNameInput">Марка и модель</label>
-        <input type="text" id="carNameInput" class="form-input" placeholder="Например: Kia Rio 1.6" />
+            <div class="form-row-2" style="grid-template-columns: 1fr 1.15fr;">
+        <div>
+          <label class="form-label" for="carBrandInput">Марка</label>
+          <div class="car-model-wrap">
+            <input type="text" id="carBrandInput" class="form-input" placeholder="Toyota, Kia..." autocomplete="off" />
+            <div id="carBrandSuggestList" class="car-suggest-list"></div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="carModelInput">Модель</label>
+          <div class="car-model-wrap">
+            <input type="text" id="carModelInput" class="form-input" placeholder="Camry, Rio..." autocomplete="off" />
+            <div id="carModelSuggestList" class="car-suggest-list"></div>
+          </div>
+        </div>
       </div>
-<div class="form-row-2">
-  <div>
-    <label class="form-label">Госномер</label>
-    <input type="text" id="carPlateInput" class="form-input" placeholder="А123ВС77" style="text-transform: uppercase;" />
-  </div>
-  <div>
-    <label class="form-label">VIN-номер</label>
-    <input type="text" id="carVinInput" class="form-input" placeholder="17 символов" maxlength="17" style="text-transform: uppercase;" />
-  </div>
-</div>
+
+
+      <div class="form-group">
+        <label class="form-label" id="carPlateLabel">Госномер (необязательно)</label>
+        <div id="plateRuBuilder" class="plate-builder">
+          <input type="text" id="p-l1" class="plate-input-cell p-l1" maxlength="1" placeholder="A" autocomplete="off" />
+          <input type="text" id="p-d3" class="plate-input-cell p-d3" maxlength="3" inputmode="numeric" placeholder="000" autocomplete="off" />
+          <input type="text" id="p-l2" class="plate-input-cell p-l2" maxlength="2" placeholder="AA" autocomplete="off" />
+          <div class="plate-divider"></div>
+          <div class="p-reg-wrap">
+            <input type="text" id="p-reg" class="plate-input-cell p-reg" maxlength="3" inputmode="numeric" placeholder="777" autocomplete="off" />
+            <span class="p-rus-label">RUS <span class="rus-flag"></span></span>
+          </div>
+        </div>
+        <div id="plateIntlWrap" style="display:none;">
+          <input type="text" id="carPlateIntlInput" class="form-input" maxlength="15" placeholder="ABC-1234" style="text-transform: uppercase; font-family: monospace; font-weight: 700; letter-spacing: 0.8px;" autocomplete="off" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="carVinInput">VIN-номер (необязательно)</label>
+        <input type="text" id="carVinInput" class="form-input" placeholder="17 символов" maxlength="17" style="text-transform: uppercase;" />
+      </div>
+
             <div class="form-group">
         <label class="form-label" for="carMileageInput">Текущий пробег (км)</label>
         <input type="number" id="carMileageInput" class="form-input" inputmode="numeric" />
@@ -864,41 +1520,71 @@
       </div>
       <div class="form-group">
         <label class="switch-row">
-          <span>Задние барабанные тормоза</span>
+          <span id="rearDrumLblSpan">Задние тормоза барабанные</span>
           <input type="checkbox" id="carRearDrumInput" />
         </label>
       </div>
       <div class="form-group">
+        <label class="switch-row">
+          <span id="dieselLblSpan">Дизельный двигатель (Diesel)</span>
+          <input type="checkbox" id="carDieselInput" />
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="switch-row">
+          <span id="milesUnitLblSpan">Пробег в милях (mi)</span>
+          <input type="checkbox" id="carMilesInput" />
+        </label>
+      </div>
+      <div class="form-group">
         <label class="form-label">Межсервисные интервалы (км / мес.)</label>
-        <div id="intervalsHelperBar" class="intervals-helper-bar" style="display:none;">
+        <div id="intervalsHelperBar" class="intervals-helper-bar">
           <span>Отметьте узлы для отсчёта с покупки:</span>
           <button type="button" id="toggleAllIntervalsBtn" class="toggle-all-btn">Снять все</button>
         </div>
         <div id="intervalsContainer"></div>
       </div>
-      <button id="saveCarBtn" class="btn-primary">Сохранить</button>
-      <button id="deleteCarBtn" class="btn-danger mt-8" style="display:none;">Удалить автомобиль</button>
+      <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap: 8px;">
+        <button type="button" id="cancelCarBtn" class="btn-outline" onclick="closeModal('carModal')">Отмена</button>
+        <button type="button" id="saveCarBtn" class="btn-primary">Сохранить</button>
+      </div>
     </div>
   </div>
 
-  <!-- Модальное окно: Поддержать автора (TON) -->
+    <!-- Модальное окно: Поддержать автора (TON) -->
   <div id="donateModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
         <div class="modal-title">💎 Поддержать автора</div>
         <button class="close-btn" onclick="closeModal('donateModal')">✕</button>
       </div>
-      <p style="font-size:14px; margin-top:0; margin-bottom:14px;">
-        Если приложение помогает вам вести учет обслуживания автомобиля, вы можете поддержать развитие проекта переводом в сети <b>TON</b>:
+      <p style="font-size:14px; margin-top:0; margin-bottom:12px;">
+        Если приложение помогает вести учет обслуживания автомобиля, вы можете поддержать развитие проекта переводом в сети <b>TON</b>:
       </p>
+      <div class="form-group">
+        <label class="form-label">Сумма перевода (TON)</label>
+        <div class="ton-chips">
+          <button type="button" class="ton-chip active" onclick="selectTonAmount(1, this)">1 TON</button>
+          <button type="button" class="ton-chip" onclick="selectTonAmount(2, this)">2 TON</button>
+          <button type="button" class="ton-chip" onclick="selectTonAmount(5, this)">5 TON</button>
+          <button type="button" class="ton-chip" onclick="selectTonAmount(10, this)">10 TON</button>
+        </div>
+        <input type="number" id="tonAmountInput" class="form-input" value="1" step="0.5" min="0.1" inputmode="decimal" placeholder="Или введите свою сумму" />
+      </div>
       <div class="form-group">
         <label class="form-label" for="tonWalletInput">Кошелек TON</label>
         <input type="text" id="tonWalletInput" class="form-input" readonly value="UQBloDhkffaHMTFyBqNMmUaSFKxWCtwt4-nEmIbX4X3D1SZ0" style="font-size:12px; font-family:monospace;" />
       </div>
-      <button id="copyWalletBtn" class="btn-outline">📋 Скопировать адрес кошелька</button>
-      <a class="btn-primary mt-8" href="ton://transfer/UQBloDhkffaHMTFyBqNMmUaSFKxWCtwt4-nEmIbX4X3D1SZ0" target="_blank" rel="noopener">🚀 Открыть в кошельке Telegram</a>
+      <button id="sendTonBtn" class="btn-primary">🚀 Открыть кошелек и перевести</button>
+      <button id="copyWalletBtn" class="btn-outline mt-8">📋 Скопировать адрес кошелька</button>
+      <div style="border-top:1px dashed var(--border-color); margin:14px 0;"></div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" id="starsDonateLbl">Быстрый донат (Telegram Stars / Карта)</label>
+        <button id="sendTributeBtn" type="button" class="btn-primary">⭐ Поддержать через Tribute</button>
+      </div>
     </div>
   </div>
+
 
   <!-- Всплывающая подсказка "?" -->
   <div id="hintPopover" class="hint-popover" onclick="closeHint()">
@@ -909,13 +1595,651 @@
     </div>
   </div>
 
+  <!-- Модальное окно: Подтверждение действия -->
+  <div id="confirmPopover" class="hint-popover" onclick="closeConfirm(false)">
+    <div class="hint-box" onclick="event.stopPropagation()">
+      <div id="confirmTitle" class="hint-box-title">Подтверждение</div>
+      <div id="confirmText" class="hint-box-text"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" id="confirmCancelBtn" class="btn-outline" onclick="closeConfirm(false)">Отмена</button>
+        <button type="button" id="confirmOkBtn" class="btn-primary" onclick="closeConfirm(true)">ОК</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Быстрое изменение интервала узла -->
+  <div id="quickIntervalModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="quickIntervalTitle" class="modal-title">Интервал замены</div>
+        <button class="close-btn" onclick="closeModal('quickIntervalModal')">✕</button>
+      </div>
+      <input type="hidden" id="quickIntervalKey" />
+      <div class="form-row-2" style="grid-template-columns: 1fr 1fr;">
+        <div>
+          <label class="form-label" for="quickIntervalKmInput">Пробег (км)</label>
+          <input type="number" id="quickIntervalKmInput" class="form-input" min="0" inputmode="numeric" placeholder="0 — без учёта" />
+        </div>
+        <div>
+          <label class="form-label" for="quickIntervalMonthsInput">Срок (мес.)</label>
+          <input type="number" id="quickIntervalMonthsInput" class="form-input" min="0" inputmode="numeric" placeholder="0 — без учёта" />
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--hint-color); margin-bottom:14px;">
+        Укажите <b>0</b>, если параметр не нужно отслеживать (например, 0 км для аккумулятора или 0 мес. для колодок).
+      </div>
+      <button id="saveQuickIntervalBtn" class="btn-primary">Сохранить интервал</button>
+      <button id="resetQuickIntervalBtn" type="button" class="btn-outline mt-8">↺ Сбросить на стандартный</button>
+      <button id="hideQuickNodeBtn" type="button" class="btn-danger mt-8">🙈 Скрыть узел с главного экрана</button>
+    </div>
+  </div>
+
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
     }
+    const LANG_LS_KEY = "car_to_app_lang";
+    let currentLang = (() => {
+      try {
+        const saved = localStorage.getItem(LANG_LS_KEY);
+        if (saved === "ru" || saved === "en") return saved;
+      } catch (e) {}
+      const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+        ? (tg.initDataUnsafe.user.language_code || "").toLowerCase()
+        : (navigator.language || "").toLowerCase();
+      return tgLang.startsWith("ru") ? "ru" : "en";
+    })();
 
+    const I18N = {
+      ru: {
+        appTitle: "Учет ТО автомобиля",
+        currentMileage: "Текущий пробег",
+        updateMileage: "Обновить пробег",
+        tabResources: "Ресурс узлов",
+        tabHistory: "История ТО",
+        tabAnalytics: "Аналитика",
+        tabBackup: "Бэкап",
+        secRemaining: "Остаток ресурса до замены",
+        secHistory: "Выполненные обслуживания",
+        secAnalytics: "📈 Анализ интервалов ТО",
+        secBackup: "💾 Резервная копия",
+        donateBtn: "💎 Поддержать автора",
+        addRecordBtn: "+ Добавить запись ТО",
+        exportTitle: "Экспорт данных",
+        exportDesc: "Скопируйте JSON-код вашей базы, чтобы сохранить его в заметках или перенести на другое устройство, либо скачайте файл.",
+        copyDataBtn: "📋 Скопировать данные",
+        downloadJsonBtn: "⬇️ Скачать файл .json",
+        importTitle: "Импорт данных",
+        importDesc: "Выберите ранее сохраненный файл .json с устройства или вставьте JSON-код ниже. Текущие данные будут заменены.",
+        restoreTextBtn: "📥 Восстановить из текста",
+        newRecordTitle: "Новая запись ТО",
+        editRecordTitle: "Редактировать запись ТО",
+        warnMileageConflictLess: "Внимание: пробег ({mileage} {unit}) меньше, чем в более ранней записи от {date} ({otherMileage} {unit}). Всё равно сохранить?",
+        warnMileageConflictMore: "Внимание: пробег ({mileage} {unit}) больше, чем в более поздней записи от {date} ({otherMileage} {unit}). Всё равно сохранить?",
+        recDateLbl: "Дата обслуживания",
+        recMileageLbl: "Пробег на момент ТО (км)",
+        recWorksLbl: "Выполненные работы",
+        recIsInitialLbl: "Первая запись (отсчёт с покупки)",
+        recNoteLbl: "Комментарий / артикулы запчастей",
+        recNotePh: "Например: масло 5W-30, фильтр Mann",
+        recCostLbl: "Запчасти / материалы, ₽ (необязательно)",
+        recWorkCostLbl: "Стоимость работ, ₽",
+        costPartsShort: "запч.",
+        costWorkShort: "раб.",
+        analyticsCostTitle: "💰 Расходы: запчасти и работы",
+        partsTotalLbl: "Запчасти",
+        workTotalLbl: "Работы",
+        allCostTotalLbl: "Итого",
+        recCostPh: "Например: 8500",
+        saveRecordBtn: "Сохранить запись ТО",
+        cancelBtn: "Отмена",
+        mileageModalTitle: "Обновить пробег",
+        newMileageLbl: "Новый текущий пробег (км)",
+        saveMileageBtn: "Сохранить пробег",
+        carSettingsTitle: "Настройки автомобиля",
+        newCarTitle: "Новый автомобиль",
+        brandLbl: "Марка",
+        modelLbl: "Модель",
+        plateLbl: "Госномер (необязательно)",
+        vinLbl: "VIN-номер",
+        vinPh: "17 символов",
+        carMileageLbl: "Текущий пробег (км)",
+        purchaseDateLbl: "Дата покупки",
+        purchaseMileageLbl: "Пробег при покупке",
+        rearDrumLbl: "Задние тормоза барабанные",
+        dieselLbl: "Дизельный двигатель (Diesel)",
+        milesUnitLbl: "Пробег в милях (mi)",
+        mi: "миль",
+        miShort: "миль",
+        perMiUnit: "₽/миля",
+        perMi: "На 1 милю пробега",
+        intervalsLblMi: "Межсервисные интервалы (миль / мес.)",
+        carMileageLblMi: "Текущий пробег (миль)",
+        recMileageLblMi: "Пробег на момент ТО (миль)",
+        newMileageLblMi: "Новый текущий пробег (миль)",
+        quickMiLbl: "Пробег (миль)",
+        intervalsLbl: "Межсервисные интервалы (км / мес.)",
+        trackFromPurchase: "Отметьте узлы для отсчёта с покупки:",
+        trackNodes: "Отметьте отслеживаемые узлы:",
+        uncheckAll: "Снять все",
+        checkAll: "Выбрать все",
+        saveBtn: "Сохранить",
+        deleteCarBtn: "Удалить автомобиль",
+        donateTitle: "💎 Поддержать автора",
+        donateDesc: "Если приложение помогает вести учет обслуживания автомобиля, вы можете поддержать развитие проекта переводом в сети <b>TON</b>:",
+        tonAmountLbl: "Сумма перевода (TON)",
+        tonAmountPh: "Или введите свою сумму",
+        tonWalletLbl: "Кошелек TON",
+        sendTonBtn: "🚀 Открыть кошелек и перевести",
+        copyWalletBtn: "📋 Скопировать адрес кошелька",
+        starsDonateLbl: "Быстрый донат (Telegram Stars / Карта)",
+        sendTributeBtn: "⭐ Поддержать через Tribute",
+        gotItBtn: "Понятно",
+        quickKmLbl: "Пробег (км)",
+        quickMonthsLbl: "Срок (мес.)",
+        quickZeroPh: "0 — без учёта",
+        quickHint: "Укажите <b>0</b>, если параметр не нужно отслеживать (например, 0 км для аккумулятора или 0 мес. для колодок).",
+        saveIntervalBtn: "Сохранить интервал",
+        resetDefaultBtn: "↺ Сбросить на стандартный",
+        hideNodeBtn: "🙈 Скрыть узел с главного экрана",
+        factIntervals: "Фактические интервалы",
+        p6m: "6 мес", p1y: "1 год", p2y: "2 года", pall: "Всё время",
+        km: "км", mo: "мес.", moShort: "мес", days: "дн.", cur: "₽",
+        defaultCarName: "Мой автомобиль",
+        purchaseNote: "Покупка автомобиля (начальный отсчёт)",
+        emptyResources: "Нет данных для расчёта ресурса.<br>Добавьте первую запись ТО, чтобы начать отслеживать износ узлов.",
+        emptyHistory: "Записей ТО пока нет.<br>Нажмите «+ Добавить запись ТО», чтобы внести первое обслуживание.",
+        emptySearch: "Записей за выбранный период или по запросу не найдено.",
+        searchPh: "🔍 Поиск по работам, артикулу или дате...",
+        overdue: "Перепробег",
+        soon: "Скоро",
+        left: "Осталось",
+        noLimit: "Без ограничения",
+        dueUntil: "до",
+        notSet: "не задан",
+        noNorm: "Без нормы",
+        norm: "Норма",
+        editBtn: "Изменить",
+        delBtn: "Удалить",
+        forYear: "За",
+        yrShort: "г.",
+        totalSpent: "Всего на ТО",
+        perKm: "На 1 км пробега",
+        perKmUnit: "₽/км",
+        yearlyCmp: "Сравнение по годам (нажмите для фильтра)",
+        resetFilter: "Сбросить",
+        yearWord: "год",
+        toShort: "ТО",
+        nowLabel: "Сейчас",
+        avgKm: "Средний пробег",
+        avgTerm: "Средний срок",
+        intervalsCount: "Интервалов",
+        noPeriodData: "За выбранный период замен этого узла не было.",
+        analyticsEmpty: "Отмечайте выполненные работы галочками при записи ТО, чтобы здесь строился график интервалов.",
+        toastPlateCopied: "Госномер скопирован!",
+        toastVinCopied: "VIN скопирован!",
+        toastIntervalSaved: "Интервал обновлён",
+        toastNodeHidden: "Узел скрыт",
+        toastBackupCopied: "Данные резервной копии скопированы в буфер обмена!",
+        toastWalletCopied: "Адрес TON-кошелька скопирован!",
+        errPlateRu: "Заполните госномер полностью по шаблону (1 буква, 3 цифры, 2 буквы, 2–3 цифры региона) или оставьте поля пустыми.",
+        errInvalidMileage: "Укажите корректный пробег.",
+        errEmptyRecord: "Выберите хотя бы одну выполненную работу или заполните комментарий.",
+        confirmDelRecord: "Удалить эту запись ТО?",
+        confirmDelCar: "Удалить автомобиль и всю его историю ТО?",
+        confirmHideNode: "Скрыть «{name}» с главного экрана? Вернуть узел можно в настройках автомобиля (⚙️).",
+        errBackupFmt: "Неверный формат резервной копии. Ожидается JSON со списком автомобилей.",
+        confirmRestore: "Заменить текущие данные в приложении данными из резервной копии (автомобилей: {count})?",
+        msgRestored: "Данные успешно восстановлены и сохранены!",
+        errEmptyBackup: "Вставьте ранее сохраненный JSON-код или выберите файл .json.",
+        errJsonParse: "Ошибка разбора JSON: ",
+        errTonAmt: "Укажите корректную сумму в TON."
+      },
+      en: {
+        appTitle: "Car Maintenance Tracker",
+        currentMileage: "Current Mileage",
+        updateMileage: "Update Mileage",
+        tabResources: "Lifespan",
+        tabHistory: "History",
+        tabAnalytics: "Analytics",
+        tabBackup: "Backup",
+        secRemaining: "Remaining Service Life",
+        secHistory: "Service History",
+        secAnalytics: "📈 Service Interval Analytics",
+        secBackup: "💾 Data Backup",
+        donateBtn: "💎 Support Author",
+        addRecordBtn: "+ Add Service Record",
+        exportTitle: "Export Data",
+        exportDesc: "Copy the JSON backup code to save it in your notes or transfer to another device, or download the file.",
+        copyDataBtn: "📋 Copy Backup Data",
+        downloadJsonBtn: "⬇️ Download .json File",
+        importTitle: "Import Data",
+        importDesc: "Select a previously saved .json file from your device or paste the JSON code below. Current data will be replaced.",
+        restoreTextBtn: "📥 Restore from Text",
+        newRecordTitle: "New Service Record",
+        editRecordTitle: "Edit Service Record",
+        warnMileageConflictLess: "Warning: mileage ({mileage} {unit}) is lower than an earlier record on {date} ({otherMileage} {unit}). Save anyway?",
+        warnMileageConflictMore: "Warning: mileage ({mileage} {unit}) is higher than a later record on {date} ({otherMileage} {unit}). Save anyway?",
+        recDateLbl: "Service Date",
+        recMileageLbl: "Mileage at Service (km)",
+        recWorksLbl: "Completed Services",
+        recIsInitialLbl: "Initial record (baseline from purchase)",
+        recNoteLbl: "Notes / Part Numbers",
+        recNotePh: "E.g.: 5W-30 oil, Mann filter",
+        recCostLbl: "Parts / Materials ($) (optional)",
+        recWorkCostLbl: "Labor Cost ($)",
+        costPartsShort: "parts",
+        costWorkShort: "labor",
+        analyticsCostTitle: "💰 Expenses: Parts & Labor",
+        partsTotalLbl: "Parts",
+        workTotalLbl: "Labor",
+        allCostTotalLbl: "Total",
+        recCostPh: "E.g.: 150",
+        saveRecordBtn: "Save Record",
+        cancelBtn: "Cancel",
+        mileageModalTitle: "Update Mileage",
+        newMileageLbl: "New Current Mileage (km)",
+        saveMileageBtn: "Save Mileage",
+        carSettingsTitle: "Vehicle Settings",
+        newCarTitle: "New Vehicle",
+        brandLbl: "Make",
+        modelLbl: "Model",
+        plateLbl: "License Plate (optional)",
+        vinLbl: "VIN Number (optional)",
+        vinPh: "17 characters",
+        carMileageLbl: "Current Mileage (km)",
+        purchaseDateLbl: "Purchase Date",
+        purchaseMileageLbl: "Mileage at Purchase",
+        rearDrumLbl: "Rear drum brakes",
+        dieselLbl: "Diesel engine",
+        milesUnitLbl: "Track mileage in miles (mi)",
+        mi: "mi",
+        miShort: "mi",
+        perMiUnit: "/mi",
+        perMi: "Cost per mi",
+        intervalsLblMi: "Service Intervals (mi / mo.)",
+        carMileageLblMi: "Current Mileage (mi)",
+        recMileageLblMi: "Mileage at Service (mi)",
+        newMileageLblMi: "New Current Mileage (mi)",
+        quickMiLbl: "Distance (mi)",
+        intervalsLbl: "Service Intervals (km / mo.)",
+        trackFromPurchase: "Select items to track from purchase:",
+        trackNodes: "Select tracked items:",
+        uncheckAll: "Uncheck all",
+        checkAll: "Check all",
+        saveBtn: "Save",
+        deleteCarBtn: "Delete Vehicle",
+        donateTitle: "💎 Support the Author",
+        donateDesc: "If this app helps you track your car maintenance, you can support the project via <b>TON</b>:",
+        tonAmountLbl: "Amount (TON)",
+        tonAmountPh: "Or enter custom amount",
+        tonWalletLbl: "TON Wallet",
+        sendTonBtn: "🚀 Open Wallet & Send",
+        copyWalletBtn: "📋 Copy Wallet Address",
+        starsDonateLbl: "Quick Donate (Telegram Stars / Card)",
+        sendTributeBtn: "⭐ Support via Tribute",
+        gotItBtn: "Got it",
+        quickKmLbl: "Distance (km)",
+        quickMonthsLbl: "Period (mo.)",
+        quickZeroPh: "0 — disabled",
+        quickHint: "Set <b>0</b> if the parameter should not be tracked (e.g., 0 km for battery or 0 mo. for brake pads).",
+        saveIntervalBtn: "Save Interval",
+        resetDefaultBtn: "↺ Reset to Default",
+        hideNodeBtn: "🙈 Hide from Main Screen",
+        factIntervals: "Actual Intervals",
+        p6m: "6 mo", p1y: "1 yr", p2y: "2 yrs", pall: "All time",
+km: "km", mo: "mo.", moShort: "mo", days: "d", cur: "$",
+defaultCarName: "My Car",
+purchaseNote: "Vehicle purchase (initial baseline)",
+ emptyResources: "No data to calculate lifespan.<br>Add your first service record to start tracking wear.",
+ emptyHistory: "No service records yet.<br>Tap «+ Add Service Record» to log your first maintenance.",
+emptySearch: "No records found for the selected period or query.",
+searchPh: "🔍 Search by service, part number or date...",
+overdue: "Overdue",
+soon: "Due soon",
+left: "Left",
+noLimit: "No limit",
+dueUntil: "due",
+notSet: "not set",
+noNorm: "No limit",
+norm: "Target",
+editBtn: "Edit",
+delBtn: "Delete",
+forYear: "Year",
+yrShort: "",
+totalSpent: "Total Spent",
+perKm: "Cost per km",
+perKmUnit: "/km",
+yearlyCmp: "Yearly comparison (tap to filter)",
+resetFilter: "Reset",
+yearWord: "",
+toShort: "visits",
+nowLabel: "Now",
+avgKm: "Avg. Distance",
+avgTerm: "Avg. Period",
+intervalsCount: "Intervals",
+noPeriodData: "No replacements recorded for this item in the selected period.",
+analyticsEmpty: "Check completed services when logging maintenance to build an interval chart here.",
+toastPlateCopied: "License plate copied!",
+toastVinCopied: "VIN copied!",
+toastIntervalSaved: "Interval updated",
+toastNodeHidden: "Item hidden",
+toastBackupCopied: "Backup JSON copied to clipboard!",
+toastWalletCopied: "TON wallet address copied!",
+errPlateRu: "Enter the full license plate or leave it empty.",
+errInvalidMileage: "Please enter a valid mileage.",
+errEmptyRecord: "Select at least one service or enter a note.",
+confirmDelRecord: "Delete this service record?",
+confirmDelCar: "Delete this vehicle and all its service history?",
+confirmHideNode: "Hide «{name}» from the main screen? You can restore it in vehicle settings (⚙️).",
+errBackupFmt: "Invalid backup format. Expected JSON with a list of vehicles.",
+confirmRestore: "Replace current app data with backup data (vehicles: {count})?",
+msgRestored: "Data successfully restored and saved!",
+errEmptyBackup: "Paste a previously saved JSON code or select a .json file.",
+errJsonParse: "JSON parse error: ",
+errTonAmt: "Please enter a valid TON amount."
+}
+};
+    const WORK_DEFINITIONS_EN = {
+      engine_oil: {
+        label: "Engine oil change",
+        short: "Engine oil",
+        hint: "Recommended every 7,000 – 10,000 km or once a year to protect the engine from wear and sludge."
+      },
+      oil_filter: {
+        label: "Oil filter replacement",
+        short: "Oil filter",
+        hint: "Must be replaced with every engine oil change to trap metal particles and contaminants."
+      },
+      air_filter: {
+        label: "Air filter replacement",
+        short: "Air filter",
+        hint: "Cleans intake air entering the engine. A clogged filter increases fuel consumption."
+      },
+      cabin_filter: {
+        label: "Cabin filter replacement",
+        short: "Cabin filter",
+        hint: "Keeps cabin air clean and maintains proper heater and A/C airflow."
+      },
+      wiper_blades: {
+        label: "Wiper blades replacement",
+        short: "Wiper blades",
+        hint: "Recommended once a year (usually before winter/rainy season) to prevent streaking and windshield scratches."
+      },
+      fuel_filter: {
+        label: "Fuel filter replacement",
+        short: "Fuel filter",
+        hint: "Removes impurities and moisture from fuel before it reaches the engine (typically every 30,000 – 60,000 km)."
+      },
+      front_pads: {
+        label: "Front brake pads replacement",
+        short: "Front brake pads",
+        hint: "Front pads wear faster than rear ones. Inspect pad thickness at every service."
+      },
+      rear_pads: {
+        label: "Rear brake pads replacement",
+        short: "Rear brake pads",
+        hint: "Replaced as friction lining wears down (usually 1.5–2x less often than front pads)."
+      },
+      front_discs: {
+        label: "Front brake rotors replacement",
+        short: "Front brake rotors",
+        hint: "Replace when minimum thickness is reached, or if vibration or deep scoring occurs."
+      },
+      rear_discs: {
+        label: "Rear brake rotors replacement",
+        short: "Rear brake rotors",
+        hint: "Applicable to vehicles with rear disc brakes upon reaching critical wear."
+      },
+      rear_drums: {
+        label: "Rear brake drums replacement",
+        short: "Rear brake drums",
+        hint: "Applicable to vehicles with rear drum brakes when maximum inner diameter is exceeded."
+      },
+      transmission_oil: {
+        label: "Transmission fluid change",
+        short: "Transmission fluid",
+        hint: "Extends manual or automatic transmission life and ensures smooth shifting."
+      },
+      awd_oil: {
+        label: "AWD / differential / transfer case oil",
+        short: "AWD / Diff oil",
+        hint: "For AWD/4WD vehicles: change oil in transfer case, rear differential, and coupling (Haldex, etc.) every 40,000 – 50,000 km."
+      },
+      brake_fluid: {
+        label: "Brake fluid flush",
+        short: "Brake fluid",
+        hint: "Brake fluid absorbs moisture over time, lowering its boiling point. Recommended every 2 years or 30,000 – 40,000 km."
+      },
+      power_steering_fluid: {
+        label: "Power steering fluid flush",
+        short: "Power steering fluid",
+        hint: "For vehicles with hydraulic power steering: protects pump and steering rack. Replace every 50,000 – 60,000 km or 3 years."
+      },
+      coolant: {
+        label: "Coolant / antifreeze flush",
+        short: "Coolant",
+        hint: "Additives degrade over time, leading to cooling system corrosion and overheating (typically every 45,000 – 60,000 km)."
+      },
+      radiator_wash: {
+        label: "Radiator & condenser cleaning",
+        short: "Radiator wash",
+        hint: "Cleaning engine and A/C radiators from dirt, road salt, and debris to prevent engine and transmission overheating."
+      },
+      drive_belt: {
+        label: "Serpentine / drive belt & pulleys",
+        short: "Drive belt",
+        hint: "Drives alternator, water pump, and A/C compressor. Inspect at every service and replace around 60,000 km."
+      },
+      timing_belt: {
+        label: "Timing belt / chain replacement",
+        short: "Timing belt / chain",
+        hint: "Critical engine synchronization component. Failure can cause severe internal engine damage."
+      },
+      spark_plugs: {
+        label: "Spark plugs replacement",
+        short: "Spark plugs",
+        hint: "Ensure reliable cold starts, smooth idle, and optimal fuel economy (30,000 km standard, 60,000–90,000 km iridium)."
+      },
+      glow_plugs: {
+        label: "Glow plugs replacement",
+        short: "Glow plugs",
+        hint: "For diesel engines: ensure reliable cold starts and smooth warm-up (typically replaced every 80,000 – 100,000 km)."
+      },
+      egr_dpf: {
+        label: "EGR valve & DPF cleaning",
+        short: "EGR / DPF service",
+        hint: "For diesel engines: preventive cleaning of EGR valve and diesel particulate filter to maintain power and protect the turbocharger (every 60,000 – 80,000 km)."
+      },
+      wheel_alignment: {
+        label: "Wheel alignment",
+        short: "Wheel alignment",
+        hint: "Recommended once a year with seasonal tire change or after suspension work for even tire wear and straight tracking."
+      },
+      stabilizer_links: {
+        label: "Sway bar links & bushings replacement",
+        short: "Sway bar links",
+        hint: "Common suspension wear item; worn links cause knocking noises over small bumps."
+      },
+      ac_service: {
+        label: "A/C recharge & antibacterial service",
+        short: "A/C service",
+        hint: "System leak check, refrigerant & compressor oil recharge, plus evaporator cleaning every 2 years."
+      },
+      battery: {
+        label: "Battery replacement",
+        short: "Battery",
+        hint: "Average car battery lifespan is 3–5 years depending on age and discharge cycles rather than mileage."
+      }
+    };
+
+function t(key, vars = {}) {
+  let str = (I18N[currentLang] && I18N[currentLang][key] !== undefined)
+    ? I18N[currentLang][key]
+    : (I18N.ru[key] !== undefined ? I18N.ru[key] : key);
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replace(`{${k}}`, v);
+  }
+  return str;
+}
+
+function isCarMiles(car = null) {
+  const target = car || (typeof getActiveCar === "function" && appData && appData.cars && appData.cars.length ? getActiveCar() : null);
+  return Boolean(target && target.miles);
+}
+
+function distUnit(car = null) {
+  return isCarMiles(car) ? t("mi") : t("km");
+}
+
+function distUnitShort(car = null) {
+  return isCarMiles(car) ? t("miShort") : t("km");
+}
+
+function getWorkLabel(workObj) {
+if (currentLang === "en" && WORK_DEFINITIONS_EN[workObj.key]) {
+return WORK_DEFINITIONS_EN[workObj.key].label;
+}
+return workObj.label;
+}
+
+function getWorkShortName(workObj) {
+if (currentLang === "en" && WORK_DEFINITIONS_EN[workObj.key]) {
+return WORK_DEFINITIONS_EN[workObj.key].short;
+}
+return workObj.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase());
+}
+
+function getWorkHint(workObj) {
+if (currentLang === "en" && WORK_DEFINITIONS_EN[workObj.key]) {
+return WORK_DEFINITIONS_EN[workObj.key].hint;
+}
+return workObj.hint;
+}
+
+function applyStaticTranslations() {
+document.documentElement.lang = currentLang;
+document.title = t("appTitle");
+const langBtn = document.getElementById("langToggleBtn");
+if (langBtn) langBtn.textContent = currentLang.toUpperCase();
+const setTxt = (sel, key) => {
+const el = document.querySelector(sel);
+if (el) el.textContent = t(key);
+};
+const setHtml = (sel, key) => {
+const el = document.querySelector(sel);
+if (el) el.innerHTML = t(key);
+};
+setTxt(".mileage-info span", "currentMileage");
+setTxt("#updateMileageBtn", "updateMileage");
+setTxt('.tab[data-tab="resources"]', "tabResources");
+setTxt('.tab[data-tab="history"]', "tabHistory");
+setTxt('.tab[data-tab="analytics"]', "tabAnalytics");
+setTxt('.tab[data-tab="backup"]', "tabBackup");
+setTxt("#resourcesTab .section-title", "secRemaining");
+setTxt("#historyTab .section-title", "secHistory");
+setTxt("#analyticsTab .section-title", "secAnalytics");
+setTxt("#backupTab .section-title", "secBackup");
+setTxt("#openDonateBtn", "donateBtn");
+setTxt("#openAddRecordBtn", "addRecordBtn");
+const backupCards = document.querySelectorAll("#backupTab .backup-card");
+if (backupCards[0]) {
+backupCards[0].querySelector(".backup-title").textContent = t("exportTitle");
+backupCards[0].querySelector(".backup-desc").textContent = t("exportDesc");
+}
+if (backupCards[1]) {
+backupCards[1].querySelector(".backup-title").textContent = t("importTitle");
+backupCards[1].querySelector(".backup-desc").textContent = t("importDesc");
+}
+setTxt("#copyBackupBtn", "copyDataBtn");
+setTxt("#downloadBackupBtn", "downloadJsonBtn");
+setTxt("#restoreBackupBtn", "restoreTextBtn");
+setTxt('label[for="recordDate"]', "recDateLbl");
+setTxt('label[for="recordMileage"]', "recMileageLbl");
+setTxt('label[for="recordNote"]', "recNoteLbl");
+const recNote = document.getElementById("recordNote");
+if (recNote) recNote.placeholder = t("recNotePh");
+setTxt("#recIsInitialLbl", "recIsInitialLbl");
+setTxt('label[for="recordCost"]', "recCostLbl");
+setTxt('label[for="recordWorkCost"]', "recWorkCostLbl");
+setTxt("#analytics-cost-title", "analyticsCostTitle");
+const recCost = document.getElementById("recordCost");
+if (recCost) recCost.placeholder = t("recCostPh");
+setTxt("#saveRecordBtn", "saveRecordBtn");
+setTxt("#cancelRecordBtn", "cancelBtn");
+setTxt("#cancelCarBtn", "cancelBtn");
+setTxt("#mileageModal .modal-title", "mileageModalTitle");
+setTxt('label[for="newMileageInput"]', "newMileageLbl");
+setTxt("#saveMileageBtn", "saveMileageBtn");
+setTxt('label[for="carBrandInput"]', "brandLbl");
+setTxt('label[for="carModelInput"]', "modelLbl");
+setTxt("#carPlateLabel", "plateLbl");
+setTxt('label[for="carVinInput"]', "vinLbl");
+const vinInp = document.getElementById("carVinInput");
+if (vinInp) vinInp.placeholder = t("vinPh");
+setTxt('label[for="carMileageInput"]', "carMileageLbl");
+setTxt('label[for="carPurchaseDateInput"]', "purchaseDateLbl");
+setTxt('label[for="carPurchaseMileageInput"]', "purchaseMileageLbl");
+setTxt("#rearDrumLblSpan", "rearDrumLbl");
+setTxt("#dieselLblSpan", "dieselLbl");
+setTxt("#milesUnitLblSpan", "milesUnitLbl");
+const activeIsMiles = isCarMiles();
+setTxt('label[for="recordMileage"]', activeIsMiles ? "recMileageLblMi" : "recMileageLbl");
+setTxt('label[for="newMileageInput"]', activeIsMiles ? "newMileageLblMi" : "newMileageLbl");
+setTxt('label[for="quickIntervalKmInput"]', activeIsMiles ? "quickMiLbl" : "quickKmLbl");
+setTxt("#saveCarBtn", "saveBtn");
+const delCarBtn = document.getElementById("deleteCarBtn");
+if (delCarBtn) delCarBtn.title = t("deleteCarBtn");
+setTxt("#donateModal .modal-title", "donateTitle");
+setHtml("#donateModal p", "donateDesc");
+setTxt("#donateModal .form-group:nth-of-type(1) .form-label", "tonAmountLbl");
+const tonAmt = document.getElementById("tonAmountInput");
+if (tonAmt) tonAmt.placeholder = t("tonAmountPh");
+setTxt('label[for="tonWalletInput"]', "tonWalletLbl");
+setTxt("#sendTonBtn", "sendTonBtn");
+setTxt("#copyWalletBtn", "copyWalletBtn");
+      setTxt("#starsDonateLbl", "starsDonateLbl");
+      setTxt("#sendTributeBtn", "sendTributeBtn");
+setTxt("#hintPopover .btn-primary", "gotItBtn");
+setTxt('label[for="quickIntervalMonthsInput"]', "quickMonthsLbl");
+const qKm = document.getElementById("quickIntervalKmInput");
+const qMo = document.getElementById("quickIntervalMonthsInput");
+if (qKm) qKm.placeholder = t("quickZeroPh");
+if (qMo) qMo.placeholder = t("quickZeroPh");
+setTxt("#saveQuickIntervalBtn", "saveIntervalBtn");
+setTxt("#hideQuickNodeBtn", "hideNodeBtn");
+setTxt("#interval-analytics-card > div:first-child > div:first-child", "factIntervals");
+setTxt('.period-tab[data-period="6m"]', "p6m");
+setTxt('.period-tab[data-period="1y"]', "p1y");
+setTxt('.period-tab[data-period="2y"]', "p2y");
+setTxt('.period-tab[data-period="all"]', "pall");
+const worksWrap = document.getElementById("workCheckboxesContainer");
+if (worksWrap && worksWrap.parentElement) {
+  const lbl = worksWrap.parentElement.querySelector(".form-label");
+  if (lbl) lbl.textContent = t("recWorksLbl");
+}
+const intervalsWrap = document.getElementById("intervalsContainer");
+if (intervalsWrap && intervalsWrap.parentElement) {
+  const lbl = intervalsWrap.parentElement.querySelector(".form-label");
+  if (lbl) lbl.textContent = t("intervalsLbl");
+}
+setHtml("#quickIntervalModal div[style*='margin-bottom:14px']", "quickHint");
+const hSearch = document.getElementById("historySearchInput");
+if (hSearch) hSearch.placeholder = t("searchPh");
+  updateToggleAllWorksBtnText();
+}
+
+function toggleAppLanguage() {
+currentLang = currentLang === "ru" ? "en" : "ru";
+try {
+localStorage.setItem(LANG_LS_KEY, currentLang);
+} catch (e) {}
+applyStaticTranslations();
+renderApp();
+}
     // КРИТИЧЕСКИЕ КОНСТАНТЫ ХРАНЕНИЯ (НЕ ИЗМЕНЯТЬ — ПОЛНАЯ СОВМЕСТИМОСТЬ С v8/v10)
     const STORAGE_KEY = "car_to_app_data_v1";
     const BACKUP_LS_KEY = "car_to_app_backup_mirror";
@@ -925,37 +2249,58 @@
       oil_filter: 8000,
       air_filter: 15000,
       cabin_filter: 15000,
+      wiper_blades: 15000,
       fuel_filter: 30000,
       spark_plugs: 30000,
       front_pads: 30000,
+      wheel_alignment: 30000,
+      ac_service: 30000,
       brake_fluid: 40000,
+      stabilizer_links: 40000,
       rear_pads: 45000,
+      awd_oil: 45000,
+      radiator_wash: 45000,
       coolant: 60000,
       transmission_oil: 60000,
-      battery: 60000,
+      drive_belt: 60000,
+      power_steering_fluid: 60000,
       front_discs: 60000,
+      egr_dpf: 60000,
+      glow_plugs: 90000,
       rear_discs: 90000,
+      timing_belt: 90000,
       rear_drums: 120000,
-      timing_belt: 90000
+      battery: 0
     };
-const DEFAULT_TIME_INTERVALS = {
-  engine_oil: 12,
-  oil_filter: 12,
-  air_filter: 12,
-  cabin_filter: 12,
-  fuel_filter: 24,
-  front_pads: 0,
-  rear_pads: 0,
-  front_discs: 0,
-  rear_discs: 0,
-  rear_drums: 0,
-  transmission_oil: 48,
-  brake_fluid: 24,
-  coolant: 36,
-  timing_belt: 60,
-  spark_plugs: 24,
-  battery: 48
-};
+
+    const DEFAULT_TIME_INTERVALS = {
+      engine_oil: 12,
+      oil_filter: 12,
+      air_filter: 12,
+      cabin_filter: 12,
+      wiper_blades: 12,
+      wheel_alignment: 12,
+      fuel_filter: 24,
+      spark_plugs: 24,
+      brake_fluid: 24,
+      ac_service: 24,
+      radiator_wash: 24,
+      coolant: 36,
+      awd_oil: 36,
+      power_steering_fluid: 36,
+      transmission_oil: 48,
+      drive_belt: 48,
+      battery: 60,
+      timing_belt: 60,
+      egr_dpf: 36,
+      glow_plugs: 60,
+      front_pads: 0,
+      rear_pads: 0,
+      stabilizer_links: 0,
+      front_discs: 0,
+      rear_discs: 0,
+      rear_drums: 0
+    };
 
     const WORK_DEFINITIONS = [
       {
@@ -977,6 +2322,11 @@ const DEFAULT_TIME_INTERVALS = {
         key: "cabin_filter",
         label: "Замена салонного фильтра",
         hint: "Отвечает за чистоту воздуха в салоне и эффективную работу печки и кондиционера."
+      },
+      {
+        key: "wiper_blades",
+        label: "Замена щёток стеклоочистителя",
+        hint: "Рекомендуется менять раз в год (обычно перед осенне-зимним сезоном), чтобы избежать полос и затирания лобового стекла."
       },
       {
         key: "fuel_filter",
@@ -1014,14 +2364,34 @@ const DEFAULT_TIME_INTERVALS = {
         hint: "Продлевает ресурс механической или автоматической коробки передач, обеспечивает плавность переключений."
       },
       {
+        key: "awd_oil",
+        label: "Замена масла в редукторе / раздатке / муфте 4WD",
+        hint: "Для полноприводных автомобилей: обновление масла в угловом редукторе, заднем дифференциале и муфте подключения полного привода (Haldex и др.) каждые 40 000 – 50 000 км."
+      },
+      {
         key: "brake_fluid",
         label: "Замена тормозной жидкости",
         hint: "Тормозная жидкость гигроскопична и накапливает влагу, что снижает температуру кипения и эффективность тормозов. Рекомендуется менять раз в 2 года или каждые 30 000 – 40 000 км."
       },
       {
+        key: "power_steering_fluid",
+        label: "Замена жидкости ГУР",
+        hint: "Для автомобилей с гидроусилителем руля: защищает насос и рулевую рейку от износа. Меняется каждые 50 000 – 60 000 км или раз в 3 года."
+      },
+      {
         key: "coolant",
         label: "Замена охлаждающей жидкости (антифриза)",
         hint: "Со временем присадки в антифризе вырабатываются, что ведет к коррозии системы охлаждения и перегреву двигателя. Рекомендуемый интервал — 45 000 – 60 000 км."
+      },
+      {
+        key: "radiator_wash",
+        label: "Мойка радиаторов охлаждения",
+        hint: "Очистка пакета радиаторов (двигателя и кондиционера) от пуха, грязи и реагентов для защиты двигателя и КПП от перегрева."
+      },
+      {
+        key: "drive_belt",
+        label: "Замена приводного ремня и роликов",
+        hint: "Ремень навесного оборудования приводит генератор, помпу и компрессор кондиционера. Рекомендуется проверять на трещины при каждом ТО и менять каждые 60 000 км."
       },
       {
         key: "timing_belt",
@@ -1034,16 +2404,190 @@ const DEFAULT_TIME_INTERVALS = {
         hint: "Обеспечивают стабильный запуск двигателя, ровную работу на холостом ходу и оптимальный расход топлива. Обычные свечи меняют каждые 30 000 км, иридиевые — 60 000 – 90 000 км."
       },
       {
+        key: "glow_plugs",
+        label: "Замена свечей накаливания",
+        hint: "Для дизельных двигателей: обеспечивают уверенный пуск в холодную погоду и стабильную работу мотора при прогреве (обычно меняются каждые 80 000 – 100 000 км)."
+      },
+      {
+        key: "egr_dpf",
+        label: "Очистка клапана EGR / сажевого фильтра (DPF)",
+        hint: "Для дизельных двигателей: профилактическая чистка системы рециркуляции отработавших газов и сажевого фильтра для сохранения тяги и защиты турбины (каждые 60 000 – 80 000 км)."
+      },
+      {
+        key: "wheel_alignment",
+        label: "Регулировка развал-схождения",
+        hint: "Проверяется раз в год при сезонной смене шин или после ремонта подвески для равномерного износа резины и устойчивости на дороге."
+      },
+      {
+        key: "stabilizer_links",
+        label: "Замена стоек и втулок стабилизатора",
+        hint: "Один из самых частых расходников подвески. Износ проявляется характерным стуком на мелких неровностях."
+      },
+      {
+        key: "ac_service",
+        label: "Обслуживание и заправка кондиционера",
+        hint: "Проверка герметичности системы, дозаправка хладагентом и маслом компрессора, а также антибактериальная чистка испарителя раз в 2 года."
+      },
+      {
         key: "battery",
         label: "Замена аккумулятора",
-        hint: "Средний срок службы автомобильного аккумулятора составляет 3–5 лет или около 60 000 – 80 000 км пробега. Рекомендуется проверять напряжение и пусковой ток перед зимой."
+        hint: "Средний срок службы автомобильного аккумулятора составляет 3–5 лет. Рекомендуется проверять напряжение и пусковой ток перед зимой."
       }
     ];
+
 const KNOWN_WORK_KEYS = new Set(WORK_DEFINITIONS.map((w) => w.key));
 
+let _confirmCallback = null;
+
+function closeConfirm(isOk) {
+  const pop = document.getElementById("confirmPopover");
+  if (pop) pop.classList.remove("open");
+  const cb = _confirmCallback;
+  _confirmCallback = null;
+  if (isOk && typeof cb === "function") {
+    cb();
+  }
+}
+
+function notify(msg) {
+  const isWebPlatform = !tg || !tg.platform || tg.platform === "unknown" || tg.platform === "weba" || tg.platform === "webk";
+  if (!isWebPlatform && tg && tg.showAlert && (!tg.isVersionAtLeast || tg.isVersionAtLeast("6.2"))) {
+    try {
+      tg.showAlert(msg);
+      return;
+    } catch (e) {}
+  }
+  showHint(currentLang === "en" ? "Notice" : "Сообщение", msg);
+}
+
+function confirmAction(msg, onConfirm) {
+  const pop = document.getElementById("confirmPopover");
+  const txt = document.getElementById("confirmText");
+  const titleEl = document.getElementById("confirmTitle");
+  const cancelBtn = document.getElementById("confirmCancelBtn");
+  const okBtn = document.getElementById("confirmOkBtn");
+
+  if (pop && txt) {
+    if (titleEl) titleEl.textContent = currentLang === "en" ? "Confirmation" : "Подтверждение";
+    if (cancelBtn) cancelBtn.textContent = currentLang === "en" ? "Cancel" : "Отмена";
+    if (okBtn) okBtn.textContent = currentLang === "en" ? "Confirm" : "ОК";
+    txt.textContent = msg;
+    _confirmCallback = onConfirm;
+    pop.classList.add("open");
+    return;
+  }
+
+  if (confirm(msg)) {
+    onConfirm();
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[m]));
+}
+
+const RUS_TO_LAT = {
+  "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H",
+  "О": "O", "Р": "P", "С": "C", "Т": "T", "У": "Y", "Х": "X"
+};
+const ALLOWED_LAT = new Set(["A", "B", "E", "K", "M", "H", "O", "P", "C", "T", "Y", "X"]);
+
+function sanitizePlateLetters(str, maxLen) {
+  let out = "";
+  for (const ch of (str || "").toUpperCase()) {
+    const mapped = RUS_TO_LAT[ch] || ch;
+    if (ALLOWED_LAT.has(mapped)) {
+      out += mapped;
+      if (out.length >= maxLen) break;
+    }
+  }
+  return out;
+}
+
+function sanitizeDigits(str, maxLen) {
+  return (str || "").replace(/\D/g, "").slice(0, maxLen);
+}
+
+function parsePlateParts(rawPlate) {
+  if (!rawPlate) return { l1: "", d3: "", l2: "", reg: "" };
+  const clean = rawPlate.toUpperCase().replace(/[^A-ZА-Я0-9]/g, "");
+  let converted = "";
+  for (const ch of clean) converted += (RUS_TO_LAT[ch] || ch);
+  const m = converted.match(/^([ABEKMHOPCTYX])(\d{3})([ABEKMHOPCTYX]{2})(\d{2,3})$/);
+  if (m) {
+    return { l1: m[1], d3: m[2], l2: m[3], reg: m[4] };
+  }
+  return { l1: "", d3: "", l2: "", reg: "", fallback: rawPlate };
+}
+
+function buildPlateBadgeElement(rawPlate) {
+  const wrapper = document.createElement("div");
+  wrapper.title = t("toastPlateCopied");
+  wrapper.onclick = () => copyText(rawPlate, t("toastPlateCopied"));
+
+  if (currentLang === "en") {
+    wrapper.className = "plate-box-intl";
+    wrapper.textContent = rawPlate;
+    return wrapper;
+  }
+
+  wrapper.className = "plate-box";
+  const p = parsePlateParts(rawPlate);
+  if (p.l1 && p.d3 && p.l2 && p.reg) {
+    wrapper.innerHTML = `
+      <div class="plate-main">${p.l1} ${p.d3} ${p.l2}</div>
+      <div class="plate-reg">
+        <span class="plate-reg-num">${p.reg}</span>
+        <span class="plate-rus">RUS <span class="rus-flag"></span></span>
+      </div>
+    `;
+  } else {
+    wrapper.innerHTML = `<div class="plate-main">${escapeHtml(rawPlate)}</div>`;
+  }
+  return wrapper;
+}
+
+function setupPlateInputs() {
+  const l1 = document.getElementById("p-l1");
+  const d3 = document.getElementById("p-d3");
+  const l2 = document.getElementById("p-l2");
+  const reg = document.getElementById("p-reg");
+  if (l1 && d3 && l2 && reg) {
+    l1.addEventListener("input", () => {
+      l1.value = sanitizePlateLetters(l1.value, 1);
+      if (l1.value.length === 1) d3.focus();
+    });
+    d3.addEventListener("input", () => {
+      d3.value = sanitizeDigits(d3.value, 3);
+      if (d3.value.length === 3) l2.focus();
+    });
+    l2.addEventListener("input", () => {
+      l2.value = sanitizePlateLetters(l2.value, 2);
+      if (l2.value.length === 2) reg.focus();
+    });
+    reg.addEventListener("input", () => {
+      reg.value = sanitizeDigits(reg.value, 3);
+    });
+  }
+
+  const intlInput = document.getElementById("carPlateIntlInput");
+  if (intlInput) {
+    intlInput.addEventListener("input", () => {
+      intlInput.value = intlInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    });
+  }
+}
     let appData = { cars: [] };
     let activeCarId = null;
     let activeTab = "resources";
+    let selectedHistoryYear = null;
+    let isYearlyStatsOpen = false;
 
 function addMonthsToIso(isoDate, months) {
   const [y, m, d] = isoDate.split("-").map(Number);
@@ -1059,14 +2603,6 @@ function diffDaysFromToday(targetDate) {
   return Math.round((target - today) / 86400000);
 }
 
-function formatDaysRu(days) {
-  const abs = Math.abs(days);
-  if (abs >= 60) {
-    const months = Math.round(abs / 30.4);
-    return `${months} мес.`;
-  }
-  return `${abs} дн.`;
-}
 function showToast(text) {
   const el = document.getElementById("toastMsg");
   el.textContent = text;
@@ -1091,18 +2627,22 @@ function copyText(text, label) {
     showToast(label);
   }
 }
-    function createDefaultCar(name = "Мой автомобиль", mileage = 0, rearDrum = false, plate = "", vin = "") {
-      return {
-        id: "car_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        name: name,
-        plate: plate,
-        vin: vin,
-        mileage: Number(mileage) || 0,
-        rearDrum: Boolean(rearDrum),
-        intervals: { ...DEFAULT_INTERVALS },
-        timeIntervals: { ...DEFAULT_TIME_INTERVALS },
-        records: []
-      };
+
+    function isDefaultPurchaseNote(note) {
+      if (!note) return false;
+      const clean = note.trim();
+      return clean === I18N.ru.purchaseNote || clean === I18N.en.purchaseNote;
+    }
+
+    function getRecordDisplayNote(rec) {
+      if (!rec) return "";
+      if (rec.note && !isDefaultPurchaseNote(rec.note)) {
+        return rec.note;
+      }
+      if (rec.isInitial || isDefaultPurchaseNote(rec.note)) {
+        return t("purchaseNote");
+      }
+      return "";
     }
 
     function normalizeData(raw) {
@@ -1112,36 +2652,83 @@ function copyText(text, label) {
       if (raw.cars.length === 0) {
         return { cars: [createDefaultCar()] };
       }
+
+      const isLegacyOilSchema = !raw.cars.some((c) => {
+        const hasFilterInIntervals = c.intervals && c.intervals.oil_filter !== undefined;
+        const hasFilterInTime = c.timeIntervals && c.timeIntervals.oil_filter !== undefined;
+        const hasFilterInHidden = Array.isArray(c.hiddenItems) && c.hiddenItems.includes("oil_filter");
+        const hasFilterInRecords = Array.isArray(c.records) && c.records.some(
+          (r) => Array.isArray(r.items) && r.items.includes("oil_filter")
+        );
+        return hasFilterInIntervals || hasFilterInTime || hasFilterInHidden || hasFilterInRecords;
+      });
+
       const normalizedCars = raw.cars.map((c, idx) => {
         const intervals = { ...DEFAULT_INTERVALS, ...(c.intervals || {}) };
+        if (isLegacyOilSchema && c.intervals && c.intervals.engine_oil !== undefined) {
+          intervals.oil_filter = Number(c.intervals.engine_oil);
+        }
+
         const timeIntervals = { ...DEFAULT_TIME_INTERVALS, ...(c.timeIntervals || {}) };
+        if (isLegacyOilSchema && c.timeIntervals && c.timeIntervals.engine_oil !== undefined) {
+          timeIntervals.oil_filter = Number(c.timeIntervals.engine_oil);
+        }
+
+        const rearDrum = Boolean(c.rearDrum);
+        const diesel = Boolean(c.diesel);
+        const hiddenItems = Array.isArray(c.hiddenItems)
+          ? c.hiddenItems.filter((k) => KNOWN_WORK_KEYS.has(k))
+          : [];
+
         const records = Array.isArray(c.records)
           ? c.records.map((r) => {
-              const items = Array.isArray(r.items) ? r.items : [];
+              const items = Array.isArray(r.items) ? [...r.items] : [];
+              if (isLegacyOilSchema && items.includes("engine_oil") && !items.includes("oil_filter")) {
+                items.push("oil_filter");
+              }
+
+              const rawNote = typeof r.note === "string" ? r.note.trim() : "";
+              const isInit = Boolean(r.isInitial) || isDefaultPurchaseNote(rawNote);
+
               const rec = {
                 id: r.id || "rec_" + idx + "_" + Math.random().toString(36).slice(2, 7),
                 date: r.date || new Date().toISOString().slice(0, 10),
                 mileage: Number(r.mileage) || 0,
                 items
               };
+              if (isInit) {
+                rec.isInitial = true;
+              }
               if (Array.isArray(r.labels) && r.labels.length > 0 && items.some((k) => !KNOWN_WORK_KEYS.has(k))) {
                 rec.labels = r.labels;
               }
-              if (typeof r.note === "string" && r.note.trim() !== "") {
-                rec.note = r.note;
+              if (rawNote !== "" && !isDefaultPurchaseNote(rawNote)) {
+                rec.note = rawNote;
+              }
+              const costNum = Number(r.cost);
+              if (!isNaN(costNum) && costNum > 0) {
+                rec.cost = Math.round(costNum);
+              }
+              const workCostNum = Number(r.workCost);
+              if (!isNaN(workCostNum) && workCostNum > 0) {
+                rec.workCost = Math.round(workCostNum);
               }
               return rec;
             })
           : [];
+
         return {
           id: c.id || "car_" + idx + "_" + Math.random().toString(36).slice(2, 7),
           name: c.name || "Автомобиль " + (idx + 1),
           plate: typeof c.plate === "string" ? c.plate : "",
           vin: typeof c.vin === "string" ? c.vin : "",
           mileage: Number(c.mileage) || 0,
-          rearDrum: Boolean(c.rearDrum),
+          rearDrum,
+          miles: Boolean(c.miles),
+          diesel,
           intervals,
           timeIntervals,
+          hiddenItems,
           records
         };
       });
@@ -1154,20 +2741,20 @@ function copyText(text, label) {
         if (c.intervals && typeof c.intervals === "object") {
           for (const [key, val] of Object.entries(c.intervals)) {
             const numVal = Number(val);
-            if (numVal > 0 && numVal !== DEFAULT_INTERVALS[key]) {
+            if (!isNaN(numVal) && numVal >= 0 && numVal !== DEFAULT_INTERVALS[key]) {
               customIntervals[key] = numVal;
             }
           }
         }
-const customTimeIntervals = {};
-if (c.timeIntervals && typeof c.timeIntervals === "object") {
-  for (const [key, val] of Object.entries(c.timeIntervals)) {
-    const numVal = Number(val);
-    if (!isNaN(numVal) && numVal >= 0 && numVal !== DEFAULT_TIME_INTERVALS[key]) {
-      customTimeIntervals[key] = numVal;
-    }
-  }
-}
+        const customTimeIntervals = {};
+        if (c.timeIntervals && typeof c.timeIntervals === "object") {
+          for (const [key, val] of Object.entries(c.timeIntervals)) {
+            const numVal = Number(val);
+            if (!isNaN(numVal) && numVal >= 0 && numVal !== DEFAULT_TIME_INTERVALS[key]) {
+              customTimeIntervals[key] = numVal;
+            }
+          }
+        }
         const compactRecords = (c.records || []).map((r) => {
           const items = Array.isArray(r.items) ? r.items : [];
           const out = {
@@ -1176,11 +2763,21 @@ if (c.timeIntervals && typeof c.timeIntervals === "object") {
             mileage: Number(r.mileage) || 0,
             items
           };
+          if (r.isInitial) {
+            out.isInitial = true;
+          }
           if (Array.isArray(r.labels) && r.labels.length > 0 && items.some((k) => !KNOWN_WORK_KEYS.has(k))) {
             out.labels = r.labels;
           }
-          if (typeof r.note === "string" && r.note !== "") {
-            out.note = r.note;
+          const cleanNote = typeof r.note === "string" ? r.note.trim() : "";
+          if (cleanNote !== "" && !isDefaultPurchaseNote(cleanNote)) {
+            out.note = cleanNote;
+          }
+          if (Number(r.cost) > 0) {
+            out.cost = Math.round(Number(r.cost));
+          }
+          if (Number(r.workCost) > 0) {
+            out.workCost = Math.round(Number(r.workCost));
           }
           return out;
         });
@@ -1189,14 +2786,19 @@ if (c.timeIntervals && typeof c.timeIntervals === "object") {
           id: c.id,
           name: c.name,
           mileage: Number(c.mileage) || 0,
-          rearDrum: Boolean(c.rearDrum),
           records: compactRecords
         };
+        if (c.rearDrum) carOut.rearDrum = true;
+        if (c.miles) carOut.miles = true;
+        if (c.diesel) carOut.diesel = true;
         if (Object.keys(customIntervals).length > 0) {
           carOut.intervals = customIntervals;
         }
         if (Object.keys(customTimeIntervals).length > 0) {
           carOut.timeIntervals = customTimeIntervals;
+        }
+        if (Array.isArray(c.hiddenItems) && c.hiddenItems.length > 0) {
+          carOut.hiddenItems = c.hiddenItems;
         }
         if (c.plate) carOut.plate = c.plate;
         if (c.vin) carOut.vin = c.vin;
@@ -1205,6 +2807,15 @@ if (c.timeIntervals && typeof c.timeIntervals === "object") {
 
       return JSON.stringify({ cars: compactCars });
     }
+
+function canUseCloudStorage() {
+  if (!tg || !tg.CloudStorage) return false;
+  const p = (tg.platform || "").toLowerCase();
+  // "unknown" или пустая строка — это открытие напрямую по прямой ссылке в браузере вне Telegram
+  if (!p || p === "unknown") return false;
+  if (tg.isVersionAtLeast && !tg.isVersionAtLeast("6.9")) return false;
+  return true;
+}
 
 function saveData(cb) {
   if (!appData || !Array.isArray(appData.cars) || appData.cars.length === 0) {
@@ -1221,10 +2832,20 @@ function saveData(cb) {
     localStorage.setItem(STORAGE_KEY + "_ts", String(ts));
   } catch (e) {}
 
-  if (!tg || !tg.CloudStorage) {
+  if (!canUseCloudStorage()) {
     if (typeof cb === "function") cb();
     return;
   }
+
+  let cbCalled = false;
+  const done = () => {
+    if (cbCalled) return;
+    cbCalled = true;
+    if (typeof cb === "function") cb();
+  };
+
+  // Страховочный таймер на случай зависания CloudStorage
+  setTimeout(done, 1500);
 
   const CHUNK_SIZE = 1800;
   const chunks = [];
@@ -1232,7 +2853,6 @@ function saveData(cb) {
     chunks.push(jsonStr.slice(i, i + CHUNK_SIZE));
   }
 
-  // Сначала читаем старый meta, чтобы знать, сколько старых чанков нужно удалить
   tg.CloudStorage.getItem(STORAGE_KEY + "_meta", (errMeta, oldMetaStr) => {
     let oldCount = 0;
     try {
@@ -1244,22 +2864,19 @@ function saveData(cb) {
 
     const commitMeta = () => {
       if (hasError) {
-        if (typeof cb === "function") cb();
+        done();
         return;
       }
       const meta = JSON.stringify({ count: chunks.length, ts });
       tg.CloudStorage.setItem(STORAGE_KEY + "_meta", meta, () => {
-        // Удаляем лишние старые чанки, если база уменьшилась
         if (oldCount > chunks.length) {
           const keysToRemove = [];
           for (let i = chunks.length; i < oldCount; i++) {
             keysToRemove.push(`${STORAGE_KEY}_${i}`);
           }
-          tg.CloudStorage.removeItems(keysToRemove, () => {
-            if (typeof cb === "function") cb();
-          });
+          tg.CloudStorage.removeItems(keysToRemove, done);
         } else {
-          if (typeof cb === "function") cb();
+          done();
         }
       });
     };
@@ -1269,12 +2886,10 @@ function saveData(cb) {
       return;
     }
 
-    // 1. Сначала записываем все чанки
     chunks.forEach((chunk, index) => {
       tg.CloudStorage.setItem(`${STORAGE_KEY}_${index}`, chunk, (err) => {
         if (err) hasError = true;
         pending--;
-        // 2. Только после записи всех чанков обновляем _meta
         if (pending === 0) commitMeta();
       });
     });
@@ -1291,25 +2906,36 @@ function loadData(cb) {
     localTs = Number(localStorage.getItem(STORAGE_KEY + "_ts")) || 0;
   } catch (e) {}
 
+  let cbCalled = false;
+  const finish = () => {
+    if (cbCalled) return;
+    cbCalled = true;
+    if (typeof cb === "function") cb();
+  };
+
   const applyData = (parsed, syncToCloud = false) => {
     appData = normalizeData(parsed);
     if (!activeCarId || !appData.cars.some((c) => c.id === activeCarId)) {
       activeCarId = appData.cars[0].id;
     }
     if (syncToCloud) saveData();
-    if (typeof cb === "function") cb();
+    finish();
   };
 
-  if (!tg || !tg.CloudStorage) {
+  if (!canUseCloudStorage()) {
     applyData(localParsed);
     return;
   }
 
+  setTimeout(() => {
+    if (!cbCalled) applyData(localParsed);
+  }, 1500);
+
   tg.CloudStorage.getItem(STORAGE_KEY + "_meta", (err, metaStr) => {
+    if (cbCalled) return;
     if (!err && metaStr) {
       try {
         const meta = JSON.parse(metaStr);
-        // Если локальные данные новее облачных (были изменения оффлайн), берем их и пушим в облако
         if (localParsed && localTs > (meta.ts || 0)) {
           applyData(localParsed, true);
           return;
@@ -1321,6 +2947,7 @@ function loadData(cb) {
             keys.push(`${STORAGE_KEY}_${i}`);
           }
           tg.CloudStorage.getItems(keys, (err2, items) => {
+            if (cbCalled) return;
             if (!err2 && items) {
               let fullStr = "";
               for (let i = 0; i < meta.count; i++) {
@@ -1351,8 +2978,8 @@ function loadData(cb) {
       } catch (e) {}
     }
 
-    // Обратная совместимость со старым одноключевым форматом (v8)
     tg.CloudStorage.getItem(STORAGE_KEY, (errSingle, singleVal) => {
+      if (cbCalled) return;
       if (!errSingle && singleVal) {
         try {
           applyData(JSON.parse(singleVal));
@@ -1363,22 +2990,52 @@ function loadData(cb) {
     });
   });
 }
+
     function getActiveCar() {
       return appData.cars.find((c) => c.id === activeCarId) || appData.cars[0];
     }
 
-    function getFilteredWorkDefinitions(car) {
-      return WORK_DEFINITIONS.filter((w) => {
-        if (car.rearDrum && w.key === "rear_discs") return false;
-        if (!car.rearDrum && w.key === "rear_drums") return false;
-        return true;
-      });
-    }
+function getFilteredWorkDefinitions(car) {
+  const hidden = new Set(Array.isArray(car.hiddenItems) ? car.hiddenItems : []);
+  return WORK_DEFINITIONS.filter((w) => {
+    if (car.rearDrum && w.key === "rear_discs") return false;
+    if (!car.rearDrum && w.key === "rear_drums") return false;
+    if (car.diesel && w.key === "spark_plugs") return false;
+    if (!car.diesel && (w.key === "glow_plugs" || w.key === "egr_dpf")) return false;
+    if (hidden.has(w.key)) return false;
+    return true;
+  });
+}
 
-    function formatNumber(num) {
-      return Number(num || 0).toLocaleString("ru-RU");
-    }
+function formatDaysRu(days) {
+  const abs = Math.abs(days);
+  if (abs >= 60) {
+    const months = Math.round(abs / 30.4);
+    return `${months} ${t("mo")}`;
+  }
+  return `${abs} ${t("days")}`;
+}
 
+function formatNumber(num) {
+  return Number(num || 0).toLocaleString(currentLang === "en" ? "en-US" : "ru-RU");
+}
+
+function createDefaultCar(name = "", mileage = 0, rearDrum = false, plate = "", vin = "", miles = false, diesel = false) {
+  return {
+    id: "car_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    name: name || t("defaultCarName"),
+    plate: plate,
+    vin: vin,
+    mileage: Number(mileage) || 0,
+    rearDrum: Boolean(rearDrum),
+    miles: Boolean(miles),
+    diesel: Boolean(diesel),
+    intervals: { ...DEFAULT_INTERVALS },
+    timeIntervals: { ...DEFAULT_TIME_INTERVALS },
+    hiddenItems: [],
+    records: []
+  };
+}
     function formatDateRu(isoDate) {
       if (!isoDate) return "";
       const parts = isoDate.split("-");
@@ -1402,28 +3059,25 @@ function renderCarHeader() {
   metaRow.innerHTML = "";
   if (car.plate || car.vin) {
     metaRow.style.display = "flex";
+    metaRow.style.alignItems = "center";
     if (car.plate) {
-      const platePill = document.createElement("div");
-      platePill.className = "car-meta-pill";
-      platePill.title = "Нажмите, чтобы скопировать госномер";
-      platePill.innerHTML = `<span>ГРЗ:</span> ${car.plate}`;
-      platePill.onclick = () => copyText(car.plate, "Госномер скопирован!");
-      metaRow.appendChild(platePill);
+      metaRow.appendChild(buildPlateBadgeElement(car.plate));
     }
     if (car.vin) {
       const vinPill = document.createElement("div");
       vinPill.className = "car-meta-pill";
-      vinPill.title = "Нажмите, чтобы скопировать VIN";
-      vinPill.innerHTML = `<span>VIN:</span> ${car.vin}`;
-      vinPill.onclick = () => copyText(car.vin, "VIN скопирован!");
+      vinPill.title = t("toastVinCopied");
+      vinPill.innerHTML = `<span>VIN:</span> ${escapeHtml(car.vin)}`;
+      vinPill.onclick = () => copyText(car.vin, t("toastVinCopied"));
       metaRow.appendChild(vinPill);
     }
   } else {
     metaRow.style.display = "none";
   }
 
-  document.getElementById("currentMileageText").textContent = `${formatNumber(car.mileage)} км`;
+  document.getElementById("currentMileageText").textContent = `${formatNumber(car.mileage)} ${distUnit(car)}`;
 }
+
 function renderResources() {
   const car = getActiveCar();
   const container = document.getElementById("resourceList");
@@ -1440,25 +3094,27 @@ function renderResources() {
   );
 
   if (activeWorks.length === 0) {
-    container.innerHTML = `<div class="empty-state">Нет данных для расчёта ресурса.<br>Добавьте первую запись ТО, чтобы начать отслеживать износ узлов.</div>`;
+    container.innerHTML = `<div class="empty-state">${t("emptyResources")}</div>`;
     return;
   }
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  // 1. Сначала рассчитываем метрики для каждого узла
   const calculatedItems = activeWorks.map((work) => {
-    const intervalKm = Number(car.intervals[work.key]) || DEFAULT_INTERVALS[work.key] || 10000;
+    const intervalKm = car.intervals[work.key] !== undefined
+      ? Number(car.intervals[work.key])
+      : (DEFAULT_INTERVALS[work.key] ?? 10000);
     const intervalMonths = car.timeIntervals && car.timeIntervals[work.key] !== undefined
       ? Number(car.timeIntervals[work.key])
       : (DEFAULT_TIME_INTERVALS[work.key] || 0);
 
     const lastRec = sortedRecords.find((r) => Array.isArray(r.items) && r.items.includes(work.key));
     const lastMileage = Number(lastRec.mileage);
+    const hasKm = intervalKm > 0;
     const passedKm = Math.max(0, car.mileage - lastMileage);
-    const remainingKm = intervalKm - passedKm;
-    const ratioKm = remainingKm / intervalKm;
-    const percentKm = Math.min(100, Math.max(0, Math.round(ratioKm * 100)));
+    const remainingKm = hasKm ? intervalKm - passedKm : 0;
+    const ratioKm = hasKm ? remainingKm / intervalKm : 1;
+    const percentKm = hasKm ? Math.min(100, Math.max(0, Math.round(ratioKm * 100))) : 100;
 
     const hasTime = intervalMonths > 0 && Boolean(lastRec.date);
     let remainingDays = 0;
@@ -1475,36 +3131,24 @@ function renderResources() {
       dueDateStr = `${pad(dueDate.getDate())}.${pad(dueDate.getMonth() + 1)}.${dueDate.getFullYear()}`;
     }
 
-    // Точный коэффициент остатка для сортировки (может быть < 0 при просрочке)
     const sortRatio = hasTime ? Math.min(ratioKm, ratioTime) : ratioKm;
     const effectivePercent = hasTime ? Math.min(percentKm, percentTime) : percentKm;
 
     return {
-      work,
-      lastRec,
-      lastMileage,
-      intervalKm,
-      intervalMonths,
-      remainingKm,
-      remainingDays,
-      hasTime,
-      dueDateStr,
-      sortRatio,
-      effectivePercent
+      work, lastRec, lastMileage, intervalKm, intervalMonths,
+      hasKm, remainingKm, remainingDays, hasTime, dueDateStr, sortRatio, effectivePercent
     };
   });
 
-  // 2. Сортируем: сначала максимальный перепробег, затем ближайшие к замене
   calculatedItems.sort((a, b) => a.sortRatio - b.sortRatio);
 
-  // 3. Отрисовываем отсортированные карточки
   calculatedItems.forEach((item) => {
     const {
       work, lastRec, lastMileage, intervalKm, intervalMonths,
-      remainingKm, remainingDays, hasTime, dueDateStr, effectivePercent
+      hasKm, remainingKm, remainingDays, hasTime, dueDateStr, effectivePercent
     } = item;
 
-    const isOverdueKm = remainingKm <= 0;
+    const isOverdueKm = hasKm && remainingKm <= 0;
     const isOverdueTime = hasTime && remainingDays <= 0;
 
     let badgeClass = "badge-ok";
@@ -1515,34 +3159,37 @@ function renderResources() {
       badgeClass = "badge-danger";
       barColor = "var(--danger-color)";
       const parts = [];
-      if (isOverdueKm) parts.push(`${formatNumber(Math.abs(remainingKm))} км`);
+      if (isOverdueKm) parts.push(`${formatNumber(Math.abs(remainingKm))} ${distUnit(car)}`);
       if (isOverdueTime) parts.push(formatDaysRu(remainingDays));
-      badgeText = `Перепробег: ${parts.join(" / ")}`;
+      badgeText = `${t("overdue")}: ${parts.join(" / ")}`;
     } else if (effectivePercent <= 20) {
       badgeClass = "badge-warn";
       barColor = "var(--warning-color)";
-      const parts = [`${formatNumber(remainingKm)} км`];
+      const parts = [];
+      if (hasKm) parts.push(`${formatNumber(remainingKm)} ${distUnit(car)}`);
       if (hasTime) parts.push(formatDaysRu(remainingDays));
-      badgeText = `Скоро: ${parts.join(" / ")}`;
+      badgeText = `${t("soon")}: ${parts.join(" / ")}`;
     } else {
-      const parts = [`${formatNumber(remainingKm)} км`];
+      const parts = [];
+      if (hasKm) parts.push(`${formatNumber(remainingKm)} ${distUnit(car)}`);
       if (hasTime) parts.push(formatDaysRu(remainingDays));
-      badgeText = `Осталось ${parts.join(" / ")}`;
+      badgeText = parts.length ? `${t("left")} ${parts.join(" / ")}` : t("noLimit");
     }
 
     const metaLeft = hasTime
-      ? `ТО: ${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} км) • до ${dueDateStr}`
-      : `ТО: ${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} км)`;
+      ? `${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} ${distUnit(car)}) • ${t("dueUntil")} ${dueDateStr}`
+      : `${formatDateRu(lastRec.date)} (${formatNumber(lastMileage)} ${distUnit(car)})`;
 
-    const metaRight = hasTime
-      ? `Интервал: ${formatNumber(intervalKm)} км / ${intervalMonths} мес.`
-      : `Интервал: ${formatNumber(intervalKm)} км`;
+    const intervalParts = [];
+    if (hasKm) intervalParts.push(`${formatNumber(intervalKm)} ${distUnit(car)}`);
+    if (hasTime) intervalParts.push(`${intervalMonths} ${t("mo")}`);
+    const intervalLabel = intervalParts.length ? intervalParts.join(" / ") : t("notSet");
 
     const card = document.createElement("div");
     card.className = "resource-card";
     card.innerHTML = `
       <div class="resource-top">
-        <div class="resource-name">${work.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</div>
+        <div class="resource-name">${escapeHtml(getWorkShortName(work))}</div>
         <span class="badge ${badgeClass}">${badgeText}</span>
       </div>
       <div class="progress-track">
@@ -1550,62 +3197,617 @@ function renderResources() {
       </div>
       <div class="resource-meta">
         <span>${metaLeft}</span>
-        <span>${metaRight}</span>
+        <button type="button" class="interval-quick-btn" onclick="openQuickIntervalModal('${work.key}')">⚙️ ${intervalLabel}</button>
       </div>
     `;
     container.appendChild(card);
   });
 }
-    function renderHistory() {
-      const car = getActiveCar();
-      const container = document.getElementById("historyList");
-      container.innerHTML = "";
 
-      if (!car.records || car.records.length === 0) {
-        container.innerHTML = `<div class="empty-state">Записей ТО пока нет.<br>Нажмите «+ Добавить запись ТО», чтобы внести первое обслуживание.</div>`;
-        return;
-      }
+function openQuickIntervalModal(workKey) {
+  const car = getActiveCar();
+  const work = WORK_DEFINITIONS.find((w) => w.key === workKey);
+  if (!car || !work) return;
 
-      const sorted = [...car.records].sort((a, b) => {
-        if (b.mileage !== a.mileage) return b.mileage - a.mileage;
-        return (b.date || "").localeCompare(a.date || "");
-      });
+  const currentKm = car.intervals[workKey] !== undefined
+    ? Number(car.intervals[workKey])
+    : (DEFAULT_INTERVALS[workKey] ?? 0);
+  const currentMonths = car.timeIntervals && car.timeIntervals[workKey] !== undefined
+    ? Number(car.timeIntervals[workKey])
+    : (DEFAULT_TIME_INTERVALS[workKey] || 0);
 
-      sorted.forEach((rec) => {
-        const card = document.createElement("div");
-        card.className = "record-card";
+  const defKm = DEFAULT_INTERVALS[workKey] ?? 0;
+  const defMonths = DEFAULT_TIME_INTERVALS[workKey] ?? 0;
+  const defParts = [];
+  if (defKm > 0) defParts.push(`${formatNumber(defKm)} ${distUnit(car)}`);
+  if (defMonths > 0) defParts.push(`${defMonths} ${t("mo")}`);
 
-        const labels = (rec.items || []).map((key, i) => {
-          const def = WORK_DEFINITIONS.find((w) => w.key === key);
-          if (def) return def.label;
-          return (rec.labels && rec.labels[i]) || key;
-        });
+  document.getElementById("quickIntervalKey").value = workKey;
+  document.getElementById("quickIntervalTitle").textContent = getWorkShortName(work);
+  document.getElementById("quickIntervalKmInput").value = currentKm;
+  document.getElementById("quickIntervalMonthsInput").value = currentMonths;
+  document.getElementById("resetQuickIntervalBtn").textContent = defParts.length
+    ? `${t("resetDefaultBtn")} (${defParts.join(" / ")})`
+    : t("resetDefaultBtn");
 
-        const tagsHtml = labels.map((l) => `<span class="work-tag">${l}</span>`).join("");
+  openModal("quickIntervalModal");
+}
 
-        card.innerHTML = `
-          <div class="record-header">
-            <span class="record-date">${formatDateRu(rec.date)}</span>
-            <span class="record-mileage">${formatNumber(rec.mileage)} км</span>
-          </div>
-          <div class="record-items">${tagsHtml}</div>
-          ${rec.note ? `<div class="record-note">${rec.note}</div>` : ""}
-          <div class="record-actions">
-            <button class="text-btn" style="color:var(--button-color);" onclick="openEditRecordModal('${rec.id}')">Изменить</button>
-            <button class="text-btn" style="color:var(--danger-color);" onclick="deleteRecord('${rec.id}')">Удалить</button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+function saveQuickInterval() {
+  const car = getActiveCar();
+  const workKey = document.getElementById("quickIntervalKey").value;
+  if (!car || !workKey) return;
+
+  const rawKm = document.getElementById("quickIntervalKmInput").value.trim();
+  const rawMonths = document.getElementById("quickIntervalMonthsInput").value.trim();
+
+  const kmVal = rawKm === "" ? 0 : Math.max(0, Math.round(Number(rawKm)));
+  const monthsVal = rawMonths === "" ? 0 : Math.max(0, Math.round(Number(rawMonths)));
+
+  if (isNaN(kmVal) || isNaN(monthsVal)) {
+    notify(t("errInvalidMileage"));
+    return;
+  }
+
+  if (!car.intervals) car.intervals = { ...DEFAULT_INTERVALS };
+  if (!car.timeIntervals) car.timeIntervals = { ...DEFAULT_TIME_INTERVALS };
+
+  car.intervals[workKey] = kmVal;
+  car.timeIntervals[workKey] = monthsVal;
+
+  saveData(() => {
+    closeModal("quickIntervalModal");
+    renderApp();
+    showToast(t("toastIntervalSaved"));
+  });
+}
+
+function resetQuickInterval() {
+  const workKey = document.getElementById("quickIntervalKey").value;
+  if (!workKey) return;
+
+  document.getElementById("quickIntervalKmInput").value = DEFAULT_INTERVALS[workKey] ?? 0;
+  document.getElementById("quickIntervalMonthsInput").value = DEFAULT_TIME_INTERVALS[workKey] ?? 0;
+  saveQuickInterval();
+}
+
+function hideQuickNode() {
+  const car = getActiveCar();
+  const workKey = document.getElementById("quickIntervalKey").value;
+  const work = WORK_DEFINITIONS.find((w) => w.key === workKey);
+  if (!car || !workKey || !work) return;
+
+  const title = getWorkShortName(work);
+  confirmAction(t("confirmHideNode", { name: title }), () => {
+    if (!Array.isArray(car.hiddenItems)) car.hiddenItems = [];
+    if (!car.hiddenItems.includes(workKey)) {
+      car.hiddenItems.push(workKey);
     }
+    saveData(() => {
+      closeModal("quickIntervalModal");
+      renderApp();
+      showToast(t("toastNodeHidden"));
+    });
+  });
+}
+
+    function toggleYearlyStats() {
+      isYearlyStatsOpen = !isYearlyStatsOpen;
+      renderHistory();
+    }
+
+    function selectHistoryYearFilter(year) {
+      selectedHistoryYear = selectedHistoryYear === year ? null : year;
+      renderHistory();
+    }
+
+function renderHistory() {
+  const car = getActiveCar();
+  const container = document.getElementById("historyList");
+  const statsBlock = document.getElementById("historyStatsBlock");
+  const yearlyPanel = document.getElementById("historyYearlyPanel");
+  const searchWrap = document.getElementById("historySearchWrap");
+  const searchInput = document.getElementById("historySearchInput");
+  const searchClear = document.getElementById("historySearchClear");
+  const perDistLabel = isCarMiles(car) ? t("perMi") : t("perKm");
+  const perDistUnit = isCarMiles(car) ? t("perMiUnit") : t("perKmUnit");
+
+  container.innerHTML = "";
+
+  if (!car.records || car.records.length === 0) {
+    if (statsBlock) statsBlock.style.display = "none";
+    if (yearlyPanel) yearlyPanel.classList.remove("open");
+    if (searchWrap) searchWrap.style.display = "none";
+    container.innerHTML = `<div class="empty-state">${t("emptyHistory")}</div>`;
+    return;
+  }
+
+  if (searchWrap) searchWrap.style.display = "block";
+
+  const currentYear = String(new Date().getFullYear());
+  let totalCost = 0;
+  const yearMap = {};
+
+  car.records.forEach((r) => {
+    const yr = (r.date || "").slice(0, 4) || currentYear;
+    const c = (Number(r.cost) || 0) + (Number(r.workCost) || 0);
+    const m = Number(r.mileage) || 0;
+    if (!yearMap[yr]) {
+      yearMap[yr] = { year: yr, cost: 0, count: 0, minM: m, maxM: m };
+    } else {
+      if (m < yearMap[yr].minM) yearMap[yr].minM = m;
+      if (m > yearMap[yr].maxM) yearMap[yr].maxM = m;
+    }
+    yearMap[yr].cost += c;
+    yearMap[yr].count += 1;
+    totalCost += c;
+  });
+
+  if (yearMap[currentYear] && Number(car.mileage) > yearMap[currentYear].maxM) {
+    yearMap[currentYear].maxM = Number(car.mileage);
+  }
+
+  const ascYears = Object.values(yearMap).sort((a, b) => a.year.localeCompare(b.year));
+  let prevEndMileage = null;
+  ascYears.forEach((yObj) => {
+    const startM = prevEndMileage !== null ? Math.min(prevEndMileage, yObj.minM) : yObj.minM;
+    yObj.drivenKm = Math.max(0, yObj.maxM - startM);
+    prevEndMileage = yObj.maxM;
+  });
+
+  if (selectedHistoryYear && !yearMap[selectedHistoryYear]) {
+    selectedHistoryYear = null;
+  }
+
+  const yearsList = [...ascYears].reverse();
+  const focusYear = selectedHistoryYear || currentYear;
+  const focusYearCost = yearMap[focusYear] ? yearMap[focusYear].cost : 0;
+
+  if (statsBlock) {
+    if (totalCost > 0) {
+      const allMileages = car.records.map((r) => Number(r.mileage) || 0);
+      const minMileage = Math.min(...allMileages);
+      const trackedKm = Math.max(0, (Number(car.mileage) || 0) - minMileage);
+      const costPerKmStr = trackedKm >= 100
+        ? (currentLang === "en"
+            ? `${t("cur")}${(totalCost / trackedKm).toFixed(2)}${perDistUnit}`
+            : `${(totalCost / trackedKm).toFixed(1).replace(".", ",")} ${perDistUnit}`)
+        : "—";
+
+      const arrow = isYearlyStatsOpen ? "▴" : "▾";
+      statsBlock.style.display = "grid";
+      statsBlock.onclick = toggleYearlyStats;
+      statsBlock.innerHTML = `
+        <div class="stat-box">
+          <span>${t("forYear")} ${focusYear} ${t("yrShort")} ${arrow}</span>
+          <strong style="${selectedHistoryYear ? "color:var(--button-color);" : ""}">${formatNumber(focusYearCost)} ${t("cur")}</strong>
+        </div>
+        <div class="stat-box">
+          <span>${t("totalSpent")}</span>
+          <strong>${formatNumber(totalCost)} ${t("cur")}</strong>
+        </div>
+        <div class="stat-box">
+          <span>${perDistLabel}</span>
+          <strong>${costPerKmStr}</strong>
+        </div>
+      `;
+
+      if (yearlyPanel) {
+        if (isYearlyStatsOpen) {
+          const maxYearCost = Math.max(1, ...yearsList.map((y) => y.cost));
+          yearlyPanel.classList.add("open");
+          yearlyPanel.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--hint-color); margin-bottom:8px;">
+              <span>${t("yearlyCmp")}</span>
+              ${selectedHistoryYear ? `<button type="button" class="toggle-all-btn" onclick="event.stopPropagation(); selectHistoryYearFilter(null)">${t("resetFilter")} (${selectedHistoryYear})</button>` : ""}
+            </div>
+            ${yearsList.map((y) => {
+              const pct = Math.round((y.cost / maxYearCost) * 100);
+              const isActive = selectedHistoryYear === y.year;
+              const kmPart = y.drivenKm > 0 ? ` • +${formatNumber(y.drivenKm)} ${distUnit(car)}` : "";
+              const yrTitle = t("yearWord") ? `${y.year} ${t("yearWord")}` : y.year;
+              return `
+                <div class="year-row ${isActive ? "active" : ""}" onclick="selectHistoryYearFilter('${y.year}')">
+                  <div class="year-row-top">
+                    <span><b>${yrTitle}</b> <span style="color:var(--hint-color); font-size:12px;">(${y.count} ${t("toShort")}${kmPart})</span></span>
+                    <strong>${formatNumber(y.cost)} ${t("cur")}</strong>
+                  </div>
+                  <div class="year-bar-bg">
+                    <div class="year-bar-fill" style="width:${pct}%;"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          `;
+        } else {
+          yearlyPanel.classList.remove("open");
+        }
+      }
+    } else {
+      statsBlock.style.display = "none";
+      if (yearlyPanel) yearlyPanel.classList.remove("open");
+    }
+  }
+
+  const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  if (searchClear) {
+    searchClear.style.display = query ? "flex" : "none";
+  }
+
+  const sorted = [...car.records].sort((a, b) => {
+    const cmpDate = (b.date || "").localeCompare(a.date || "");
+    if (cmpDate !== 0) return cmpDate;
+    return Number(b.mileage) - Number(a.mileage);
+  });
+
+  const filtered = sorted.filter((rec) => {
+    if (selectedHistoryYear && !(rec.date || "").startsWith(selectedHistoryYear)) {
+      return false;
+    }
+    if (!query) return true;
+    const labels = (rec.items || []).map((key, i) => {
+      const def = WORK_DEFINITIONS.find((w) => w.key === key);
+      return def ? `${def.label} ${getWorkLabel(def)}` : ((rec.labels && rec.labels[i]) || key);
+    });
+    const haystack = [
+      formatDateRu(rec.date),
+      rec.date || "",
+      String(rec.mileage || ""),
+      getRecordDisplayNote(rec),
+      ...labels
+    ].join(" ").toLowerCase();
+    return haystack.includes(query);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">${t("emptySearch")}</div>`;
+    return;
+  }
+
+  filtered.forEach((rec) => {
+    const card = document.createElement("div");
+    card.className = "record-card";
+
+    const labels = (rec.items || []).map((key, i) => {
+      const def = WORK_DEFINITIONS.find((w) => w.key === key);
+      if (def) return getWorkLabel(def);
+      return (rec.labels && rec.labels[i]) || key;
+    });
+
+    const tagsHtml = labels.map((l) => `<span class="work-tag">${escapeHtml(l)}</span>`).join("");
+    const partsCost = Number(rec.cost) || 0;
+    const workCost = Number(rec.workCost) || 0;
+    const sumCost = partsCost + workCost;
+
+    let costBadgeHtml = "";
+    if (sumCost > 0) {
+      const detail = (partsCost > 0 && workCost > 0)
+        ? ` (${t("costPartsShort")} ${formatNumber(partsCost)} / ${t("costWorkShort")} ${formatNumber(workCost)})`
+        : "";
+      costBadgeHtml = `<span class="record-cost-pill">${formatNumber(sumCost)} ${t("cur")}${detail}</span>`;
+    }
+
+    const displayNote = getRecordDisplayNote(rec);
+    card.innerHTML = `
+      <div class="record-header">
+        <span class="record-date">${formatDateRu(rec.date)}</span>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+          ${costBadgeHtml}
+          <span class="record-mileage">${formatNumber(rec.mileage)} ${distUnit(car)}</span>
+        </div>
+      </div>
+      ${tagsHtml ? `<div class="record-items">${tagsHtml}</div>` : ""}
+      ${displayNote ? `<div class="record-note">${escapeHtml(displayNote)}</div>` : ""}
+      <div class="record-actions">
+        <button class="text-btn" style="color:var(--button-color);" onclick="openEditRecordModal('${rec.id}')">${t("editBtn")}</button>
+        <button class="text-btn" style="color:var(--danger-color);" onclick="deleteRecord('${rec.id}')">${t("delBtn")}</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+
+    let analyticsPeriod = "all";
+    let analyticsSelectedNode = null;
+
+    function setAnalyticsPeriod(period) {
+      analyticsPeriod = period;
+      document.querySelectorAll("#analytics-periods .period-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.period === period);
+      });
+      renderIntervalAnalytics();
+    }
+
+    function selectAnalyticsNode(nodeKey) {
+      analyticsSelectedNode = nodeKey;
+      renderIntervalAnalytics();
+    }
+
+    function getPeriodStartDate(period) {
+      if (period === "all") return null;
+      const d = new Date();
+      if (period === "6m") d.setMonth(d.getMonth() - 6);
+      if (period === "1y") d.setFullYear(d.getFullYear() - 1);
+      if (period === "2y") d.setFullYear(d.getFullYear() - 2);
+      return d.toISOString().split("T")[0];
+    }
+
+function formatMonthsShort(monthsFloat) {
+  if (monthsFloat < 1) {
+    return `${Math.max(1, Math.round(monthsFloat * 30.4375))} ${t("days")}`;
+  }
+  const rounded = Math.round(monthsFloat * 10) / 10;
+  const numStr = currentLang === "en" ? String(rounded) : String(rounded).replace(".", ",");
+  return `${numStr} ${t("mo")}`;
+}
+
+function renderCostAnalytics(car, startDate) {
+  const costCard = document.getElementById("analytics-cost-card");
+  const costBody = document.getElementById("analytics-cost-body");
+  const periodBadge = document.getElementById("analytics-cost-period-badge");
+  if (!costCard || !costBody) return;
+
+  const recs = (car.records || []).filter((r) => !startDate || (r.date && r.date >= startDate));
+  let partsSum = 0;
+  let workSum = 0;
+
+  recs.forEach((r) => {
+    partsSum += Number(r.cost) || 0;
+    workSum += Number(r.workCost) || 0;
+  });
+
+  const grandTotal = partsSum + workSum;
+  if (grandTotal <= 0) {
+    costCard.style.display = "none";
+    return;
+  }
+
+  costCard.style.display = "block";
+  if (periodBadge) {
+    const periodMap = { "6m": t("p6m"), "1y": t("p1y"), "2y": t("p2y"), "all": t("pall") };
+    periodBadge.textContent = periodMap[analyticsPeriod] || "";
+  }
+
+  const partsPct = Math.round((partsSum / grandTotal) * 100);
+  const workPct = 100 - partsPct;
+
+  costBody.innerHTML = `
+    <div style="display:flex; height:8px; border-radius:99px; overflow:hidden; background:var(--bg-color); margin-bottom:12px;">
+      <div style="width:${partsPct}%; background:var(--button-color);" title="${t("partsTotalLbl")}: ${partsPct}%"></div>
+      <div style="width:${workPct}%; background:var(--warning-color);" title="${t("workTotalLbl")}: ${workPct}%"></div>
+    </div>
+    <div class="analytics-stats-grid" style="margin-top:0; padding-top:0; border-top:none;">
+      <div class="stat-mini-box">
+        <div class="stat-mini-val" style="color:var(--button-color);">${formatNumber(partsSum)} ${t("cur")}</div>
+        <div class="stat-mini-lbl">${t("partsTotalLbl")} (${partsPct}%)</div>
+      </div>
+      <div class="stat-mini-box">
+        <div class="stat-mini-val" style="color:var(--warning-color);">${formatNumber(workSum)} ${t("cur")}</div>
+        <div class="stat-mini-lbl">${t("workTotalLbl")} (${workPct}%)</div>
+      </div>
+      <div class="stat-mini-box">
+        <div class="stat-mini-val">${formatNumber(grandTotal)} ${t("cur")}</div>
+        <div class="stat-mini-lbl">${t("allCostTotalLbl")}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderIntervalAnalytics() {
+  const car = getActiveCar();
+  const chipsBox = document.getElementById("analytics-node-chips");
+  const body = document.getElementById("analytics-chart-body");
+  const normLabel = document.getElementById("analytics-node-norm");
+  if (!car || !chipsBox || !body) return;
+
+  const works = getFilteredWorkDefinitions(car);
+  const availableNodes = works.filter((item) =>
+    (car.records || []).some(
+      (r) =>
+        (Array.isArray(r.items) && r.items.includes(item.key)) ||
+        (Array.isArray(r.labels) && r.labels.includes(item.label))
+    )
+  );
+
+  if (!availableNodes.length) {
+    chipsBox.innerHTML = "";
+    if (normLabel) normLabel.textContent = "";
+    body.innerHTML = `<div style="font-size:13px; color:var(--hint-color); padding:10px 0;">${t("analyticsEmpty")}</div>`;
+    return;
+  }
+
+  if (!analyticsSelectedNode || !availableNodes.some((n) => n.key === analyticsSelectedNode)) {
+    analyticsSelectedNode = availableNodes[0].key;
+  }
+
+  chipsBox.innerHTML = availableNodes
+    .map((node) => {
+      const isActive = node.key === analyticsSelectedNode ? "active" : "";
+      return `<button type="button" class="node-chip ${isActive}" onclick="selectAnalyticsNode('${node.key}')">${escapeHtml(getWorkShortName(node))}</button>`;
+    })
+    .join("");
+
+  const itemDef = availableNodes.find((i) => i.key === analyticsSelectedNode);
+  const targetKm = car.intervals && car.intervals[itemDef.key] !== undefined
+    ? Number(car.intervals[itemDef.key])
+    : (DEFAULT_INTERVALS[itemDef.key] ?? 0);
+  const targetMonths = car.timeIntervals && car.timeIntervals[itemDef.key] !== undefined
+    ? Number(car.timeIntervals[itemDef.key])
+    : (DEFAULT_TIME_INTERVALS[itemDef.key] ?? 0);
+
+  const hasKmNorm = targetKm > 0;
+  const hasTimeNorm = targetMonths > 0;
+
+  const normParts = [];
+  if (hasKmNorm) normParts.push(`${formatNumber(targetKm)} ${distUnitShort(car)}`);
+  if (hasTimeNorm) normParts.push(`${targetMonths} ${t("mo")}`);
+  if (normLabel) {
+    normLabel.textContent = normParts.length ? `${t("norm")}: ${normParts.join(" / ")}` : t("noNorm");
+  }
+
+  const allRecs = (car.records || [])
+    .filter(
+      (r) =>
+        (Array.isArray(r.items) && r.items.includes(itemDef.key)) ||
+        (Array.isArray(r.labels) && r.labels.includes(itemDef.label))
+    )
+    .sort((a, b) => (a.date || "").localeCompare(b.date || "") || Number(a.mileage) - Number(b.mileage));
+
+  const buildEntry = (km, days, dateIso, dateLabel, isCurrent) => {
+    const months = days !== null ? days / 30.4375 : 0;
+    const ratioKm = hasKmNorm ? km / targetKm : 0;
+    const ratioTime = hasTimeNorm && days !== null ? months / targetMonths : 0;
+
+    let dominantMode = "km";
+    let effectiveRatio = 0;
+    if (hasKmNorm && hasTimeNorm) {
+      dominantMode = ratioTime > ratioKm ? "time" : "km";
+      effectiveRatio = Math.max(ratioKm, ratioTime);
+    } else if (hasTimeNorm) {
+      dominantMode = "time";
+      effectiveRatio = ratioTime;
+    } else if (hasKmNorm) {
+      dominantMode = "km";
+      effectiveRatio = ratioKm;
+    } else {
+      dominantMode = "km";
+      effectiveRatio = km / 10000;
+    }
+
+    return { km, days, months, dateIso, dateLabel, isCurrent, dominantMode, effectiveRatio };
+  };
+
+  const allIntervals = [];
+  for (let i = 1; i < allRecs.length; i++) {
+    const prev = allRecs[i - 1];
+    const curr = allRecs[i];
+    const diffKm = Math.max(0, Number(curr.mileage) - Number(prev.mileage));
+    const days = prev.date && curr.date
+      ? Math.max(1, Math.round((new Date(curr.date) - new Date(prev.date)) / 86400000))
+      : null;
+
+    const parts = (curr.date || "").split("-");
+    const shortDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0].slice(2)}` : (curr.date || "");
+
+    allIntervals.push(buildEntry(diffKm, days, curr.date || "", shortDate, false));
+  }
+
+  const lastRec = allRecs[allRecs.length - 1];
+  const currentDiff = Math.max(0, Number(car.mileage) - Number(lastRec.mileage));
+  const currentDays = lastRec.date
+    ? Math.max(0, Math.round((new Date() - new Date(lastRec.date)) / 86400000))
+    : null;
+
+  allIntervals.push(buildEntry(currentDiff, currentDays, new Date().toISOString().split("T")[0], t("nowLabel"), true));
+
+  const startDate = getPeriodStartDate(analyticsPeriod);
+  const visibleIntervals = startDate
+    ? allIntervals.filter((item) => item.isCurrent || (item.dateIso && item.dateIso >= startDate))
+    : allIntervals;
+
+  if (!visibleIntervals.length) {
+    body.innerHTML = `<div style="font-size:13px; color:var(--hint-color); padding:12px 0; text-align:center;">${t("noPeriodData")}</div>`;
+    renderCostAnalytics(car, startDate);
+    return;
+  }
+
+  const BAR_MAX_PX = 120;
+  const hasAnyNorm = hasKmNorm || hasTimeNorm;
+  const maxRatio = Math.max(hasAnyNorm ? 1.2 : 0.5, ...visibleIntervals.map((x) => x.effectiveRatio));
+  const targetPx = hasAnyNorm ? Math.round((1.0 / maxRatio) * BAR_MAX_PX) : 0;
+
+  const barsHtml = visibleIntervals
+    .map((bar) => {
+      const barPx = Math.max(6, Math.round((bar.effectiveRatio / maxRatio) * BAR_MAX_PX));
+      const isOver = hasAnyNorm && bar.effectiveRatio > 1.0;
+      const barColor = isOver ? "var(--danger-color)" : bar.isCurrent ? "" : "var(--success-color)";
+      const barClass = bar.isCurrent && !isOver ? "chart-bar current" : "chart-bar";
+      const valColor = isOver ? "var(--danger-color)" : bar.isCurrent ? "var(--button-color)" : "var(--text-color)";
+
+      const mainValText = bar.dominantMode === "time"
+        ? formatMonthsShort(bar.months)
+        : `${formatNumber(bar.km)} ${distUnitShort(car)}`;
+
+      const subValText = bar.dominantMode === "time"
+        ? `${formatNumber(bar.km)} ${distUnitShort(car)}`
+        : (bar.days !== null ? formatMonthsShort(bar.months) : "");
+
+      return `
+        <div class="chart-col">
+          <div class="chart-val" style="color:${valColor};">${mainValText}</div>
+          <div class="chart-bar-area">
+            <div class="${barClass}" style="height:${barPx}px; ${barColor ? "background:" + barColor : ""}"></div>
+          </div>
+          <div class="chart-date">${bar.dateLabel}</div>
+          ${subValText ? `<div class="chart-subval">${subValText}</div>` : ""}
+        </div>
+      `;
+    })
+    .join("");
+
+  const completed = visibleIntervals.filter((x) => !x.isCurrent);
+  const avgKmText = completed.length
+    ? `${formatNumber(Math.round(completed.reduce((s, x) => s + x.km, 0) / completed.length))} ${distUnitShort(car)}`
+    : "—";
+
+  const withDays = completed.filter((x) => x.days !== null);
+  const avgDaysText = withDays.length
+    ? `${Math.round(withDays.reduce((s, x) => s + x.days, 0) / withDays.length)} ${t("days")}`
+    : "—";
+
+  const lineBottomPx = 33 + targetPx;
+  const targetLineHtml = hasAnyNorm
+    ? `<div class="chart-target-line" style="bottom:${lineBottomPx}px;">
+         <span class="chart-target-badge">${t("norm")}: ${normParts.join(" / ")}</span>
+       </div>`
+    : "";
+
+  body.innerHTML = `
+    <div class="chart-wrap">
+      ${targetLineHtml}
+      <div class="chart-scroll" id="analytics-chart-scroll">
+        ${barsHtml}
+      </div>
+    </div>
+
+    <div class="analytics-stats-grid">
+      <div class="stat-mini-box">
+        <div class="stat-mini-val">${avgKmText}</div>
+        <div class="stat-mini-lbl">${t("avgKm")}</div>
+      </div>
+      <div class="stat-mini-box">
+        <div class="stat-mini-val">${avgDaysText}</div>
+        <div class="stat-mini-lbl">${t("avgTerm")}</div>
+      </div>
+      <div class="stat-mini-box">
+        <div class="stat-mini-val">${completed.length}</div>
+        <div class="stat-mini-lbl">${t("intervalsCount")}</div>
+      </div>
+    </div>
+  `;
+
+  const scrollEl = document.getElementById("analytics-chart-scroll");
+  if (scrollEl) {
+    scrollEl.scrollLeft = scrollEl.scrollWidth;
+    scrollEl.onwheel = (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        scrollEl.scrollLeft += e.deltaY;
+      }
+    };
+  }
+  renderCostAnalytics(car, startDate);
+}
 
     // ФУНКЦИИ БЭКАПА И ВОССТАНОВЛЕНИЯ (ИЗ v7 НА ОСНОВЕ ХРАНИЛИЩА v10)
     function buildBackupJson() {
+      const serialized = JSON.parse(serializeForStorage(appData));
       return JSON.stringify(
         {
-          version: "v12",
+          version: "v15",
           exportedAt: new Date().toISOString(),
-          cars: appData.cars
+          cars: serialized.cars
         },
         null,
         2
@@ -1620,32 +3822,19 @@ function renderResources() {
     }
 
     function renderApp() {
+      applyStaticTranslations();
       renderCarHeader();
       renderResources();
       renderHistory();
+      renderIntervalAnalytics();
       refreshBackupExportText();
     }
 
-    async function copyTextWithFallback(text, successMessage) {
-      try {
-        await navigator.clipboard.writeText(text);
-        alert(successMessage);
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        alert(successMessage);
-      }
-    }
-
-    function copyBackupData() {
-      refreshBackupExportText();
-      const text = document.getElementById("backupExportText").value || buildBackupJson();
-      copyText(text, "Данные резервной копии скопированы в буфер обмена!");
-    }
+function copyBackupData() {
+  refreshBackupExportText();
+  const text = document.getElementById("backupExportText").value || buildBackupJson();
+  copyText(text, t("toastBackupCopied"));
+}
 
     async function downloadBackupJson() {
       refreshBackupExportText();
@@ -1677,55 +3866,98 @@ function renderResources() {
       URL.revokeObjectURL(url);
     }
 
-    function restoreFromText() {
-      const raw = document.getElementById("backupImportText").value.trim();
-      if (!raw) {
-        alert("Вставьте ранее сохраненный JSON-код.");
-        return;
-      }
+function applyBackupRawString(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    let candidateData = null;
 
-      try {
-        const parsed = JSON.parse(raw);
-        let candidateData = null;
-
-        if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
-          candidateData = normalizeData(parsed);
-        } else if (parsed && parsed.car && Array.isArray(parsed.records)) {
-          const migratedCar = createDefaultCar(
-            parsed.car.model || "Мой автомобиль",
-            Number(parsed.car.mileage) || 0,
-            false
-          );
-          migratedCar.records = parsed.records.map((r, i) => ({
-            id: r.id || "rec_mig_" + i + "_" + Date.now(),
-            date: r.date || new Date().toISOString().slice(0, 10),
-            mileage: Number(r.mileage) || 0,
-            items: r.regId ? [r.regId] : [],
-            labels: r.customName ? [r.customName] : [],
-            note: r.note || ""
-          }));
-          candidateData = normalizeData({ cars: [migratedCar] });
-        } else {
-          alert("Неверный формат резервной копии. Ожидается JSON со списком автомобилей.");
-          return;
-        }
-
-        if (!confirm("Заменить текущие данные в приложении данными из резервной копии?")) {
-          return;
-        }
-
-        appData = candidateData;
-        activeCarId = appData.cars[0].id;
-
-        saveData(() => {
-          document.getElementById("backupImportText").value = "";
-          renderApp();
-          alert("Данные успешно восстановлены и сохранены!");
-        });
-      } catch (e) {
-        alert("Ошибка разбора JSON: " + e.message);
-      }
+    if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+      candidateData = normalizeData(parsed);
+    } else if (parsed && parsed.car && Array.isArray(parsed.records)) {
+      const migratedCar = createDefaultCar(parsed.car.model || t("defaultCarName"), Number(parsed.car.mileage) || 0, false);
+      migratedCar.records = parsed.records.map((r, i) => ({
+        id: r.id || "rec_mig_" + i + "_" + Date.now(),
+        date: r.date || new Date().toISOString().slice(0, 10),
+        mileage: Number(r.mileage) || 0,
+        items: r.regId ? [r.regId] : [],
+        labels: r.customName ? [r.customName] : [],
+        note: r.note || ""
+      }));
+      candidateData = normalizeData({ cars: [migratedCar] });
+    } else {
+      notify(t("errBackupFmt"));
+      return;
     }
+
+    confirmAction(t("confirmRestore", { count: candidateData.cars.length }), () => {
+      appData = candidateData;
+      activeCarId = appData.cars[0].id;
+      document.getElementById("backupImportText").value = "";
+      renderApp();
+      saveData();
+      notify(t("msgRestored"));
+    });
+  } catch (e) {
+    notify(t("errJsonParse") + e.message);
+  }
+}
+
+function restoreFromText() {
+  const raw = document.getElementById("backupImportText").value.trim();
+  if (!raw) {
+    notify(t("errEmptyBackup"));
+    return;
+  }
+  applyBackupRawString(raw);
+}
+
+function restoreFromFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => applyBackupRawString(e.target.result);
+  reader.readAsText(file);
+  event.target.value = "";
+}
+function selectTonAmount(val, btn) {
+  document.getElementById("tonAmountInput").value = val;
+  document.querySelectorAll(".ton-chip").forEach((c) => c.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function sendTonDonate() {
+  const wallet = document.getElementById("tonWalletInput").value.trim();
+  const amt = parseFloat(document.getElementById("tonAmountInput").value);
+  if (isNaN(amt) || amt <= 0) {
+    notify(t("errTonAmt"));
+    return;
+  }
+  const nanoTon = Math.round(amt * 1000000000);
+  const comment = encodeURIComponent("Support Car Maintenance Bot");
+  const tonUrl = `ton://transfer/${wallet}?amount=${nanoTon}&text=${comment}`;
+  const tonkeeperFallback = "https://tonkeeper.com/transfer/" + wallet + "?amount=" + nanoTon + "&text=" + comment;
+
+  if (tg && tg.openLink) {
+    try {
+      tg.openLink(tonUrl);
+    } catch (e) {
+      tg.openLink(tonkeeperFallback);
+    }
+  } else {
+    window.location.href = tonUrl;
+  }
+}
+
+function openTributeDonate() {
+  const tgUrl = "https://t.me/tribute/app?startapp=dWa0";
+  const webUrl = "https://web.tribute.tg/d/Wa0";
+
+  if (tg && tg.openTelegramLink) {
+    tg.openTelegramLink(tgUrl);
+  } else {
+    window.open(webUrl, "_blank", "noopener,noreferrer");
+  }
+}
 
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -1745,190 +3977,289 @@ function renderResources() {
       document.getElementById("hintPopover").classList.remove("open");
     }
 
-    function buildWorkCheckboxes(selectedItems = []) {
-      const car = getActiveCar();
-      const container = document.getElementById("workCheckboxesContainer");
-      container.innerHTML = "";
-      const works = getFilteredWorkDefinitions(car);
+function updateToggleAllWorksBtnText() {
+  const btn = document.getElementById("toggleAllWorksBtn");
+  if (!btn) return;
+  const checkboxes = Array.from(document.querySelectorAll("#workCheckboxesContainer input[type='checkbox']"));
+  const anyChecked = checkboxes.some((cb) => cb.checked);
+  btn.textContent = anyChecked ? t("uncheckAll") : t("checkAll");
+}
 
-      const sortedWorks = [...works].sort((a, b) => {
-        const kmA = Number(car.intervals[a.key]) || DEFAULT_INTERVALS[a.key] || 999999;
-        const kmB = Number(car.intervals[b.key]) || DEFAULT_INTERVALS[b.key] || 999999;
-        if (kmA !== kmB) return kmA - kmB;
+function buildWorkCheckboxes(selectedItems = []) {
+  const car = getActiveCar();
+  const container = document.getElementById("workCheckboxesContainer");
+  container.innerHTML = "";
+  const works = getFilteredWorkDefinitions(car);
 
-        const timeA = car.timeIntervals && car.timeIntervals[a.key] !== undefined
-          ? Number(car.timeIntervals[a.key])
-          : (DEFAULT_TIME_INTERVALS[a.key] || 0);
-        const timeB = car.timeIntervals && car.timeIntervals[b.key] !== undefined
-          ? Number(car.timeIntervals[b.key])
-          : (DEFAULT_TIME_INTERVALS[b.key] || 0);
+  const sortedWorks = [...works].sort((a, b) => {
+    const rawKmA = car.intervals[a.key] !== undefined ? Number(car.intervals[a.key]) : DEFAULT_INTERVALS[a.key];
+    const rawKmB = car.intervals[b.key] !== undefined ? Number(car.intervals[b.key]) : DEFAULT_INTERVALS[b.key];
+    const kmA = rawKmA > 0 ? rawKmA : 999999;
+    const kmB = rawKmB > 0 ? rawKmB : 999999;
+    if (kmA !== kmB) return kmA - kmB;
 
-        return (timeA > 0 ? timeA : 9999) - (timeB > 0 ? timeB : 9999);
+    const timeA = car.timeIntervals && car.timeIntervals[a.key] !== undefined
+      ? Number(car.timeIntervals[a.key])
+      : (DEFAULT_TIME_INTERVALS[a.key] || 0);
+    const timeB = car.timeIntervals && car.timeIntervals[b.key] !== undefined
+      ? Number(car.timeIntervals[b.key])
+      : (DEFAULT_TIME_INTERVALS[b.key] || 0);
+
+    return (timeA > 0 ? timeA : 9999) - (timeB > 0 ? timeB : 9999);
+  });
+
+  sortedWorks.forEach((w) => {
+    const card = document.createElement("div");
+    card.className = "work-check-card";
+
+    const topRow = document.createElement("div");
+    topRow.className = "work-check-top";
+
+    const label = document.createElement("label");
+    label.className = "work-check-label";
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = w.key;
+    cb.dataset.label = getWorkLabel(w);
+    if (selectedItems.includes(w.key)) cb.checked = true;
+    cb.addEventListener("change", updateToggleAllWorksBtnText);
+
+    const span = document.createElement("span");
+    span.textContent = getWorkLabel(w);
+
+    label.appendChild(cb);
+    label.appendChild(span);
+
+    const tipBox = document.createElement("div");
+    tipBox.className = "work-tip-text";
+    tipBox.textContent = getWorkHint(w);
+
+    const helpBtn = document.createElement("button");
+    helpBtn.type = "button";
+    helpBtn.className = "help-icon";
+    helpBtn.textContent = "?";
+    helpBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      tipBox.classList.toggle("open");
+    };
+
+    topRow.appendChild(label);
+    topRow.appendChild(helpBtn);
+    card.appendChild(topRow);
+    card.appendChild(tipBox);
+    container.appendChild(card);
+  });
+
+  const toggleBtn = document.getElementById("toggleAllWorksBtn");
+  if (toggleBtn) {
+    toggleBtn.onclick = () => {
+      const checkboxes = Array.from(container.querySelectorAll("input[type='checkbox']"));
+      const shouldCheck = !checkboxes.some((cb) => cb.checked);
+      checkboxes.forEach((cb) => {
+        cb.checked = shouldCheck;
       });
+      updateToggleAllWorksBtnText();
+    };
+  }
 
-      sortedWorks.forEach((w) => {
-        const row = document.createElement("div");
-        row.className = "work-check-row";
+  updateToggleAllWorksBtnText();
+}
 
-        const label = document.createElement("label");
-        label.className = "work-check-label";
 
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.value = w.key;
-        cb.dataset.label = w.label;
-        if (selectedItems.includes(w.key)) cb.checked = true;
+function openAddRecordModal() {
+  const car = getActiveCar();
+  document.getElementById("recordModalTitle").textContent = t("newRecordTitle");
+  document.getElementById("editRecordId").value = "";
+  document.getElementById("recordDate").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("recordMileage").value = car.mileage || "";
+  document.getElementById("recordNote").value = "";
+  document.getElementById("recordIsInitial").checked = false;
+  document.getElementById("recordCost").value = "";
+  document.getElementById("recordWorkCost").value = "";
+  buildWorkCheckboxes([]);
+  openModal("recordModal");
+}
 
-        const span = document.createElement("span");
-        span.textContent = w.label;
+function openEditRecordModal(recordId) {
+  const car = getActiveCar();
+  const rec = car.records.find((r) => r.id === recordId);
+  if (!rec) return;
 
-        label.appendChild(cb);
-        label.appendChild(span);
+  document.getElementById("recordModalTitle").textContent = t("editRecordTitle");
+  document.getElementById("editRecordId").value = rec.id;
+  document.getElementById("recordDate").value = rec.date || new Date().toISOString().slice(0, 10);
+  document.getElementById("recordMileage").value = rec.mileage;
+  document.getElementById("recordNote").value = rec.note && !isDefaultPurchaseNote(rec.note) ? rec.note : "";
+  document.getElementById("recordIsInitial").checked = Boolean(rec.isInitial);
+  document.getElementById("recordCost").value = rec.cost || "";
+  document.getElementById("recordWorkCost").value = rec.workCost || "";
+  buildWorkCheckboxes(rec.items || []);
+  openModal("recordModal");
+}
 
-        const helpBtn = document.createElement("button");
-        helpBtn.type = "button";
-        helpBtn.className = "help-icon";
-        helpBtn.textContent = "?";
-        helpBtn.onclick = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          showHint(w.label, w.hint);
-        };
+function saveRecord() {
+  const car = getActiveCar();
+  const editId = document.getElementById("editRecordId").value;
+  const date = document.getElementById("recordDate").value || new Date().toISOString().slice(0, 10);
+  const mileage = Number(document.getElementById("recordMileage").value);
+  const rawNote = document.getElementById("recordNote").value.trim();
+  const note = isDefaultPurchaseNote(rawNote) ? "" : rawNote;
+  const isInitial = document.getElementById("recordIsInitial").checked;
+  const rawCost = Number(document.getElementById("recordCost").value);
+  const cost = !isNaN(rawCost) && rawCost > 0 ? Math.round(rawCost) : 0;
+  const rawWorkCost = Number(document.getElementById("recordWorkCost").value);
+  const workCost = !isNaN(rawWorkCost) && rawWorkCost > 0 ? Math.round(rawWorkCost) : 0;
 
-        row.appendChild(label);
-        row.appendChild(helpBtn);
-        container.appendChild(row);
+  if (isNaN(mileage) || mileage < 0) {
+    notify(t("errInvalidMileage"));
+    return;
+  }
+
+  const checked = Array.from(document.querySelectorAll("#workCheckboxesContainer input[type='checkbox']:checked"));
+  if (checked.length === 0 && !note && !isInitial) {
+    notify(t("errEmptyRecord"));
+    return;
+  }
+
+  const commitSave = () => {
+    const items = checked.map((cb) => cb.value);
+
+    // Стартовая запись может быть только одна на автомобиль
+    if (isInitial) {
+      car.records.forEach((r) => {
+        if (r.id !== editId) delete r.isInitial;
       });
     }
 
-    function openAddRecordModal() {
-      const car = getActiveCar();
-      document.getElementById("recordModalTitle").textContent = "Новая запись ТО";
-      document.getElementById("editRecordId").value = "";
-      document.getElementById("recordDate").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("recordMileage").value = car.mileage || "";
-      document.getElementById("recordNote").value = "";
-      buildWorkCheckboxes([]);
-      openModal("recordModal");
+    if (editId) {
+      const idx = car.records.findIndex((r) => r.id === editId);
+      if (idx !== -1) {
+        const updated = { id: car.records[idx].id, date, mileage, items };
+        if (isInitial) updated.isInitial = true;
+        if (note) updated.note = note;
+        if (cost > 0) updated.cost = cost;
+        if (workCost > 0) updated.workCost = workCost;
+        car.records[idx] = updated;
+      }
+    } else {
+      const newRec = {
+        id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date, mileage, items
+      };
+      if (isInitial) newRec.isInitial = true;
+      if (note) newRec.note = note;
+      if (cost > 0) newRec.cost = cost;
+      if (workCost > 0) newRec.workCost = workCost;
+      car.records.push(newRec);
     }
 
-    function openEditRecordModal(recordId) {
-      const car = getActiveCar();
-      const rec = car.records.find((r) => r.id === recordId);
-      if (!rec) return;
+    if (mileage > car.mileage) car.mileage = mileage;
 
-      document.getElementById("recordModalTitle").textContent = "Редактировать запись ТО";
-      document.getElementById("editRecordId").value = rec.id;
-      document.getElementById("recordDate").value = rec.date || new Date().toISOString().slice(0, 10);
-      document.getElementById("recordMileage").value = rec.mileage;
-      document.getElementById("recordNote").value = rec.note || "";
-      buildWorkCheckboxes(rec.items || []);
-      openModal("recordModal");
-    }
+    saveData(() => {
+      closeModal("recordModal");
+      renderApp();
+    });
+  };
 
-    function saveRecord() {
-      const car = getActiveCar();
-      const editId = document.getElementById("editRecordId").value;
-      const date = document.getElementById("recordDate").value || new Date().toISOString().slice(0, 10);
-      const mileage = Number(document.getElementById("recordMileage").value);
-      const note = document.getElementById("recordNote").value.trim();
+  // Проверка хронологического соответствия даты и пробега с соседними записями
+  const otherRecords = (car.records || [])
+    .filter((r) => r.id !== editId && r.date)
+    .sort((a, b) => a.date.localeCompare(b.date) || Number(a.mileage) - Number(b.mileage));
 
-      if (isNaN(mileage) || mileage < 0) {
-        alert("Укажите корректный пробег");
-        return;
-      }
+  const unit = distUnit(car);
 
-      const checked = Array.from(document.querySelectorAll("#workCheckboxesContainer input[type='checkbox']:checked"));
-      if (checked.length === 0) {
-        alert("Выберите хотя бы одну выполненную работу");
-        return;
-      }
+  // 1. Ищем ближайшую запись с датой СТРОГО РАНЬШЕ текущей: её пробег не должен быть больше введённого
+  const earlierConflict = [...otherRecords]
+    .reverse()
+    .find((r) => r.date < date && Number(r.mileage) > mileage);
 
-      const items = checked.map((cb) => cb.value);
+  if (earlierConflict) {
+    confirmAction(
+      t("warnMileageConflictLess", {
+        mileage: formatNumber(mileage),
+        date: formatDateRu(earlierConflict.date),
+        otherMileage: formatNumber(earlierConflict.mileage),
+        unit
+      }),
+      commitSave
+    );
+    return;
+  }
 
-      if (editId) {
-        const idx = car.records.findIndex((r) => r.id === editId);
-        if (idx !== -1) {
-          const updated = {
-            id: car.records[idx].id,
-            date,
-            mileage,
-            items
-          };
-          if (note) updated.note = note;
-          car.records[idx] = updated;
-        }
-      } else {
-        const newRec = {
-          id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          date,
-          mileage,
-          items
-        };
-        if (note) newRec.note = note;
-        car.records.push(newRec);
-      }
+  // 2. Ищем ближайшую запись с датой СТРОГО ПОЗЖЕ текущей: её пробег не должен быть меньше введённого
+  const laterConflict = otherRecords.find((r) => r.date > date && Number(r.mileage) < mileage);
 
-      if (mileage > car.mileage) {
-        car.mileage = mileage;
-      }
+  if (laterConflict) {
+    confirmAction(
+      t("warnMileageConflictMore", {
+        mileage: formatNumber(mileage),
+        date: formatDateRu(laterConflict.date),
+        otherMileage: formatNumber(laterConflict.mileage),
+        unit
+      }),
+      commitSave
+    );
+    return;
+  }
 
-      saveData(() => {
-        closeModal("recordModal");
-        renderApp();
-      });
-    }
+  commitSave();
+}
 
-    function deleteRecord(recordId) {
-      const car = getActiveCar();
-      if (!confirm("Удалить эту запись ТО?")) return;
-      car.records = car.records.filter((r) => r.id !== recordId);
-      saveData(() => {
-        renderApp();
-      });
-    }
+function deleteRecord(recordId) {
+  const car = getActiveCar();
+  confirmAction(t("confirmDelRecord"), () => {
+    car.records = car.records.filter((r) => r.id !== recordId);
+    saveData(() => renderApp());
+  });
+}
 
 function updateToggleAllBtnText() {
   const btn = document.getElementById("toggleAllIntervalsBtn");
   if (!btn) return;
   const checkboxes = Array.from(document.querySelectorAll("#intervalsContainer input[data-track-key]"));
   const anyChecked = checkboxes.some((cb) => cb.checked);
-  btn.textContent = anyChecked ? "Снять все" : "Выбрать все";
+  btn.textContent = anyChecked ? t("uncheckAll") : t("checkAll");
 }
 
-function renderCarIntervals(intervalsSource, timeIntervalsSource, showTrackCheckboxes = false, trackedState = null) {
+function renderCarIntervals(intervalsSource, timeIntervalsSource, trackedState) {
   const container = document.getElementById("intervalsContainer");
   const isRearDrum = document.getElementById("carRearDrumInput").checked;
+  const isDiesel = document.getElementById("carDieselInput") && document.getElementById("carDieselInput").checked;
+  const isMilesChecked = document.getElementById("carMilesInput") && document.getElementById("carMilesInput").checked;
+  const unitTxt = isMilesChecked ? t("miShort") : t("km");
 
   const currentKm = { ...intervalsSource };
   const currentTime = { ...timeIntervalsSource };
-  const currentTracked = trackedState || {};
 
   container.querySelectorAll("input[data-interval-key]").forEach((inp) => {
     const val = Number(inp.value);
-    if (val > 0) currentKm[inp.dataset.intervalKey] = val;
+    if (!isNaN(val) && val >= 0) currentKm[inp.dataset.intervalKey] = val;
   });
   container.querySelectorAll("input[data-time-key]").forEach((inp) => {
     const val = Number(inp.value);
     if (!isNaN(val) && val >= 0) currentTime[inp.dataset.timeKey] = val;
   });
-  if (showTrackCheckboxes) {
-    container.querySelectorAll("input[data-track-key]").forEach((cb) => {
-      currentTracked[cb.dataset.trackKey] = cb.checked;
-    });
-  }
+  container.querySelectorAll("input[data-track-key]").forEach((cb) => {
+    trackedState[cb.dataset.trackKey] = cb.checked;
+  });
 
   container.innerHTML = "";
 
   const filteredWorks = WORK_DEFINITIONS.filter((w) => {
     if (isRearDrum && w.key === "rear_discs") return false;
     if (!isRearDrum && w.key === "rear_drums") return false;
+    if (isDiesel && w.key === "spark_plugs") return false;
+    if (!isDiesel && (w.key === "glow_plugs" || w.key === "egr_dpf")) return false;
     return true;
   });
 
   const sortedWorks = filteredWorks.sort((a, b) => {
-    const kmA = Number(currentKm[a.key]) || DEFAULT_INTERVALS[a.key] || 999999;
-    const kmB = Number(currentKm[b.key]) || DEFAULT_INTERVALS[b.key] || 999999;
+    const rawKmA = currentKm[a.key] !== undefined ? Number(currentKm[a.key]) : DEFAULT_INTERVALS[a.key];
+    const rawKmB = currentKm[b.key] !== undefined ? Number(currentKm[b.key]) : DEFAULT_INTERVALS[b.key];
+    const kmA = rawKmA > 0 ? rawKmA : 999999;
+    const kmB = rawKmB > 0 ? rawKmB : 999999;
     if (kmA !== kmB) return kmA - kmB;
 
     const timeA = currentTime[a.key] !== undefined ? Number(currentTime[a.key]) : (DEFAULT_TIME_INTERVALS[a.key] || 0);
@@ -1939,79 +4270,127 @@ function renderCarIntervals(intervalsSource, timeIntervalsSource, showTrackCheck
   sortedWorks.forEach((w) => {
     const row = document.createElement("div");
     row.className = "interval-row";
+    const kmVal = currentKm[w.key] !== undefined ? currentKm[w.key] : DEFAULT_INTERVALS[w.key];
     const timeVal = currentTime[w.key] !== undefined ? currentTime[w.key] : DEFAULT_TIME_INTERVALS[w.key];
-    const isChecked = currentTracked[w.key] !== undefined ? currentTracked[w.key] : true;
-
-    const checkboxHtml = showTrackCheckboxes
-      ? `<input type="checkbox" class="interval-track-cb" data-track-key="${w.key}" title="Отслеживать с момента покупки" ${isChecked ? "checked" : ""} />`
-      : "";
+    const isChecked = trackedState[w.key] !== undefined ? trackedState[w.key] : true;
 
     row.innerHTML = `
-      ${checkboxHtml}
-      <span>${w.label.replace(/^Замена\s+/i, "").replace(/^./, (m) => m.toUpperCase())}</span>
+      <input type="checkbox" class="interval-track-cb" data-track-key="${w.key}" ${isChecked ? "checked" : ""} />
+      <span class="interval-label" style="${isChecked ? "" : "opacity:0.5;"}">${escapeHtml(getWorkShortName(w))}</span>
       <div class="interval-inputs">
         <label class="interval-input-wrap">
-          <input type="number" data-interval-key="${w.key}" value="${currentKm[w.key] || DEFAULT_INTERVALS[w.key]}" inputmode="numeric" />
-          <span>км</span>
+          <input type="number" data-interval-key="${w.key}" value="${kmVal}" min="0" inputmode="numeric" />
+          <span>${unitTxt}</span>
         </label>
         <label class="interval-input-wrap">
           <input type="number" class="time-inp" data-time-key="${w.key}" value="${timeVal}" min="0" inputmode="numeric" />
-          <span>мес</span>
+          <span>${t("moShort")}</span>
         </label>
       </div>
     `;
     container.appendChild(row);
   });
 
-  if (showTrackCheckboxes) {
-    container.querySelectorAll("input[data-track-key]").forEach((cb) => {
-      cb.addEventListener("change", updateToggleAllBtnText);
+  container.querySelectorAll("input[data-track-key]").forEach((cb) => {
+    cb.addEventListener("change", (e) => {
+      trackedState[e.target.dataset.trackKey] = e.target.checked;
+      const labelSpan = e.target.closest(".interval-row").querySelector(".interval-label");
+      if (labelSpan) labelSpan.style.opacity = e.target.checked ? "1" : "0.5";
+      updateToggleAllBtnText();
     });
-    updateToggleAllBtnText();
-  }
+  });
+  updateToggleAllBtnText();
 }
 
 function openCarModal(isEdit) {
   const container = document.getElementById("intervalsContainer");
   container.innerHTML = "";
   const purchaseBlock = document.getElementById("purchaseFieldsBlock");
-  const helperBar = document.getElementById("intervalsHelperBar");
+  const helperText = document.querySelector("#intervalsHelperBar span");
   const toggleAllBtn = document.getElementById("toggleAllIntervalsBtn");
+  const ruBuilder = document.getElementById("plateRuBuilder");
+  const intlWrap = document.getElementById("plateIntlWrap");
   const todayIso = new Date().toISOString().slice(0, 10);
 
+  const isEn = currentLang === "en";
+  if (ruBuilder) ruBuilder.style.display = isEn ? "none" : "flex";
+  if (intlWrap) intlWrap.style.display = isEn ? "block" : "none";
+
   let car = null;
+  const trackedState = {};
+
   if (isEdit) {
     car = getActiveCar();
-    document.getElementById("carModalTitle").textContent = "Настройки автомобиля";
+    document.getElementById("carModalTitle").textContent = t("carSettingsTitle");
     document.getElementById("editCarId").value = car.id;
-    document.getElementById("carNameInput").value = car.name;
-    document.getElementById("carPlateInput").value = car.plate || "";
+    const parsedName = splitCarName(car.name);
+    document.getElementById("carBrandInput").value = parsedName.brand;
+    document.getElementById("carModelInput").value = parsedName.model;
+
+    if (isEn) {
+      document.getElementById("carPlateIntlInput").value = (car.plate || "").toUpperCase();
+    } else {
+      const p = parsePlateParts(car.plate || "");
+      document.getElementById("p-l1").value = p.l1;
+      document.getElementById("p-d3").value = p.d3;
+      document.getElementById("p-l2").value = p.l2;
+      document.getElementById("p-reg").value = p.reg;
+    }
+
     document.getElementById("carVinInput").value = car.vin || "";
     document.getElementById("carMileageInput").value = car.mileage;
     document.getElementById("carRearDrumInput").checked = Boolean(car.rearDrum);
-    document.getElementById("deleteCarBtn").style.display = appData.cars.length > 1 ? "block" : "none";
+    document.getElementById("carDieselInput").checked = Boolean(car.diesel);
+    document.getElementById("deleteCarBtn").style.display = appData.cars.length > 1 ? "inline-flex" : "none";
     purchaseBlock.style.display = "none";
-    helperBar.style.display = "none";
+    if (helperText) helperText.textContent = t("trackNodes");
+
+    const hiddenSet = new Set(Array.isArray(car.hiddenItems) ? car.hiddenItems : []);
+    WORK_DEFINITIONS.forEach((w) => {
+      trackedState[w.key] = !hiddenSet.has(w.key);
+    });
   } else {
-    document.getElementById("carModalTitle").textContent = "Новый автомобиль";
+    document.getElementById("carModalTitle").textContent = t("newCarTitle");
     document.getElementById("editCarId").value = "";
-    document.getElementById("carNameInput").value = "";
-    document.getElementById("carPlateInput").value = "";
+    document.getElementById("carBrandInput").value = "";
+    document.getElementById("carModelInput").value = "";
+    document.getElementById("p-l1").value = "";
+    document.getElementById("p-d3").value = "";
+    document.getElementById("p-l2").value = "";
+    document.getElementById("p-reg").value = "";
+    document.getElementById("carPlateIntlInput").value = "";
     document.getElementById("carVinInput").value = "";
     document.getElementById("carMileageInput").value = "";
     document.getElementById("carRearDrumInput").checked = false;
+    document.getElementById("carDieselInput").checked = false;
     document.getElementById("deleteCarBtn").style.display = "none";
 
     purchaseBlock.style.display = "grid";
-    helperBar.style.display = "flex";
+    if (helperText) helperText.textContent = t("trackFromPurchase");
     document.getElementById("carPurchaseDateInput").value = todayIso;
     document.getElementById("carPurchaseMileageInput").value = "0";
   }
 
   const intervalsSource = car ? car.intervals : DEFAULT_INTERVALS;
   const timeIntervalsSource = car && car.timeIntervals ? car.timeIntervals : DEFAULT_TIME_INTERVALS;
-  const showCheckboxes = !isEdit;
-  const trackedState = {};
+
+  const milesCheckbox = document.getElementById("carMilesInput");
+  const updateCarModalUnits = () => {
+    const useMi = milesCheckbox.checked;
+    const mLbl = document.querySelector('label[for="carMileageInput"]');
+    if (mLbl) mLbl.textContent = t(useMi ? "carMileageLblMi" : "carMileageLbl");
+    const iWrap = document.getElementById("intervalsContainer");
+    if (iWrap && iWrap.parentElement) {
+      const iLbl = iWrap.parentElement.querySelector(".form-label");
+      if (iLbl) iLbl.textContent = t(useMi ? "intervalsLblMi" : "intervalsLbl");
+    }
+  };
+  milesCheckbox.checked = isEdit ? Boolean(car.miles) : false;
+  milesCheckbox.onchange = () => {
+    updateCarModalUnits();
+    renderCarIntervals(intervalsSource, timeIntervalsSource, trackedState);
+  };
+  updateCarModalUnits();
 
   toggleAllBtn.onclick = () => {
     const checkboxes = Array.from(document.querySelectorAll("#intervalsContainer input[data-track-key]"));
@@ -2019,21 +4398,47 @@ function openCarModal(isEdit) {
     checkboxes.forEach((cb) => {
       cb.checked = shouldCheck;
       trackedState[cb.dataset.trackKey] = shouldCheck;
+      const labelSpan = cb.closest(".interval-row").querySelector("span");
+      if (labelSpan) labelSpan.style.opacity = shouldCheck ? "1" : "0.5";
     });
     updateToggleAllBtnText();
   };
 
   const rearDrumCheckbox = document.getElementById("carRearDrumInput");
-  rearDrumCheckbox.onchange = () => renderCarIntervals(intervalsSource, timeIntervalsSource, showCheckboxes, trackedState);
+  rearDrumCheckbox.onchange = () => renderCarIntervals(intervalsSource, timeIntervalsSource, trackedState);
 
-  renderCarIntervals(intervalsSource, timeIntervalsSource, showCheckboxes, trackedState);
+  const dieselCheckbox = document.getElementById("carDieselInput");
+  dieselCheckbox.onchange = () => renderCarIntervals(intervalsSource, timeIntervalsSource, trackedState);
+
+  renderCarIntervals(intervalsSource, timeIntervalsSource, trackedState);
   openModal("carModal");
 }
 
 function saveCar() {
   const editId = document.getElementById("editCarId").value;
-  const name = document.getElementById("carNameInput").value.trim() || "Мой автомобиль";
-  const plate = document.getElementById("carPlateInput").value.trim().toUpperCase();
+  const brandVal = document.getElementById("carBrandInput").value.trim();
+  const modelVal = document.getElementById("carModelInput").value.trim();
+  const name = [brandVal, modelVal].filter(Boolean).join(" ") || t("defaultCarName");
+  const miles = document.getElementById("carMilesInput").checked;
+  const diesel = document.getElementById("carDieselInput").checked;
+
+  let plate = "";
+  if (currentLang === "en") {
+    plate = document.getElementById("carPlateIntlInput").value.toUpperCase().replace(/[^A-Z0-9-]/g, "").trim();
+  } else {
+    const l1 = sanitizePlateLetters(document.getElementById("p-l1").value, 1);
+    const d3 = sanitizeDigits(document.getElementById("p-d3").value, 3);
+    const l2 = sanitizePlateLetters(document.getElementById("p-l2").value, 2);
+    const reg = sanitizeDigits(document.getElementById("p-reg").value, 3);
+
+    const hasAnyPlate = l1 || d3 || l2 || reg;
+    if (hasAnyPlate && (l1.length !== 1 || d3.length !== 3 || l2.length !== 2 || reg.length < 2)) {
+      notify(t("errPlateRu"));
+      return;
+    }
+    plate = hasAnyPlate ? `${l1}${d3}${l2}${reg}` : "";
+  }
+
   const vin = document.getElementById("carVinInput").value.trim().toUpperCase();
   let mileage = Math.max(0, Number(document.getElementById("carMileageInput").value) || 0);
   const rearDrum = document.getElementById("carRearDrumInput").checked;
@@ -2043,7 +4448,7 @@ function saveCar() {
   document.querySelectorAll("#intervalsContainer input[data-interval-key]").forEach((inp) => {
     const key = inp.dataset.intervalKey;
     const val = Number(inp.value);
-    if (val > 0) intervals[key] = val;
+    if (!isNaN(val) && val >= 0) intervals[key] = val;
   });
 
   const timeIntervals = existingCar ? { ...existingCar.timeIntervals } : { ...DEFAULT_TIME_INTERVALS };
@@ -2053,14 +4458,31 @@ function saveCar() {
     if (!isNaN(val) && val >= 0) timeIntervals[key] = val;
   });
 
+  const hiddenSet = new Set(existingCar && Array.isArray(existingCar.hiddenItems) ? existingCar.hiddenItems : []);
+  document.querySelectorAll("#intervalsContainer input[data-track-key]").forEach((cb) => {
+    if (cb.checked) {
+      hiddenSet.delete(cb.dataset.trackKey);
+    } else {
+      hiddenSet.add(cb.dataset.trackKey);
+    }
+  });
+  const hiddenItems = Array.from(hiddenSet);
+
+  const trackedItems = Array.from(
+    document.querySelectorAll("#intervalsContainer input[data-track-key]:checked")
+  ).map((cb) => cb.dataset.trackKey);
+
   if (existingCar) {
     existingCar.name = name;
     existingCar.plate = plate;
     existingCar.vin = vin;
     existingCar.mileage = mileage;
     existingCar.rearDrum = rearDrum;
+    existingCar.diesel = diesel;
+    existingCar.miles = miles;
     existingCar.intervals = intervals;
     existingCar.timeIntervals = timeIntervals;
+    existingCar.hiddenItems = hiddenItems;
   } else {
     const purchaseDate = document.getElementById("carPurchaseDateInput").value || new Date().toISOString().slice(0, 10);
     const purchaseMileage = Math.max(0, Number(document.getElementById("carPurchaseMileageInput").value) || 0);
@@ -2069,13 +4491,10 @@ function saveCar() {
       mileage = purchaseMileage;
     }
 
-    const newCar = createDefaultCar(name, mileage, rearDrum, plate, vin);
+    const newCar = createDefaultCar(name, mileage, rearDrum, plate, vin, miles, diesel);
     newCar.intervals = intervals;
     newCar.timeIntervals = timeIntervals;
-
-    const trackedItems = Array.from(
-      document.querySelectorAll("#intervalsContainer input[data-track-key]:checked")
-    ).map((cb) => cb.dataset.trackKey);
+    newCar.hiddenItems = hiddenItems;
 
     if (trackedItems.length > 0) {
       newCar.records.push({
@@ -2083,11 +4502,23 @@ function saveCar() {
         date: purchaseDate,
         mileage: purchaseMileage,
         items: trackedItems,
-        note: "Покупка автомобиля (начальный отсчёт)"
+        isInitial: true
       });
     }
 
-    appData.cars.push(newCar);
+    const isInitialPlaceholder =
+      appData.cars.length === 1 &&
+      (appData.cars[0].name === "Мой автомобиль" || appData.cars[0].name === "My Car") &&
+      appData.cars[0].mileage === 0 &&
+      appData.cars[0].records.length === 0 &&
+      !appData.cars[0].plate &&
+      !appData.cars[0].vin;
+
+    if (isInitialPlaceholder) {
+      appData.cars = [newCar];
+    } else {
+      appData.cars.push(newCar);
+    }
     activeCarId = newCar.id;
   }
 
@@ -2097,21 +4528,38 @@ function saveCar() {
   });
 }
 
-    function deleteCar() {
-      if (appData.cars.length <= 1) return;
-      const editId = document.getElementById("editCarId").value;
-      if (!confirm("Удалить автомобиль и всю его историю ТО?")) return;
-      appData.cars = appData.cars.filter((c) => c.id !== editId);
-      activeCarId = appData.cars[0].id;
-      saveData(() => {
-        closeModal("carModal");
-        renderApp();
-      });
-    }
+function deleteCar() {
+  if (appData.cars.length <= 1) return;
+  const editId = document.getElementById("editCarId").value;
+  confirmAction(t("confirmDelCar"), () => {
+    appData.cars = appData.cars.filter((c) => c.id !== editId);
+    activeCarId = appData.cars[0].id;
+    saveData(() => {
+      closeModal("carModal");
+      renderApp();
+    });
+  });
+}
 
     document.getElementById("carSelect").addEventListener("change", (e) => {
       activeCarId = e.target.value;
+      const searchInput = document.getElementById("historySearchInput");
+      if (searchInput) searchInput.value = "";
+      selectedHistoryYear = null;
       renderApp();
+    });
+
+    document.getElementById("historySearchInput").addEventListener("input", () => {
+      renderHistory();
+    });
+
+    document.getElementById("historySearchClear").addEventListener("click", () => {
+      const searchInput = document.getElementById("historySearchInput");
+      if (searchInput) {
+        searchInput.value = "";
+        renderHistory();
+        searchInput.focus();
+      }
     });
 
     document.querySelectorAll(".tab").forEach((tabEl) => {
@@ -2121,8 +4569,14 @@ function saveCar() {
         activeTab = tabEl.dataset.tab;
         document.getElementById("resourcesTab").style.display = activeTab === "resources" ? "block" : "none";
         document.getElementById("historyTab").style.display = activeTab === "history" ? "block" : "none";
+        document.getElementById("analyticsTab").style.display = activeTab === "analytics" ? "block" : "none";
         document.getElementById("backupTab").style.display = activeTab === "backup" ? "block" : "none";
-        document.getElementById("openAddRecordBtn").style.display = activeTab === "backup" ? "none" : "block";
+        document.getElementById("openAddRecordBtn").style.display =
+          (activeTab === "backup" || activeTab === "analytics") ? "none" : "block";
+        window.scrollTo(0, 0);
+        if (activeTab === "analytics") {
+          renderIntervalAnalytics();
+        }
         if (activeTab === "backup") {
           refreshBackupExportText();
         }
@@ -2132,25 +4586,28 @@ function saveCar() {
     document.getElementById("openAddRecordBtn").addEventListener("click", openAddRecordModal);
     document.getElementById("saveRecordBtn").addEventListener("click", saveRecord);
 
+    document.getElementById("langToggleBtn").addEventListener("click", toggleAppLanguage);
+    applyStaticTranslations();
+
     document.getElementById("updateMileageBtn").addEventListener("click", () => {
       const car = getActiveCar();
       document.getElementById("newMileageInput").value = car.mileage || "";
       openModal("mileageModal");
     });
 
-    document.getElementById("saveMileageBtn").addEventListener("click", () => {
-      const car = getActiveCar();
-      const val = Number(document.getElementById("newMileageInput").value);
-      if (isNaN(val) || val < 0) {
-        alert("Введите корректный пробег");
-        return;
-      }
-      car.mileage = val;
-      saveData(() => {
-        closeModal("mileageModal");
-        renderApp();
-      });
-    });
+document.getElementById("saveMileageBtn").addEventListener("click", () => {
+  const car = getActiveCar();
+  const val = Number(document.getElementById("newMileageInput").value);
+  if (isNaN(val) || val < 0) {
+    notify(t("errInvalidMileage"));
+    return;
+  }
+  car.mileage = val;
+  saveData(() => {
+    closeModal("mileageModal");
+    renderApp();
+  });
+});
 
     document.getElementById("editCarBtn").addEventListener("click", () => openCarModal(true));
     document.getElementById("addCarBtn").addEventListener("click", () => openCarModal(false));
@@ -2161,12 +4618,300 @@ function saveCar() {
     document.getElementById("downloadBackupBtn").addEventListener("click", downloadBackupJson);
     document.getElementById("restoreBackupBtn").addEventListener("click", restoreFromText);
 
+document.getElementById("backupImportFile").addEventListener("change", restoreFromFile);
+document.getElementById("sendTonBtn").addEventListener("click", sendTonDonate);
+document.getElementById("sendTributeBtn").addEventListener("click", openTributeDonate);
+document.getElementById("saveQuickIntervalBtn").addEventListener("click", saveQuickInterval);
+document.getElementById("resetQuickIntervalBtn").addEventListener("click", resetQuickInterval);
+document.getElementById("hideQuickNodeBtn").addEventListener("click", hideQuickNode);
+
     document.getElementById("openDonateBtn").addEventListener("click", () => openModal("donateModal"));
     document.getElementById("copyWalletBtn").addEventListener("click", () => {
       const addr = document.getElementById("tonWalletInput").value;
-      copyText(addr, "Адрес TON-кошелька скопирован!");
+      copyText(addr, t("toastWalletCopied"));
     });
 
+const CAR_CATALOG_RU = {
+  "Acura": ["MDX", "RDX", "TLX"],
+  "Aito / Seres": ["M5", "M7", "M9"],
+  "Audi": ["A3", "A4", "A5", "A6", "A7", "A8", "Q3", "Q5", "Q7", "Q8"],
+  "Avatr": ["07", "11", "12"],
+  "BAIC": ["BJ40", "BJ60", "U5 Plus", "X35", "X55", "X7"],
+  "Belgee": ["X50", "X70"],
+  "BMW": ["1 Series", "3 Series", "4 Series", "5 Series", "6 Series", "7 Series", "i3", "i4", "iX", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "Z4"],
+  "BYD": ["Han", "Leopard 5", "Seal", "Song Plus", "Tang", "Yuan Plus"],
+  "Cadillac": ["CTS", "Escalade", "SRX", "XT5", "XT6"],
+  "Changan": ["CS35 Plus", "CS55 Plus", "CS75 Plus", "CS95", "Eado Plus", "Hunter Plus", "Lamore", "UNI-K", "UNI-S", "UNI-T", "UNI-V"],
+  "Chery": ["Arrizo 8", "Bonus / Very", "Tiggo 2 / 3", "Tiggo 4 / 4 Pro", "Tiggo 7 Pro / Pro Max", "Tiggo 8 Pro / Pro Max", "Tiggo 9"],
+  "Chevrolet": ["Aveo", "Captiva", "Cobalt", "Cruze", "Lacetti", "Monza", "Niva", "Spark", "Tahoe", "TrailBlazer"],
+  "Chrysler": ["300C", "Pacifica", "Voyager"],
+  "Citroen": ["Berlingo", "C3", "C4", "C5", "C5 Aircross", "Jumper"],
+  "Daewoo": ["Gentra", "Matiz", "Nexia"],
+  "Datsun": ["mi-DO", "on-DO"],
+  "Deepal": ["G318", "S05", "S07"],
+  "Denza": ["D9", "N7", "Z9 GT"],
+  "Dodge": ["Caliber", "Challenger", "Charger", "Journey", "RAM"],
+  "Dongfeng": ["580", "Captain-T", "DF6", "Huge", "Mage", "Shine Max"],
+  "Evolute": ["i-Jet", "i-Joy", "i-Pro", "i-Sky", "i-Space"],
+  "Exeed": ["LX", "RX", "TXL", "VX"],
+  "FAW": ["Bestune B70", "Bestune T55", "Bestune T77", "Bestune T90", "Bestune T99"],
+  "Fiat": ["500", "Albea", "Doblo", "Ducato", "Punto"],
+  "Ford": ["EcoSport", "Explorer", "Fiesta", "Focus", "Fusion", "Galaxy / S-Max", "Kuga", "Mondeo", "Transit"],
+  "Foton": ["G7", "Toano", "Tunland"],
+  "GAC": ["Empow", "GS3", "GS8", "M8"],
+  "Geely": ["Atlas / Atlas Pro", "Cityray", "Coolray", "Emgrand", "MK / Cross", "Monjaro", "Okavango", "Preface", "Tugella"],
+  "Great Wall": ["Hover H3 / H5", "Poer", "Poer KingKong"],
+  "Haval": ["Dargo", "F7 / F7x", "H3", "H5", "H7", "H9", "Jolion", "M6"],
+  "Honda": ["Accord", "Civic", "CR-V", "Fit / Jazz", "Freed", "HR-V", "Jade", "Odyssey", "Pilot", "Shuttle", "Stepwgn", "Vezel"],
+  "Hongqi": ["E-HS9", "H5", "H6", "H9", "HQ9", "HS3", "HS5", "HS7"],
+  "Hyundai": ["Accent", "Creta", "Elantra", "Getz", "i30", "i40", "ix35", "Palisade", "Santa Fe", "Solaris", "Sonata", "Starex / H-1", "Tucson"],
+  "Infiniti": ["EX", "FX / QX70", "G", "M", "QX50", "QX56 / QX80", "QX60"],
+  "JAC": ["J7", "JS3", "JS6", "T6", "T8 / T8 Pro", "T9"],
+  "Jaecoo": ["J7", "J8"],
+  "Jeep": ["Cherokee", "Grand Cherokee", "Wrangler"],
+  "Jetour": ["Dashing", "T2", "X50", "X70 Plus", "X90 Plus"],
+  "Kaiyi": ["E5", "X3", "X3 Pro", "X7 Kunlun"],
+  "Kia": ["Carnival", "Ceed", "Cerato", "K5", "Mohave", "Optima", "Picanto", "Rio", "Rio X / X-Line", "Seltos", "Sorento", "Soul", "Spectra", "Sportage", "Stinger"],
+  "Knewstar": ["001"],
+  "LADA": ["2107 / 2106", "2110 / 2112", "2114 / 2115", "Aura", "Granta", "Iskra", "Kalina", "Largus", "Niva Legend", "Niva Travel", "Priora", "Vesta", "Vesta SW / Cross", "XRAY"],
+  "Land Rover": ["Discovery", "Freelander", "Range Rover", "Range Rover Sport"],
+  "Lexus": ["ES", "GX", "IS", "LX", "NX", "RX", "UX"],
+  "Li Auto": ["L6", "L7", "L8", "L9"],
+  "Lifan": ["Solano", "X50", "X60"],
+  "Lynk & Co": ["01", "03", "05", "06", "08", "09"],
+  "Mazda": ["2", "3", "6", "CX-30", "CX-5", "CX-7", "CX-9"],
+  "Mercedes-Benz": ["A-Class", "B-Class", "C-Class", "CLA", "CLS", "E-Class", "EQE", "EQS", "G-Class", "GLA", "GLB", "GLC", "GLE", "GLK", "GLS", "ML-Class", "S-Class", "Sprinter", "V-Class / Vito"],
+  "Mini": ["Clubman", "Cooper", "Countryman"],
+  "Mitsubishi": ["ASX", "Colt", "Eclipse Cross", "L200", "Lancer", "Outlander", "Pajero", "Pajero Sport"],
+  "Nissan": ["AD", "Almera", "Cube", "Elgrand", "Juke", "Leaf", "Murano", "Note", "Pathfinder", "Patrol", "Primera", "Qashqai", "Serena", "Teana", "Terrano", "Tiida", "Wingroad", "X-Trail", "X-Trail (e-POWER)"],
+  "Omoda": ["C5", "C7", "S5"],
+  "Opel": ["Antara", "Astra", "Corsa", "Insignia", "Mokka", "Vectra", "Zafira"],
+  "Oting": ["Paladin", "Palasso"],
+  "Peugeot": ["206 / 207", "3008", "308", "408", "Boxer", "Partner"],
+  "Porsche": ["Cayenne", "Macan", "Panamera"],
+  "Ravon": ["R2", "R3", "R4"],
+  "Renault": ["Arkana", "Duster", "Fluence", "Kangoo", "Kaptur", "Koleos", "Logan", "Megane", "Sandero / Stepway", "Scenic", "Symbol"],
+  "Rox": ["01"],
+  "Seat": ["Altea", "Ibiza", "Leon"],
+  "Skoda": ["Fabia", "Karoq", "Kodiaq", "Octavia", "Rapid", "Superb", "Yeti"],
+  "Solaris": ["HC", "HS", "KR", "KRS"],
+  "Soueast": ["S07", "S09"],
+  "SsangYong": ["Actyon", "Kyron", "Musso", "Rexton", "Tivoli"],
+  "Subaru": ["Forester", "Impreza", "Legacy", "Outback", "XV"],
+  "Suzuki": ["Grand Vitara", "Jimny", "Swift", "SX4", "Vitara"],
+  "SWM": ["G01", "G01F", "G05 Pro"],
+  "Tank": ["300", "400", "500", "700"],
+  "Tenet": ["T4", "T7", "T8"],
+  "Tesla": ["Model 3", "Model S", "Model X", "Model Y"],
+  "Toyota": ["Alphard", "Auris", "Avensis", "C-HR", "Camry", "Corolla", "Corolla Fielder", "Crown", "Fortuner", "Harrier", "Highlander", "Hilux", "Land Cruiser 100", "Land Cruiser 200", "Land Cruiser 300", "Land Cruiser 80", "Land Cruiser Prado", "Mark II / Chaser", "Noah / Voxy", "Prius", "Probox / Succeed", "RAV4", "Vitz / Yaris", "Wish"],
+  "Volkswagen": ["Amarok", "Caddy", "Golf", "ID.4", "ID.6", "Jetta", "Passat", "Polo", "Talagon", "Taos", "Tavendor", "Teramont", "Tiguan", "Touareg", "Touran", "Transporter / Caravelle / Multivan"],
+  "Volvo": ["S60", "S80", "XC40", "XC60", "XC90"],
+  "Voyah": ["Dream", "Free", "Passion"],
+  "Xcite": ["X-Cross 7", "X-Cross 8"],
+  "Zeekr": ["001", "007", "009", "7X", "X"],
+  "Амберавто": ["A5"],
+  "ГАЗ": ["Волга", "ГАЗель Next / Бизнес", "Соболь"],
+  "Москвич": ["3", "6", "8"],
+  "УАЗ": ["Буханка (452)", "Патриот", "Пикап", "Хантер"]
+};
+
+// Разбирает сохранённое имя "Toyota Camry 2.5" -> { brand: "Toyota", model: "Camry 2.5" }
+function splitCarName(fullName) {
+  const clean = (fullName || "").trim();
+  if (!clean) return { brand: "", model: "" };
+
+  const brands = Object.keys(CAR_CATALOG_RU).sort((a, b) => b.length - a.length);
+  for (const brand of brands) {
+    if (clean.toLowerCase() === brand.toLowerCase()) {
+      return { brand, model: "" };
+    }
+    if (clean.toLowerCase().startsWith(brand.toLowerCase() + " ")) {
+      return { brand, model: clean.slice(brand.length).trim() };
+    }
+  }
+
+  const firstSpace = clean.indexOf(" ");
+  if (firstSpace > 0) {
+    return { brand: clean.slice(0, firstSpace), model: clean.slice(firstSpace + 1).trim() };
+  }
+  return { brand: clean, model: "" };
+}
+
+const BRAND_ALIASES_RU = {
+  "Acura": ["акура"],
+  "Aito / Seres": ["аито", "айто", "серес", "сэрэс"],
+  "Audi": ["ауди"],
+  "Avatr": ["аватр", "аватар"],
+  "BAIC": ["баик", "баиц", "байк"],
+  "Belgee": ["белги", "белджи"],
+  "BMW": ["бмв", "бумер", "бэха"],
+  "BYD": ["би уай ди", "биайди", "бид"],
+  "Cadillac": ["кадилак", "кадиллак"],
+  "Changan": ["чанган", "чангань"],
+  "Chery": ["чери", "черри"],
+  "Chevrolet": ["шевроле", "шевролет", "шнива"],
+  "Chrysler": ["крайслер"],
+  "Citroen": ["ситроен"],
+  "Daewoo": ["деу", "дэу"],
+  "Datsun": ["датсан", "датсун"],
+  "Deepal": ["дипал", "дипэл"],
+  "Denza": ["денза", "дэнза"],
+  "Dodge": ["додж", "рам", "рэм"],
+  "Dongfeng": ["донгфенг", "дунфэн"],
+  "Evolute": ["эволют"],
+  "Exeed": ["иксид", "эксид"],
+  "FAW": ["фав"],
+  "Fiat": ["фиат"],
+  "Ford": ["форд"],
+  "Foton": ["фотон"],
+  "GAC": ["гак", "гац"],
+  "Geely": ["джили"],
+  "Great Wall": ["грейт вол", "грейт волл", "ховер"],
+  "Haval": ["хавал", "хавейл", "хавэйл"],
+  "Honda": ["хонда"],
+  "Hongqi": ["хончи", "хунцы"],
+  "Hyundai": ["хендай", "хундай", "хюндай", "хёндай"],
+  "Infiniti": ["инфинити", "финик"],
+  "JAC": ["джак", "жак"],
+  "Jaecoo": ["джейку", "жаку"],
+  "Jeep": ["джип"],
+  "Jetour": ["джетур", "жетур"],
+  "Kaiyi": ["каи", "кайи"],
+  "Kia": ["киа", "кия"],
+  "Knewstar": ["кнюстар", "ньюстар"],
+  "LADA": ["ваз", "жигули", "лада", "нива", "lada"],
+  "Land Rover": ["ленд ровер", "лэнд ровер", "рендж ровер", "рэнж ровер", "range rover"],
+  "Lexus": ["лексус"],
+  "Li Auto": ["ли авто", "лисян", "li", "lixiang"],
+  "Lifan": ["лифан"],
+  "Lynk & Co": ["линк", "линк энд ко"],
+  "Mazda": ["мазда"],
+  "Mercedes-Benz": ["мерс", "мерседес", "мерседес бенц", "mercedes"],
+  "Mini": ["мини", "мини купер"],
+  "Mitsubishi": ["митсубиси", "митсубиши", "мицубиси", "мицубиши"],
+  "Nissan": ["нисан", "ниссан"],
+  "Omoda": ["омода"],
+  "Opel": ["опель"],
+  "Oting": ["отинг", "паладин"],
+  "Peugeot": ["пежо"],
+  "Porsche": ["порш", "порше"],
+  "Ravon": ["равон"],
+  "Renault": ["рено"],
+  "Rox": ["полар стоун", "рокс", "polar stone"],
+  "Seat": ["сеат"],
+  "Skoda": ["шкода"],
+  "Solaris": ["солярис"],
+  "Soueast": ["сауист", "соуист"],
+  "SsangYong": ["санг йонг", "саньенг", "ссанг йонг", "ссангйонг"],
+  "Subaru": ["субару"],
+  "Suzuki": ["сузуки"],
+  "SWM": ["свм"],
+  "Tank": ["танк", "тэнк"],
+  "Tenet": ["тенет", "тэнэт"],
+  "Toyota": ["таета", "тойота", "тоёта"],
+  "Volkswagen": ["фв", "фолькс", "фольксваген", "фольц", "фольцваген", "vw"],
+  "Volvo": ["вольво"],
+  "Voyah": ["воя", "войя"],
+  "Xcite": ["иксайт", "эксайт"],
+  "Zeekr": ["зикр"],
+  "Амберавто": ["амбер", "amberauto"],
+  "ГАЗ": ["волга", "газель", "gaz"],
+  "Москвич": ["moskvich"],
+  "УАЗ": ["уазик", "uaz"]
+};
+
+function setupCarBrandModelAutocomplete() {
+  const brandInput = document.getElementById("carBrandInput");
+  const brandList = document.getElementById("carBrandSuggestList");
+  const modelInput = document.getElementById("carModelInput");
+  const modelList = document.getElementById("carModelSuggestList");
+  if (!brandInput || !brandList || !modelInput || !modelList) return;
+
+  const allBrands = Object.keys(CAR_CATALOG_RU);
+
+  const matchBrandByQuery = (brand, query) => {
+    if (!query) return true;
+    if (brand.toLowerCase().includes(query)) return true;
+    const aliases = BRAND_ALIASES_RU[brand] || [];
+    return aliases.some((alias) => alias.includes(query));
+  };
+
+  const findExactOrAliasBrand = (val) => {
+    const q = (val || "").trim().toLowerCase();
+    if (!q) return null;
+    const exact = allBrands.find((b) => b.toLowerCase() === q);
+    if (exact) return exact;
+    return allBrands.find((b) => (BRAND_ALIASES_RU[b] || []).includes(q)) || null;
+  };
+
+  const renderBrands = (query) => {
+    const q = (query || "").trim().toLowerCase();
+    const matches = allBrands.filter((b) => matchBrandByQuery(b, q));
+
+    if (matches.length === 0) {
+      brandList.classList.remove("open");
+      return;
+    }
+
+    brandList.innerHTML = matches
+      .map((b) => `<div class="car-suggest-item">${escapeHtml(b)}</div>`)
+      .join("");
+
+    brandList.querySelectorAll(".car-suggest-item").forEach((item) => {
+      item.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        brandInput.value = item.textContent;
+        brandList.classList.remove("open");
+        modelInput.value = "";
+        modelInput.focus();
+      });
+    });
+
+    brandList.classList.add("open");
+  };
+
+  const renderModels = (query) => {
+    const matchedBrand = findExactOrAliasBrand(brandInput.value);
+    const modelsPool = matchedBrand ? CAR_CATALOG_RU[matchedBrand] : [];
+    const q = (query || "").trim().toLowerCase();
+    const matches = q ? modelsPool.filter((m) => m.toLowerCase().includes(q)) : modelsPool;
+
+    if (matches.length === 0) {
+      modelList.classList.remove("open");
+      return;
+    }
+
+    modelList.innerHTML = matches
+      .map((m) => `<div class="car-suggest-item">${escapeHtml(m)}</div>`)
+      .join("");
+
+    modelList.querySelectorAll(".car-suggest-item").forEach((item) => {
+      item.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        modelInput.value = item.textContent;
+        modelList.classList.remove("open");
+      });
+    });
+
+    modelList.classList.add("open");
+  };
+
+  brandInput.addEventListener("focus", () => renderBrands(brandInput.value));
+  brandInput.addEventListener("input", () => renderBrands(brandInput.value));
+  brandInput.addEventListener("blur", () => {
+    const resolved = findExactOrAliasBrand(brandInput.value);
+    if (resolved) brandInput.value = resolved;
+    setTimeout(() => brandList.classList.remove("open"), 150);
+  });
+
+  modelInput.addEventListener("focus", () => renderModels(modelInput.value));
+  modelInput.addEventListener("input", () => renderModels(modelInput.value));
+  modelInput.addEventListener("blur", () => setTimeout(() => modelList.classList.remove("open"), 150));
+}
+
+
+   setupPlateInputs();
+   setupCarBrandModelAutocomplete();
     loadData(() => {
       renderApp();
     });
